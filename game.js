@@ -606,7 +606,7 @@
     fineSfida: $('fine-sfida'), fineGiuste: $('fine-giuste'), fineSerie: $('fine-serie'),
     fineBonus: $('fine-bonus'), fineTotale: $('fine-totale'), fineRecord: $('fine-record'),
     fineFila: $('fine-fila'), fineMeno: $('fine-meno'), finePiu: $('fine-piu'),
-    fineScala: $('fine-scala'),
+    fineScala: $('fine-scala'), fineCondiviso: $('fine-condiviso'),
   };
 
   function mostraSchermo(id) {
@@ -632,6 +632,7 @@
     serie: 0,
     serieMax: 0,
     giuste: 0,
+    esiti: [],
     slotAttivo: 0,
     inAttesa: false,
     timer: null,
@@ -980,6 +981,7 @@
     stato.serie = 0;
     stato.serieMax = 0;
     stato.giuste = 0;
+    stato.esiti = [];
 
     document.documentElement.style.setProperty('--accento', info.colore);
     el.nomeSfida.textContent = info.nome.toUpperCase();
@@ -1040,6 +1042,7 @@
     const poi = f[pos];
     f.splice(pos, 0, c);
     c.esito = giusto ? 'giusta' : 'sbagliata';
+    stato.esiti.push(giusto);
 
     // rivela il valore sulla carta pescata
     const timbro = el.pescata.querySelector('.timbro-valore');
@@ -1291,10 +1294,47 @@
     el.fineFila.innerHTML = '';
     stato.fila.forEach((c) => el.fineFila.append(elementoEtichetta(c, stato.g)));
 
+    el.fineCondiviso.textContent = '';
     mostraSchermo('schermo-fine');
     disegnaScala(true);
     if (vinto) SUONI.vittoria(); else SUONI.gameover();
     preparaMenu();
+  }
+
+  // ---------------- Condivisione ----------------
+  // testo breve con una riga di quadratini (🟩 giusta, 🟥 sbagliata, nell'ordine di gioco) e il link
+  // Dove raccogliere i pareri. Il modulo (Tally, Google Forms…) resta nascosto finché qui non c'è un indirizzo;
+  // lo stesso indirizzo va anche in info.html e info-en.html (sezione feedback).
+  const URL_MODULO = '';
+  if (URL_MODULO) { const a = $('link-modulo'); a.href = URL_MODULO; a.hidden = false; }
+
+  // daMenu: dal menu principale non c'è una partita, quindi testo generico e conferma sul chip
+  function condividi(daMenu) {
+    const http = /^https?:$/.test(location.protocol);
+    const url = http ? location.origin + location.pathname.replace(/index\.html$/, '') : '';
+    const testo = daMenu === true
+      ? t('testoMenu')
+      : t('testoCondivisione', GRANDEZZE[stato.g].nome, grado().nome, stato.punti,
+          stato.esiti.map((g) => (g ? '🟩' : '🟥')).join(''), t('invitoCondivisione'));
+    const chip = $('btn-condividi-titolo');
+    const avviso = (msg, ok) => {
+      if (daMenu === true) {
+        if (!ok) return;
+        chip.textContent = t('copiatoChip');
+        // setTimeout e non dopo(): deve scattare anche se nel frattempo parte una partita
+        setTimeout(() => { chip.textContent = t('menu.condividi'); }, 1800);
+      } else el.fineCondiviso.textContent = msg;
+    };
+    const copia = () => {
+      const completo = url ? `${testo} ${url}` : testo;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(completo).then(() => avviso(t('condiviso'), true), () => avviso(t('nonCondiviso'), false));
+      } else avviso(t('nonCondiviso'), false);
+    };
+    if (navigator.share) {
+      const dati = url ? { text: testo, url } : { text: testo };
+      navigator.share(dati).catch((e) => { if (e && e.name !== 'AbortError') copia(); });
+    } else copia();
   }
 
   function esci() {
@@ -1380,6 +1420,8 @@
   $('btn-sorpresa').addEventListener('click', () => nuovaPartita('casuale'));
   $('btn-rigioca').addEventListener('click', () => nuovaPartita(stato.scelta));
   $('btn-menu').addEventListener('click', esci);
+  $('btn-condividi').addEventListener('click', () => condividi(false));
+  $('btn-condividi-titolo').addEventListener('click', () => condividi(true));
   $('btn-esci').addEventListener('click', esci);
   el.audio.addEventListener('click', cambiaAudio);
   el.audioTitolo.addEventListener('click', cambiaAudio);

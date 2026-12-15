@@ -50,6 +50,8 @@
       'menu.secondi': '⏱ 15 s a foto',
       'menu.regole': '? regole, privacy e crediti',
       'menu.regoleLink': 'info.html',
+      'menu.condividi': '↗ CONDIVIDI',
+      'menu.condividiAria': 'Condividi Pico con un amico',
       'menu.lingua': '⚑ English',
       'menu.linguaAria': 'Switch to English',
       'gioco.menu': 'Torna al menu',
@@ -79,6 +81,9 @@
       'fine.punteggio': 'Punteggio',
       'fine.ancora': '↻ ANCORA',
       'fine.menu': 'MENU',
+      'fine.condividi': '↗ CONDIVIDI',
+      'fine.feedback': 'Ti è piaciuto? Dicci cosa cambieresti:',
+      'fine.modulo': 'MODULO',
 
       // numeri e unità
       locale: 'it-IT',
@@ -111,6 +116,13 @@
       nCarte: (n) => `${n} carte`,
       chipRecord: (r, nome) => `★ record ${r} (${nome})`,
       nessunRecord: '★ nessun record',
+      condiviso: 'Copiato negli appunti!',
+      nonCondiviso: 'Non riesco a condividere: copia il testo a mano.',
+      testoCondivisione: (sfida, voto, punti, righe, invito) =>
+        `Pico · ${sfida} · voto ${voto} · ${punti} punti\n${righe}\n${invito}`,
+      invitoCondivisione: 'Riesci a battermi?',
+      testoMenu: 'Prova Pico! Metti in fila le carte, dal più piccolo al più grande!',
+      copiatoChip: '✓ COPIATO',
       menoPiu: '← MENO', piuPiu: 'PIÙ →',
 
       // collezione
@@ -138,6 +150,8 @@
       'menu.secondi': '⏱ 15 s a photo',
       'menu.regole': '? rules, privacy & credits',
       'menu.regoleLink': 'info-en.html',
+      'menu.condividi': '↗ SHARE',
+      'menu.condividiAria': 'Share Pico with a friend',
       'menu.lingua': '⚑ Italiano',
       'menu.linguaAria': "Passa all'italiano",
       'gioco.menu': 'Back to the menu',
@@ -167,6 +181,9 @@
       'fine.punteggio': 'Score',
       'fine.ancora': '↻ AGAIN',
       'fine.menu': 'MENU',
+      'fine.condividi': '↗ SHARE',
+      'fine.feedback': 'Did you like it? Tell us what to change:',
+      'fine.modulo': 'FORM',
 
       locale: 'en-GB',
       milioni: 'M', miliardi: 'bn', bilioni: 'tn',
@@ -197,6 +214,13 @@
       nCarte: (n) => `${n} cards`,
       chipRecord: (r, nome) => `★ record ${r} (${nome})`,
       nessunRecord: '★ no record yet',
+      condiviso: 'Copied to clipboard!',
+      nonCondiviso: "Can't share: please copy the text by hand.",
+      testoCondivisione: (sfida, voto, punti, righe, invito) =>
+        `Pico · ${sfida} · grade ${voto} · ${punti} points\n${righe}\n${invito}`,
+      invitoCondivisione: 'Can you beat me?',
+      testoMenu: 'Try Pico! Put the cards in line, from the smallest to the biggest!',
+      copiatoChip: '✓ COPIED',
       menoPiu: '← LESS', piuPiu: 'MORE →',
 
       tutte: 'All',

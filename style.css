@@ -818,6 +818,10 @@ button.chip:hover { color: var(--crema); }
 
 .bottoni-fine { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: stretch; }
 .bottoni-fine .biglietto .corpo { font-family: var(--f-label); font-size: 18px; padding: 14px; }
+.bottoni-fine .condividi { grid-column: 1 / -1; padding: 14px 26px; font-size: 17px; }
+.nota-feedback { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 17px; color: var(--prugna-2); }
+.nota-feedback a { margin-left: 8px; color: var(--prugna); font-family: var(--f-label); font-size: 14px; }
+.nota-condiviso { grid-column: 1 / -1; margin: 0; min-height: 1.2em; text-align: center; font-size: 18px; color: var(--prugna-2); }
 
 .bottone-carta {
   cursor: pointer;
@@ -1207,6 +1211,29 @@ html:has(#schermo-titolo.attivo), html:has(#schermo-titolo.attivo) body { height
 #schermo-titolo .griglia-categorie { gap: clamp(10px, 2vh, 26px) 22px; }
 #schermo-titolo .bottone-collezione { margin-top: clamp(10px, 2.4vh, 30px); }
 #schermo-titolo .chips { margin-top: 0; }
+
+/* Tasto condividi del menu: in basso a destra dello schermo, ben visibile */
+.condividi-fisso {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  width: auto;
+  justify-content: center;
+  padding: 14px 20px;
+  font-family: var(--f-label);
+  font-size: 16px;
+  line-height: 1;
+  --c: var(--burro);
+}
+#schermo-titolo.attivo ~ .condividi-fisso { display: flex; animation: richiamo 3.2s ease-in-out 1.5s infinite; }
+@keyframes richiamo { 0%, 86%, 100% { translate: 0 0; } 90% { translate: 0 -6px; } 95% { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { #schermo-titolo.attivo ~ .condividi-fisso { animation: none; } }
+@media (max-width: 760px) {
+  .condividi-fisso { right: 10px; bottom: 10px; padding: 11px 13px; font-size: 13px; }
+  #schermo-titolo.attivo { padding-bottom: 60px; } /* lascia posto al tasto in basso */
+}
 
 @media (max-height: 900px) {
   #schermo-titolo .descrizione { font-size: 21px; }

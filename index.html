@@ -12,10 +12,14 @@
   <!-- Anteprima quando si condivide il link -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Pico">
-  <meta property="og:title" content="Pico">
-  <meta property="og:description" content="Metti in ordine il mondo, dal più piccolo al più grande. Un gioco di stime in pixel art.">
-  <meta property="og:image" content="icone/anteprima.png">
+  <meta property="og:title" content="Prova Pico! Quanto sei bravo a stimare?">
+  <meta property="og:description" content="Gioco gratis in pixel art: metti in ordine il mondo, dal più piccolo al più grande. Senza account.">
+  <!-- Open Graph e Twitter vogliono indirizzi assoluti. Se cambia l'indirizzo del sito (dominio), cambiali qui -->
+  <meta property="og:url" content="https://suterale.github.io/pico/">
+  <meta property="og:image" content="https://suterale.github.io/pico/icone/anteprima.png">
+  <meta property="og:image:alt" content="Pico: una foto appesa a un filo e la scritta «Metti in fila il mondo, dal più piccolo al più grande»">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -197,6 +201,13 @@
             <span class="corpo" data-t="fine.ancora">↻ ANCORA</span>
           </button>
           <button id="btn-menu" class="bottone-carta" type="button" data-t="fine.menu">MENU</button>
+          <button id="btn-condividi" class="bottone-carta condividi" type="button" data-t="fine.condividi">↗ CONDIVIDI</button>
+          <p id="fine-condiviso" class="nota-condiviso" role="status" aria-live="polite"></p>
+          <p class="nota-feedback">
+            <span data-t="fine.feedback">Ti è piaciuto? Dicci cosa cambieresti:</span>
+            <a id="link-modulo" href="#" target="_blank" rel="noopener" hidden data-t="fine.modulo">MODULO</a>
+            <a id="link-issues" href="https://github.com/Suterale/pico/issues/new" target="_blank" rel="noopener">GITHUB</a>
+          </p>
         </div>
       </div>
 
@@ -210,6 +221,9 @@
         <div id="fine-fila" class="fila finale"></div>
       </div>
     </section>
+
+    <!-- Tasto condividi del menu: fisso in basso a destra, visibile solo col menu aperto (vedi style.css) -->
+    <button id="btn-condividi-titolo" class="biglietto condividi-fisso" type="button" data-t="menu.condividi" data-t-aria="menu.condividiAria">↗ CONDIVIDI</button>
   </main>
 
   <script src="data/lingua.js"></script>
