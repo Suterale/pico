@@ -43,12 +43,20 @@
         You have to hang it at the right spot on the line, so that the line stays in order
         from the smallest to the biggest.</p>
       <ol>
-        <li>Pick an album (a quantity) or the <b>surprise roll</b>.</li>
+        <li>Pick a mode: the <b>daily challenge</b> or the <b>endless</b> game.</li>
         <li>There's already one card on the line. You draw another one and choose which two photos it goes between.</li>
         <li>If you're right, the card stays there and you score points. If you're wrong, or the 15 seconds run out,
           you lose a life and the card goes to its proper place anyway.</li>
-        <li>A game lasts 20 cards. You have 3 lives.</li>
+        <li>You have 3 lives: when they run out, the game is over.</li>
       </ol>
+      <h3>MODES</h3>
+      <ul>
+        <li><b>Daily challenge</b>: every day a theme and a quantity (for example "Rivers · Length"),
+          12 cards, the same for everyone. You can play it <b>once a day</b>: if you leave halfway, the score
+          so far counts. Then you can share your result. It changes at midnight (your device's time).</li>
+        <li><b>Endless</b>: pick an album (a quantity) or the <b>surprise roll</b>,
+          and the cards keep coming as long as you have lives. There's a record for each quantity.</li>
+      </ul>
       <p>At the end of the game you see the whole line with the real measures and a logarithmic scale,
         to understand how far apart things really are (a bee and a whale don't fit on the
         same ruler!).</p>
@@ -112,6 +120,7 @@
         <b>only in your browser</b> (<code>localStorage</code>):</p>
       <ul>
         <li><code>infila-record-…</code>: your record for each quantity;</li>
+        <li><code>infila-giornaliera</code>: the daily challenge you played (date, theme, points and right or wrong cards);</li>
         <li><code>infila-partite</code>: how many games you've played;</li>
         <li><code>infila-audio</code>: whether sound effects are on or off;</li>
         <li><code>infila-musica</code>: whether music is on or off;</li>

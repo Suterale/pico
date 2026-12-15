@@ -13,12 +13,13 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 
 | File | Contenuto |
 |---|---|
-| `index.html` | 3 schermi `.schermo` (`#schermo-titolo`, `#schermo-gioco`, `#schermo-fine`); il JS li trova per `id` |
+| `index.html` | schermi `.schermo` (`#schermo-titolo`, `#schermo-infinita` con rullino a sorpresa e album, `#schermo-gioco`, `#schermo-fine`, più `#schermo-collezione`); il JS li trova per `id` |
 | `style.css` | tema grafico; colori e font sono variabili in `:root` (usa quelle, non colori fissi) |
 | `game.js` | tutta la logica, in un'unica IIFE divisa in sezioni `// ------ Nome ------` |
 | `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; ha già pronto uno sblocco delle carte, per ora spento (`SBLOCCO_ATTIVO = false`, `window.Collezione.sblocca(id)`) |
 | `data/oggetti.js` | `window.GRANDEZZE` (le 9 grandezze) e `window.OGGETTI` (le misure in unità SI) |
 | `data/extra/*.js` | altre carte per tema; usano `window.UNITA` e `window.arricchisci` (misure in più per carte esistenti). Un file nuovo va in `index.html` e in `PRECARICA` |
+| `data/temi.js` | `window.TEMI`: i temi della sfida del giorno (`id`, `nome`, `en`, `emoji`, `carte`: id degli oggetti). Una coppia tema + grandezza entra nel calendario se ha almeno `CARTE_SFIDA` carte; cambiare i temi cambia le sfide dei giorni seguenti |
 | `data/frasi.js` | `window.FRASI`: una frase per carta (per id), mostrata nella scheda della collezione |
 | `data/lingua.js` | lingua (italiano/inglese): `Lingua.t(chiave, …)` con i testi dell'interfaccia, `Lingua.applica()` (chiamata in cima a `game.js`) che traduce grandezze e carte, `Lingua.cambia(l)` che salva in `infila-lingua` e ricarica la pagina |
 | `data/en/` | traduzioni inglesi delle carte: `nomi.js` e `frasi.js` per id, `note.js` per testo italiano della nota |
@@ -36,7 +37,13 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   ordinato di carte), `mazzo`, `corrente`, `vite`, `punti`, `serie`, `partita`.
 - **Carta**: `{ o: oggetto, v: valore SI, nota, esito? }`, dove `esito` vale `'giusta'` o `'sbagliata'` e viene messo da `piazza()`.
 - **Flusso**: `nuovaPartita(scelta)` → `prossimaCarta()` → `piazza(indice | null)` → … → `fine(vinto)`.
-  `scelta = 'casuale'` sceglie una grandezza a caso. `esci()` torna al menu.
+  `scelta` è una grandezza (album) o `'casuale'` per la modalità infinita (tutte le carte della grandezza, finché ci sono vite),
+  oppure `'giornaliera'` (sfida del giorno). `stato.modo` vale `'infinita'` o `'giornaliera'`. Non c'è più la partita da 20 carte. `esci()` torna al menu.
+- **Sfida del giorno** (sezione omonima di `game.js`): `sfidaDelGiorno(data)` ricava tema, grandezza e 12 carte dalla data
+  con un generatore a seme (`casualeConSeme`), senza server; un tentativo al giorno, salvato in `infila-giornaliera`
+  dall'inizio della partita (chi esce a metà l'ha usato). Niente record e niente "ANCORA" nello schermo finale.
+- **Condivisione**: `condividi(testo, avviso)` usa il foglio di condivisione del telefono o copia negli appunti;
+  i testi sono `testoRisultato()`, `testoGiornaliera(r)` e `t('testoMenu')` (tasto fisso `#btn-condividi-titolo` del menu).
 - **Timer/ritardi**: usa sempre `dopo(ms, fn)`, non un `setTimeout` diretto, perché ignora i callback di partite vecchie.
 - **Formattazione**: `fmtMisura(g, v)` produce testo leggibile (può contenere `<sup>`); `htmlMisura` aggiunge lo span dell'unità.
 - **Sprite**: `disegnaSprite(canvas, emoji)` ricava dall'emoji un'immagine pixel art 34×34 (32 + contorno) con la palette PICO-8 (in cache per emoji).
@@ -44,7 +51,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 - **Schermo finale**: `fine()` mostra il rapporto, la fila e `disegnaScala()`, la scala logaritmica in `#fine-scala`.
 - **Costanti** di gioco in cima al file (`VITE`, `SECONDI_PER_CARTA`, `TOLLERANZA`…), quelle della scala
   vicino a `disegnaScala`.
-- **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `infila-record-<g>`, `infila-audio` (effetti sonori), `infila-musica` (musica; se manca vale `infila-audio`), `infila-partite`.
+- **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `infila-record-infinita-<g>` (record della modalità infinita; le vecchie `infila-record-<g>` delle partite da 20 carte non si usano più), `infila-giornaliera`, `infila-audio` (effetti sonori), `infila-musica` (musica; se manca vale `infila-audio`), `infila-partite`.
 
 ## Convenzioni
 

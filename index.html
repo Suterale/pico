@@ -63,13 +63,14 @@
           <li><canvas class="sprite" data-emoji="🔥"></canvas><span class="passo" data-t="menu.passo3"><b>Fai serie</b><span>Tre vite, 15 secondi a foto. Le serie moltiplicano i punti.</span></span></li>
         </ol>
 
-        <button id="btn-sorpresa" class="biglietto principale" type="button">
-          <span class="corpo" data-t="menu.sorpresa">▶ RULLINO A SORPRESA</span>
-          <span class="matrice">N° <span id="numero-partita">1</span></span>
-        </button>
-
-        <div class="etichetta-sezione" data-t="menu.oppure">OPPURE SCEGLI L'ALBUM</div>
-        <div id="scelta-categoria" class="griglia-categorie"></div>
+        <div class="modi">
+          <button id="btn-giornaliera" class="biglietto principale" type="button">
+            <span class="corpo"><span class="testo"><span data-t="menu.giornaliera">☀ SFIDA DEL GIORNO</span><small id="giornaliera-info"></small></span></span>
+          </button>
+          <button id="btn-infinita" class="biglietto principale infinita" type="button">
+            <span class="corpo"><span class="testo"><span data-t="menu.infinita">∞ INFINITA</span><small id="infinita-info"></small></span></span>
+          </button>
+        </div>
 
         <button id="btn-collezione" class="biglietto bottone-collezione" type="button">
           <span class="corpo"><canvas class="sprite" data-emoji="📒"></canvas><span class="testo"><span data-t="menu.collezione">COLLEZIONE</span><small id="collezione-conteggio-menu"></small></span></span>
@@ -88,6 +89,25 @@
     </section>
 
     <!-- ================= GIOCO ================= -->
+    <!-- ================= INFINITA: rullino a sorpresa o scelta dell'album ================= -->
+    <section id="schermo-infinita" class="schermo">
+      <header class="foglio barra barra-infinita">
+        <button id="btn-infinita-esci" class="cella cella-btn" type="button" aria-label="Torna al menu" data-t-aria="gioco.menu">←</button>
+        <div class="cella sfida">
+          <span class="piccolo" data-t="inf.modalita">MODALITÀ</span>
+          <span class="grande-cella" data-t="inf.titolo">∞ INFINITA</span>
+        </div>
+      </header>
+      <div class="foglio menu">
+        <p class="descrizione-infinita" data-t="inf.descrizione">Le carte non finiscono: vai avanti finché hai vite.</p>
+        <button id="btn-sorpresa" class="biglietto principale" type="button">
+          <span class="corpo" data-t="menu.sorpresa">▶ RULLINO A SORPRESA</span>
+        </button>
+        <div class="etichetta-sezione" data-t="menu.oppure">OPPURE SCEGLI L'ALBUM</div>
+        <div id="scelta-categoria" class="griglia-categorie"></div>
+      </div>
+    </section>
+
     <section id="schermo-gioco" class="schermo">
       <header class="foglio barra">
         <button id="btn-esci" class="cella cella-btn" type="button" aria-label="Torna al menu" data-t-aria="gioco.menu">☰</button>
@@ -237,6 +257,7 @@
   <script src="data/extra/volumi-velocita-aree.js"></script>
   <script src="data/extra/temperatura-prezzo-popolazione.js"></script>
   <script src="data/extra/altre-carte.js"></script>
+  <script src="data/temi.js"></script>
   <script src="data/frasi.js"></script>
   <script src="data/en/nomi.js"></script>
   <script src="data/en/note.js"></script>

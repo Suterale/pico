@@ -272,6 +272,31 @@ canvas.sprite { image-rendering: pixelated; display: block; object-fit: contain;
 }
 @keyframes brilla { 50% { opacity: .2; } }
 
+/* Le due modalità del menu: sfida del giorno e infinita, affiancate */
+.modi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.modi .biglietto.principale .corpo { padding: 16px 14px 18px; font-size: 17px; }
+.modi .testo { display: flex; flex-direction: column; align-items: center; gap: 6px; line-height: 1.1; text-align: center; min-width: 0; }
+.modi .testo small {
+  font-family: var(--f-pixel);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0;
+  color: var(--prugna-2);
+}
+.modi .infinita { --c: var(--menta); }
+.modi .infinita::after { content: none; }
+.modi .biglietto:disabled { filter: grayscale(1); cursor: default; }
+
+/* Schermo della modalità infinita: rullino a sorpresa e album */
+.descrizione-infinita { margin: 0 0 18px; text-align: center; font-size: 22px; color: var(--prugna-2); }
+@media (max-width: 760px) {
+  #schermo-infinita .griglia-categorie { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  #schermo-infinita .griglia-categorie .biglietto .corpo { gap: 8px; padding: 6px 8px 9px; font-size: 10px; }
+  #schermo-infinita .griglia-categorie .biglietto canvas { width: 30px; height: 30px; }
+  #schermo-infinita .griglia-categorie .testo small { font-size: 15px; }
+  .descrizione-infinita { font-size: 18px; }
+}
+
 .griglia-categorie {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1239,6 +1264,7 @@ html:has(#schermo-titolo.attivo), html:has(#schermo-titolo.attivo) body { height
   #schermo-titolo .descrizione { font-size: 21px; }
   #schermo-titolo .passi span { font-size: 18px; }
   #schermo-titolo .biglietto.principale .corpo { padding: 14px 18px 16px; }
+  #schermo-titolo .modi .biglietto.principale .corpo { padding: 12px 10px 14px; }
   #schermo-titolo .griglia-categorie .biglietto canvas,
   #schermo-titolo .bottone-collezione canvas { width: 36px; height: 36px; }
 }
@@ -1263,6 +1289,10 @@ html:has(#schermo-titolo.attivo), html:has(#schermo-titolo.attivo) body { height
   #schermo-titolo .griglia-categorie .testo small,
   #schermo-titolo .bottone-collezione .testo small { font-size: 15px; }
   #schermo-titolo .biglietto.principale .corpo { padding: 12px 14px 14px; }
+  #schermo-titolo .modi { gap: 10px; }
+  #schermo-titolo .modi .biglietto.principale .corpo { padding: 10px 6px 12px; font-size: 12px; }
+  #schermo-titolo .modi .testo small { font-size: 16px; }
+  #schermo-titolo .modi .biglietto.principale::after { top: 4px; right: 6px; font-size: 18px; }
   #schermo-titolo .bottone-collezione .corpo { padding: 8px 12px 10px; font-size: 12px; }
   #schermo-titolo .menu { padding: 12px 12px 14px; }
   #schermo-titolo .descrizione { font-size: 18px; }

@@ -42,12 +42,20 @@
         Devi appenderla al punto giusto del filo, così che la fila resti in ordine
         dal più piccolo al più grande.</p>
       <ol>
-        <li>Scegli un album (una grandezza) oppure il <b>rullino a sorpresa</b>.</li>
+        <li>Scegli una modalità: la <b>sfida del giorno</b> oppure la partita <b>infinita</b>.</li>
         <li>Sul filo c'è già una carta. Ne peschi un'altra e scegli tra quali due foto va.</li>
         <li>Se indovini, la carta resta lì e prendi punti. Se sbagli, o se finiscono i 15 secondi,
           perdi una vita e la carta va comunque al suo posto.</li>
-        <li>La partita dura 20 carte. Hai 3 vite.</li>
+        <li>Hai 3 vite: quando le finisci, la partita è finita.</li>
       </ol>
+      <h3>MODALITÀ</h3>
+      <ul>
+        <li><b>Sfida del giorno</b>: ogni giorno un tema e una grandezza (per esempio «Fiumi · Lunghezza»),
+          12 carte uguali per tutti. Si gioca <b>una volta al giorno</b>: se esci a metà, conta il punteggio
+          fatto fino lì. Poi puoi condividere il risultato. La sfida cambia a mezzanotte (ora del tuo dispositivo).</li>
+        <li><b>Infinita</b>: scegli un album (una grandezza) oppure il <b>rullino a sorpresa</b>,
+          e le carte continuano finché hai vite. C'è un record per ogni grandezza.</li>
+      </ul>
       <p>A fine partita vedi la fila completa con le misure vere e una scala logaritmica,
         per capire quanto sono lontane davvero le cose (un'ape e una balena non stanno sullo
         stesso righello!).</p>
@@ -110,6 +118,7 @@
         <b>solo nel tuo browser</b> (<code>localStorage</code>):</p>
       <ul>
         <li><code>infila-record-…</code>: il tuo record per ogni grandezza;</li>
+        <li><code>infila-giornaliera</code>: la sfida del giorno che hai giocato (data, tema, punti e carte giuste o sbagliate);</li>
         <li><code>infila-partite</code>: quante partite hai giocato;</li>
         <li><code>infila-audio</code>: se gli effetti sonori sono accesi o spenti;</li>
         <li><code>infila-musica</code>: se la musica è accesa o spenta;</li>

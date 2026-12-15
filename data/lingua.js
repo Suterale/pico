@@ -43,7 +43,12 @@
       'menu.passo1': '<b>Scatta</b><span>Ogni foto mostra un oggetto con una misura segreta.</span>',
       'menu.passo2': '<b>Appendila</b><span>Scegli il punto giusto del filo. Più è stretto, più punti vale.</span>',
       'menu.passo3': '<b>Fai serie</b><span>Tre vite, 15 secondi a foto. Le serie moltiplicano i punti.</span>',
+      'menu.giornaliera': '☀ SFIDA DEL GIORNO',
+      'menu.infinita': '∞ INFINITA',
       'menu.sorpresa': '▶ RULLINO A SORPRESA',
+      'inf.modalita': 'MODALITÀ',
+      'inf.titolo': '∞ INFINITA',
+      'inf.descrizione': 'Le carte non finiscono: vai avanti finché hai vite.',
       'menu.oppure': "OPPURE SCEGLI L'ALBUM",
       'menu.collezione': 'COLLEZIONE',
       'menu.vite': '3 vite',
@@ -123,6 +128,13 @@
       invitoCondivisione: 'Riesci a battermi?',
       testoMenu: 'Prova Pico! Metti in fila le carte, dal più piccolo al più grande!',
       copiatoChip: '✓ COPIATO',
+      giornalieraFatta: (p) => `✓ fatta · ${p} punti · condividi`,
+      giornalieraFine: 'Sfida del giorno finita: domani c\'è un tema nuovo!',
+      testoGiornaliera: (data, tema, g, voto, punti, righe, invito) =>
+        `Pico del ${data} · ${tema} · ${g}\n${righe}\nvoto ${voto} · ${punti} punti\n${invito}`,
+      infinitaSotto: 'album o rullino a sorpresa',
+      recordInfinita: (r) => `★ record ${r}`,
+      mazzoInfinito: '∞ carte nel mazzo',
       menoPiu: '← MENO', piuPiu: 'PIÙ →',
 
       // collezione
@@ -143,7 +155,12 @@
       'menu.passo1': '<b>Snap</b><span>Every photo shows a thing with a secret measure.</span>',
       'menu.passo2': '<b>Hang it</b><span>Pick the right spot on the line. The tighter the gap, the more points.</span>',
       'menu.passo3': '<b>Go on a streak</b><span>Three lives, 15 seconds a photo. Streaks multiply your points.</span>',
+      'menu.giornaliera': '☀ DAILY CHALLENGE',
+      'menu.infinita': '∞ ENDLESS',
       'menu.sorpresa': '▶ SURPRISE ROLL',
+      'inf.modalita': 'MODE',
+      'inf.titolo': '∞ ENDLESS',
+      'inf.descrizione': "The cards never run out: keep going as long as you have lives.",
       'menu.oppure': 'OR PICK AN ALBUM',
       'menu.collezione': 'COLLECTION',
       'menu.vite': '3 lives',
@@ -221,6 +238,13 @@
       invitoCondivisione: 'Can you beat me?',
       testoMenu: 'Try Pico! Put the cards in line, from the smallest to the biggest!',
       copiatoChip: '✓ COPIED',
+      giornalieraFatta: (p) => `✓ done · ${p} points · share`,
+      giornalieraFine: 'Daily challenge done: tomorrow brings a new theme!',
+      testoGiornaliera: (data, tema, g, voto, punti, righe, invito) =>
+        `Pico, ${data} · ${tema} · ${g}\n${righe}\ngrade ${voto} · ${punti} points\n${invito}`,
+      infinitaSotto: 'album or surprise roll',
+      recordInfinita: (r) => `★ record ${r}`,
+      mazzoInfinito: '∞ cards in the deck',
       menoPiu: '← LESS', piuPiu: 'MORE →',
 
       tutte: 'All',
@@ -261,6 +285,7 @@
     for (const [g, tr] of Object.entries(GRANDEZZE_EN)) {
       if (window.GRANDEZZE && window.GRANDEZZE[g]) Object.assign(window.GRANDEZZE[g], tr);
     }
+    for (const tema of window.TEMI || []) if (tema.en) tema.nome = tema.en;
     const nomi = window.EN_NOMI || {}, note = window.EN_NOTE || {}, frasi = window.EN_FRASI || {};
     for (const o of window.OGGETTI || []) {
       if (nomi[o.id]) o.nome = nomi[o.id];

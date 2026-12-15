@@ -10,7 +10,8 @@
   const VITE = 3;
   const SECONDI_PER_CARTA = 15;
   const TOLLERANZA = 1.02;       // valori quasi uguali: vanno bene entrambe le posizioni
-  const CARTE_PER_PARTITA = 20;  // carte pescate per partita, compresa quella di partenza
+  const CARTE_SFIDA = 12;        // carte della sfida del giorno, compresa quella di partenza
+  const INIZIO_CALENDARIO = Date.UTC(2026, 0, 1); // giorno 0 del calendario delle sfide del giorno
   const DISTANZA_MINIMA = 1.05;  // nello stesso mazzo, due carte differiscono almeno del 5%
   const PUNTI_BASE = 100;
   const SPRITE_LATO = 32;
@@ -18,6 +19,10 @@
   const CHIAVE_AUDIO = 'infila-audio';   // effetti sonori
   const CHIAVE_MUSICA = 'infila-musica'; // musica di sottofondo
   const CHIAVE_PARTITE = 'infila-partite';
+  const CHIAVE_GIORNALIERA = 'infila-giornaliera'; // sfida del giorno: data, tema, punti, esiti
+  // record della modalità infinita, uno per grandezza: infila-record-infinita-<g>
+  // (le vecchie chiavi infila-record-<g> erano delle partite da 20 carte, che non ci sono più)
+  const RECORD_INFINITA = 'infinita-';
 
   // voto finale in base al punteggio (bonus vite compreso)
   const GRADI = [
@@ -108,9 +113,10 @@
   // l'unità non va mai a capo da sola (es. "km/" + "h")
   const htmlMisura = (g, v) => fmtMisura(g, v).replace(/ (\S+)$/, ' <span class="unita">$1</span>');
 
-  const mescola = (a) => {
+  // rnd: generatore di numeri casuali (Math.random, o uno con seme per la sfida del giorno)
+  const mescola = (a, rnd = Math.random) => {
     for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(rnd() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
@@ -597,7 +603,8 @@
     vite: $('hud-vite'), punti: $('hud-punti'), combo: $('hud-combo'),
     audio: $('btn-audio'), audioTitolo: $('btn-audio-titolo'),
     musica: $('btn-musica'), musicaTitolo: $('btn-musica-titolo'),
-    categorie: $('scelta-categoria'), numeroPartita: $('numero-partita'), chipRecord: $('chip-record'),
+    categorie: $('scelta-categoria'), chipRecord: $('chip-record'),
+    giornalieraInfo: $('giornaliera-info'), infinitaInfo: $('infinita-info'),
     nomeSfida: $('nome-sfida'), verso: $('verso'),
     pescata: $('carta-pescata'), palco: document.querySelector('#schermo-gioco .palco'), messaggio: $('messaggio'), timerBarra: $('timer-barra'),
     mazzo: $('mazzo'), molt: $('moltiplicatore'),
@@ -615,13 +622,15 @@
     if (window.Musica) window.Musica.schermo(id); // musica di sottofondo (musica.js)
   }
 
-  const leggiRecord = (g) => Number(memoria.leggi(CHIAVE_RECORD + g) || 0);
+  const leggiRecord = (g) => Number(memoria.leggi(CHIAVE_RECORD + RECORD_INFINITA + g) || 0);
   const partiteGiocate = () => Number(memoria.leggi(CHIAVE_PARTITE) || 0);
 
   // ---------------- Stato ----------------
   const stato = {
     partita: 0,     // id della partita in corso: i timer di partite vecchie si ignorano
     scelta: null,
+    modo: 'infinita', // 'infinita' o 'giornaliera'
+    sfida: null,     // sfida del giorno in corso: { data, tema, g, mazzo }
     g: null,
     totaleCarte: 0,
     mazzo: [],
@@ -955,24 +964,120 @@
   // ---------------- Flusso di gioco ----------------
   // pesca a caso fino a "quante" carte della grandezza g, scartando quelle troppo
   // vicine (meno di DISTANZA_MINIMA volte) a una carta già scelta
-  function scegliCarte(g, quante) {
+  function scegliCarte(g, quante, oggetti = OGGETTI, rnd = Math.random) {
     const scelte = [];
-    for (const c of mescola(OGGETTI.filter((o) => o.misure[g] != null).map((o) => creaCarta(o, g)))) {
+    for (const c of mescola(oggetti.filter((o) => o.misure[g] != null).map((o) => creaCarta(o, g)), rnd)) {
       if (scelte.length >= quante) break;
       if (scelte.every((s) => Math.max(s.v, c.v) / Math.min(s.v, c.v) >= DISTANZA_MINIMA)) scelte.push(c);
     }
     return scelte;
   }
 
+  // ---------------- Sfida del giorno ----------------
+  // Ogni giorno un tema (data/temi.js) e una grandezza, con le stesse carte per tutti:
+  // tutto si ricava dalla data con un generatore a seme, senza server.
+
+  // generatore pseudocasuale con seme (hash del testo + mulberry32)
+  function casualeConSeme(testo) {
+    let h = 1779033703 ^ testo.length;
+    for (let i = 0; i < testo.length; i++) {
+      h = Math.imul(h ^ testo.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    let a = h >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // data locale del giocatore, 'AAAA-MM-GG' (come Wordle: la sfida cambia a mezzanotte di casa sua)
+  function oggi() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function numeroGiorno(data) {
+    const [a, m, g] = data.split('-').map(Number);
+    return Math.round((Date.UTC(a, m - 1, g) - INIZIO_CALENDARIO) / 864e5);
+  }
+  function dataBreve(data) {
+    const [a, m, g] = data.split('-').map(Number);
+    return new Date(a, m - 1, g).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' });
+  }
+
+  // Coppie tema + grandezza con almeno CARTE_SFIDA carte, in un ordine che si rimescola a ogni giro
+  // del calendario: in un giro nessuna coppia si ripete. Cambiare data/temi.js cambia i giorni seguenti.
+  const cacheSfida = {};
+  function sfidaDelGiorno(data) {
+    if (cacheSfida[data] !== undefined) return cacheSfida[data];
+    const perId = new Map(OGGETTI.map((o) => [o.id, o]));
+    const coppie = [];
+    for (const tema of window.TEMI || []) {
+      for (const g of Object.keys(GRANDEZZE)) {
+        const oggetti = tema.carte.map((id) => perId.get(id)).filter((o) => o && o.misure[g] != null);
+        if (oggetti.length >= CARTE_SFIDA) coppie.push({ tema, g, oggetti });
+      }
+    }
+    let sfida = null;
+    if (coppie.length) {
+      const n = numeroGiorno(data);
+      const giro = Math.floor(n / coppie.length);
+      const ordine = mescola(coppie.slice(), casualeConSeme(`giro-${giro}`));
+      // se le carte di una coppia sono troppo vicine tra loro per farne CARTE_SFIDA, si passa alla seguente
+      for (let k = 0; k < ordine.length && !sfida; k++) {
+        const c = ordine[(((n + k) % ordine.length) + ordine.length) % ordine.length];
+        const mazzo = scegliCarte(c.g, CARTE_SFIDA, c.oggetti, casualeConSeme(`${data}|${c.tema.id}|${c.g}`));
+        if (mazzo.length === CARTE_SFIDA) sfida = { data, tema: c.tema, g: c.g, mazzo };
+      }
+    }
+    cacheSfida[data] = sfida;
+    return sfida;
+  }
+
+  // la sfida di oggi già giocata (anche a metà: un solo tentativo al giorno), oppure null
+  function giornalieraFatta() {
+    try {
+      const r = JSON.parse(memoria.leggi(CHIAVE_GIORNALIERA) || 'null');
+      return r && r.data === oggi() ? r : null;
+    } catch (e) { return null; }
+  }
+  function salvaGiornaliera(finita) {
+    if (stato.modo !== 'giornaliera' || !stato.sfida) return;
+    memoria.scrivi(CHIAVE_GIORNALIERA, JSON.stringify({
+      data: stato.sfida.data, tema: stato.sfida.tema.id, g: stato.g,
+      punti: stato.punti, esiti: stato.esiti, finita,
+    }));
+  }
+
+  // nome della sfida in corso: "∞ Peso" o "Animali · Peso"
+  function nomeSfida() {
+    const nome = GRANDEZZE[stato.g].nome;
+    return stato.modo === 'giornaliera' ? `${stato.sfida.tema.nome} · ${nome}` : `∞ ${nome}`;
+  }
+
+  // scelta: una grandezza (album) o 'casuale' per la modalità infinita (tutte le carte della grandezza,
+  // si va avanti finché ci sono vite), oppure 'giornaliera' per la sfida del giorno (un tentativo)
   function nuovaPartita(scelta) {
+    if (scelta === 'giornaliera' && (giornalieraFatta() || !sfidaDelGiorno(oggi()))) return;
     stato.partita++;
     memoria.scrivi(CHIAVE_PARTITE, String(partiteGiocate() + 1));
     stato.scelta = scelta;
+    stato.modo = scelta === 'giornaliera' ? 'giornaliera' : 'infinita';
+    stato.sfida = null;
     const chiavi = Object.keys(GRANDEZZE);
-    stato.g = scelta === 'casuale' ? chiavi[Math.floor(Math.random() * chiavi.length)] : scelta;
+    let mazzo;
+    if (stato.modo === 'giornaliera') {
+      stato.sfida = sfidaDelGiorno(oggi());
+      stato.g = stato.sfida.g;
+      mazzo = stato.sfida.mazzo.map((c) => ({ ...c })); // copie: piazza() scrive l'esito sulle carte
+    } else {
+      stato.g = scelta === 'casuale' ? chiavi[Math.floor(Math.random() * chiavi.length)] : scelta;
+      mazzo = scegliCarte(stato.g, Infinity);
+    }
     const info = GRANDEZZE[stato.g];
 
-    const mazzo = scegliCarte(stato.g, CARTE_PER_PARTITA);
     stato.totaleCarte = mazzo.length;
     stato.fila = [mazzo.pop()];
     stato.mazzo = mazzo;
@@ -982,9 +1087,10 @@
     stato.serieMax = 0;
     stato.giuste = 0;
     stato.esiti = [];
+    salvaGiornaliera(false); // da qui il tentativo di oggi è usato, anche se si esce a metà
 
     document.documentElement.style.setProperty('--accento', info.colore);
-    el.nomeSfida.textContent = info.nome.toUpperCase();
+    el.nomeSfida.textContent = nomeSfida().toUpperCase();
     el.verso.textContent = info.verso;
     el.estremoMeno.textContent = `← ${info.meno}`;
     el.estremoPiu.textContent = `${info.piu} →`;
@@ -1007,7 +1113,7 @@
 
     el.messaggio.className = 'messaggio';
     el.messaggio.textContent = t('doveLaMetti');
-    el.mazzo.textContent = t('carteNelMazzo', stato.mazzo.length);
+    el.mazzo.textContent = stato.modo === 'infinita' ? t('mazzoInfinito') : t('carteNelMazzo', stato.mazzo.length);
 
     stato.slotAttivo = Math.floor(stato.fila.length / 2 + 0.5);
     el.fila.classList.remove('bloccata');
@@ -1088,6 +1194,7 @@
     }
 
     aggiornaHud();
+    salvaGiornaliera(false);
     el.fila.classList.add('bloccata');
     disegnaFila({ carta: c, ok: giusto, testo: testoTimbro });
     const nuova = el.fila.querySelector('.etichetta.nuova');
@@ -1259,9 +1366,9 @@
     area.style.height = `${ASSE_Y + 8 + corsie.length * PIN_PASSO + 4}px`;
   }
 
-  function grado() {
+  function grado(punti = stato.punti) {
     let g = GRADI[0];
-    for (const x of GRADI) if (stato.punti >= x.min) g = x;
+    for (const x of GRADI) if (punti >= x.min) g = x;
     return g;
   }
 
@@ -1270,9 +1377,12 @@
     stato.inAttesa = false;
     const bonus = vinto ? 500 * stato.vite : 0;
     stato.punti += bonus;
-    const record = leggiRecord(stato.g);
-    const nuovo = stato.punti > record;
-    if (nuovo) memoria.scrivi(CHIAVE_RECORD + stato.g, String(stato.punti));
+    // record: uno per grandezza nella modalità infinita, nessuno per la sfida del giorno
+    const giornaliera = stato.modo === 'giornaliera';
+    const record = giornaliera ? 0 : leggiRecord(stato.g);
+    const nuovo = !giornaliera && stato.punti > record;
+    if (nuovo) memoria.scrivi(CHIAVE_RECORD + RECORD_INFINITA + stato.g, String(stato.punti));
+    salvaGiornaliera(true);
     const info = GRANDEZZE[stato.g];
 
     el.fineTitolo.textContent = vinto ? t('filaCompleta') : t('viteFinite');
@@ -1281,12 +1391,13 @@
     el.fineTimbro.style.setProperty('--c', gr.colore);
     el.fineTimbro.classList.toggle('voto-s', gr.nome === 'S');
     el.fineTimbro.innerHTML = `<small>${t('voto')}</small><strong>${gr.nome}</strong>`;
-    el.fineSfida.textContent = info.nome;
+    el.fineSfida.textContent = nomeSfida();
     el.fineGiuste.textContent = stato.giuste;
     el.fineSerie.textContent = stato.serieMax;
     el.fineBonus.textContent = bonus ? `+${bonus}` : '—';
     el.fineTotale.textContent = stato.punti;
-    el.fineRecord.textContent = nuovo ? t('nuovoRecord') : t('tuoRecord', record);
+    el.fineRecord.textContent = giornaliera ? t('giornalieraFine') : nuovo ? t('nuovoRecord') : t('tuoRecord', record);
+    $('btn-rigioca').style.display = giornaliera ? 'none' : ''; // la sfida del giorno si gioca una volta
 
     document.documentElement.style.setProperty('--accento', info.colore);
     el.fineMeno.textContent = `← ${info.meno}`;
@@ -1308,33 +1419,45 @@
   const URL_MODULO = '';
   if (URL_MODULO) { const a = $('link-modulo'); a.href = URL_MODULO; a.hidden = false; }
 
-  // daMenu: dal menu principale non c'è una partita, quindi testo generico e conferma sul chip
-  function condividi(daMenu) {
+  const quadratini = (esiti) => esiti.map((g) => (g ? '🟩' : '🟥')).join('');
+
+  // testo da condividere per la sfida del giorno, anche dal menu dopo averla giocata (r: come in giornalieraFatta)
+  function testoGiornaliera(r) {
+    const tema = (window.TEMI || []).find((x) => x.id === r.tema);
+    return t('testoGiornaliera', dataBreve(r.data), tema ? tema.nome : '', GRANDEZZE[r.g].nome,
+      grado(r.punti).nome, r.punti, quadratini(r.esiti), t('invitoCondivisione'));
+  }
+
+  // testo da condividere alla fine di una partita
+  function testoRisultato() {
+    if (stato.modo === 'giornaliera') return testoGiornaliera(giornalieraFatta() || { ...stato, data: stato.sfida.data, tema: stato.sfida.tema.id });
+    return t('testoCondivisione', nomeSfida(), grado().nome, stato.punti, quadratini(stato.esiti), t('invitoCondivisione'));
+  }
+
+  // Condivide testo + link: foglio di condivisione su telefono, altrimenti copia negli appunti.
+  // avviso(ok) si chiama solo quando si copia (col foglio di condivisione il telefono fa da sé).
+  function condividi(testo, avviso) {
     const http = /^https?:$/.test(location.protocol);
     const url = http ? location.origin + location.pathname.replace(/index\.html$/, '') : '';
-    const testo = daMenu === true
-      ? t('testoMenu')
-      : t('testoCondivisione', GRANDEZZE[stato.g].nome, grado().nome, stato.punti,
-          stato.esiti.map((g) => (g ? '🟩' : '🟥')).join(''), t('invitoCondivisione'));
-    const chip = $('btn-condividi-titolo');
-    const avviso = (msg, ok) => {
-      if (daMenu === true) {
-        if (!ok) return;
-        chip.textContent = t('copiatoChip');
-        // setTimeout e non dopo(): deve scattare anche se nel frattempo parte una partita
-        setTimeout(() => { chip.textContent = t('menu.condividi'); }, 1800);
-      } else el.fineCondiviso.textContent = msg;
-    };
     const copia = () => {
       const completo = url ? `${testo} ${url}` : testo;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(completo).then(() => avviso(t('condiviso'), true), () => avviso(t('nonCondiviso'), false));
-      } else avviso(t('nonCondiviso'), false);
+        navigator.clipboard.writeText(completo).then(() => avviso(true), () => avviso(false));
+      } else avviso(false);
     };
     if (navigator.share) {
-      const dati = url ? { text: testo, url } : { text: testo };
-      navigator.share(dati).catch((e) => { if (e && e.name !== 'AbortError') copia(); });
+      navigator.share(url ? { text: testo, url } : { text: testo }).catch((e) => { if (e && e.name !== 'AbortError') copia(); });
     } else copia();
+  }
+
+  // conferma breve scritta su un bottone, poi torna il testo di prima
+  // (setTimeout e non dopo(): deve scattare anche se nel frattempo parte una partita)
+  function confermaSu(nodo, ok) {
+    if (!ok || nodo.dataset.conferma) return;
+    const prima = nodo.innerHTML;
+    nodo.dataset.conferma = '1';
+    nodo.textContent = t('copiatoChip');
+    setTimeout(() => { nodo.innerHTML = prima; delete nodo.dataset.conferma; }, 1800);
   }
 
   function esci() {
@@ -1364,13 +1487,19 @@
       el.categorie.append(b);
     });
 
-    el.numeroPartita.textContent = partiteGiocate() + 1;
+    // bottoni delle due modalità
+    const fatta = giornalieraFatta();
+    const sfida = sfidaDelGiorno(oggi());
+    $('btn-giornaliera').disabled = !sfida;
+    el.giornalieraInfo.textContent = fatta ? t('giornalieraFatta', fatta.punti)
+      : sfida ? `${sfida.tema.emoji} ${sfida.tema.nome} · ${GRANDEZZE[sfida.g].nome}` : '';
     let migliore = null;
     for (const [g, info] of Object.entries(GRANDEZZE)) {
       const r = leggiRecord(g);
       if (r && (!migliore || r > migliore.r)) migliore = { r, nome: info.nome };
     }
     el.chipRecord.textContent = migliore ? t('chipRecord', migliore.r, migliore.nome) : t('nessunRecord');
+    el.infinitaInfo.textContent = migliore ? t('recordInfinita', migliore.r) : t('infinitaSotto');
   }
 
   // ---------------- Eventi ----------------
@@ -1417,11 +1546,22 @@
     if (e.target.classList.contains('dondola')) e.target.classList.remove('dondola');
   });
 
+  // sfida del giorno: se è già stata giocata oggi, il bottone condivide il risultato
+  $('btn-giornaliera').addEventListener('click', () => {
+    const r = giornalieraFatta();
+    if (r) condividi(testoGiornaliera(r), (ok) => confermaSu(el.giornalieraInfo, ok));
+    else nuovaPartita('giornaliera');
+  });
+  $('btn-infinita').addEventListener('click', () => mostraSchermo('schermo-infinita'));
+  $('btn-infinita-esci').addEventListener('click', () => mostraSchermo('schermo-titolo'));
   $('btn-sorpresa').addEventListener('click', () => nuovaPartita('casuale'));
   $('btn-rigioca').addEventListener('click', () => nuovaPartita(stato.scelta));
   $('btn-menu').addEventListener('click', esci);
-  $('btn-condividi').addEventListener('click', () => condividi(false));
-  $('btn-condividi-titolo').addEventListener('click', () => condividi(true));
+  $('btn-condividi').addEventListener('click', () => condividi(testoRisultato(), (ok) => {
+    el.fineCondiviso.textContent = ok ? t('condiviso') : t('nonCondiviso');
+  }));
+  const btnCondividiTitolo = $('btn-condividi-titolo');
+  btnCondividiTitolo.addEventListener('click', () => condividi(t('testoMenu'), (ok) => confermaSu(btnCondividiTitolo, ok)));
   $('btn-esci').addEventListener('click', esci);
   el.audio.addEventListener('click', cambiaAudio);
   el.audioTitolo.addEventListener('click', cambiaAudio);
