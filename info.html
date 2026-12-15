@@ -120,13 +120,13 @@
       <p>Per ricordarsi di te tra una visita e l'altra, il gioco salva alcune informazioni
         <b>solo nel tuo browser</b> (<code>localStorage</code>):</p>
       <ul>
-        <li><code>infila-record-…</code>: il tuo record per ogni grandezza;</li>
-        <li><code>infila-giornaliera</code>: la sfida del giorno che hai giocato (data, tema, punti e carte giuste o sbagliate);</li>
-        <li><code>infila-partite</code>: quante partite hai giocato;</li>
-        <li><code>infila-audio</code>: se gli effetti sonori sono accesi o spenti;</li>
-        <li><code>infila-musica</code>: se la musica è accesa o spenta;</li>
-        <li><code>infila-lingua</code>: la lingua scelta (italiano o inglese);</li>
-        <li><code>infila-sbloccate</code>: le carte della collezione che hai ottenuto.</li>
+        <li><code>pico-record-…</code>: il tuo record per ogni grandezza;</li>
+        <li><code>pico-giornaliera</code>: la sfida del giorno che hai giocato (data, tema, punti e carte giuste o sbagliate);</li>
+        <li><code>pico-partite</code>: quante partite hai giocato;</li>
+        <li><code>pico-audio</code>: se gli effetti sonori sono accesi o spenti;</li>
+        <li><code>pico-musica</code>: se la musica è accesa o spenta;</li>
+        <li><code>pico-lingua</code>: la lingua scelta (italiano o inglese);</li>
+        <li><code>pico-sbloccate</code>: le carte della collezione che hai ottenuto.</li>
       </ul>
       <p>Per giocare anche senza connessione, il browser tiene una copia dei file del gioco
         (non dei tuoi dati). Come per qualunque sito, il servizio di hosting può registrare
@@ -171,13 +171,13 @@
   <script>
     // i link "English" cambiano anche la lingua del gioco
     document.querySelectorAll('[data-lingua]').forEach((a) => a.addEventListener('click', () => {
-      try { localStorage.setItem('infila-lingua', a.dataset.lingua); } catch (e) { /* niente */ }
+      try { localStorage.setItem('pico-lingua', a.dataset.lingua); } catch (e) { /* niente */ }
     }));
     document.getElementById('cancella-dati').addEventListener('click', () => {
       if (!confirm('Cancellare record, partite giocate, collezione e preferenze di Pico?')) return;
       const esito = document.getElementById('esito-cancella');
       try {
-        Object.keys(localStorage).filter((k) => k.startsWith('infila-')).forEach((k) => localStorage.removeItem(k));
+        Object.keys(localStorage).filter((k) => (k.startsWith('pico-') || k.startsWith('infila-'))).forEach((k) => localStorage.removeItem(k));
         esito.textContent = 'Fatto: dati cancellati.';
       } catch {
         esito.textContent = 'Il browser non permette di accedere ai dati salvati.';

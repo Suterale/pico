@@ -1,8 +1,9 @@
 # Pico — guida per gli agenti
 
-Il gioco si chiamava "In fila!": per questo le chiavi di localStorage (`infila-…`) e gli oggetti
-globali (`window.__infila`, `window.InFila`) hanno ancora il vecchio nome. Non rinominarli: si
-perderebbero i record salvati dei giocatori.
+Il gioco si chiamava "In fila!": per questo gli oggetti globali (`window.__infila`, `window.InFila`)
+hanno ancora il vecchio nome. Le chiavi di localStorage ora iniziano con `pico-`: quelle vecchie
+(`infila-…`) le copia nelle nuove la migrazione in cima a `data/lingua.js` (primo script della pagina).
+Rinominare una chiave senza migrazione fa perdere i dati salvati dei giocatori.
 
 Gioco da browser in italiano: si mettono in ordine carte-oggetto per una grandezza
 (peso, lunghezza, tempo, volume, superficie, velocità, temperatura, prezzo, popolazione) indovinando dove va ogni carta.
@@ -16,16 +17,16 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 | `index.html` | schermi `.schermo` (`#schermo-titolo`, `#schermo-infinita` con rullino a sorpresa e album, `#schermo-gioco`, `#schermo-fine`, più `#schermo-collezione`); il JS li trova per `id` |
 | `style.css` | tema grafico; colori e font sono variabili in `:root` (usa quelle, non colori fissi) |
 | `game.js` | tutta la logica, in un'unica IIFE divisa in sezioni `// ------ Nome ------` |
-| `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; le carte si sbloccano quando le piazzi giuste (`piazza()` chiama `window.Collezione.sblocca(id)`, salvate in `infila-sbloccate`); le bloccate sono sagome con `???`. `SBLOCCO_ATTIVO = false` le rende di nuovo tutte visibili |
+| `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; le carte si sbloccano quando le piazzi giuste (`piazza()` chiama `window.Collezione.sblocca(id)`, salvate in `pico-sbloccate`); le bloccate sono sagome con `???`. `SBLOCCO_ATTIVO = false` le rende di nuovo tutte visibili |
 | `data/oggetti.js` | `window.GRANDEZZE` (le 9 grandezze) e `window.OGGETTI` (le misure in unità SI) |
 | `data/extra/*.js` | altre carte per tema; usano `window.UNITA` e `window.arricchisci` (misure in più per carte esistenti). Un file nuovo va in `index.html` e in `PRECARICA` |
 | `data/temi.js` | `window.TEMI`: i temi della sfida del giorno (`id`, `nome`, `en`, `emoji`, `carte`: id degli oggetti). Una coppia tema + grandezza entra nel calendario se ha almeno `CARTE_SFIDA` carte; cambiare i temi cambia le sfide dei giorni seguenti |
 | `data/frasi.js` | `window.FRASI`: una frase per carta (per id), mostrata nella scheda della collezione |
-| `data/lingua.js` | lingua (italiano/inglese): `Lingua.t(chiave, …)` con i testi dell'interfaccia, `Lingua.applica()` (chiamata in cima a `game.js`) che traduce grandezze e carte, `Lingua.cambia(l)` che salva in `infila-lingua` e ricarica la pagina |
+| `data/lingua.js` | lingua (italiano/inglese): `Lingua.t(chiave, …)` con i testi dell'interfaccia, `Lingua.applica()` (chiamata in cima a `game.js`) che traduce grandezze e carte, `Lingua.cambia(l)` che salva in `pico-lingua` e ricarica la pagina |
 | `data/en/` | traduzioni inglesi delle carte: `nomi.js` e `frasi.js` per id, `note.js` per testo italiano della nota |
 | `scripts/wikidata.py` | trova candidati per il dataset → `data/candidati_*.json`, da rivedere a mano |
 | `info.html`, `info-en.html`, `404.html`, `pagine.css` | pagine del sito fuori dal gioco (regole, privacy, crediti; non trovata). `pagine.css` va caricato dopo `style.css` e ne usa le variabili; le sue regole stanno tutte sotto `body.pagina` (nomi come `.testo` esistono anche nel gioco); contiene anche `a.chip`, `.avviso-noscript` e `.sr-solo` usati in `index.html` |
-| `strumenti/` | strumenti per chi sviluppa, non pubblicati col sito: `editor-icone.html`, `compositore.html` (compositore di musica 8-bit a 4 canali; salva in `localStorage` `pico-compositore`, esporta JSON compatto e WAV) |
+| `strumenti/` | strumenti per chi sviluppa, non pubblicati col sito: `editor-icone.html`, `compositore.html` (compositore di musica 8-bit a 4 canali; salva in `localStorage` `strumenti-compositore`, esporta JSON compatto e WAV) |
 | `musica.js`, `data/musica.js` | musica di sottofondo: `data/musica.js` è `window.MUSICA` (testo esportato dal compositore), `musica.js` la suona (`window.Musica.attiva(on)`, `.schermo(id)`, chiamate da `game.js`; tace su `#schermo-fine`, parte al primo gesto). Il motore è una copia di quello del compositore: tienili uguali |
 | `sw.js` | service worker "prima la rete" (con rete lenta, dopo `ATTESA_RETE` ms usa la copia) e lista `PRECARICA`; registrato in fondo a `index.html` solo da http(s) |
 | `manifest.webmanifest`, `icone/` | installazione come app, favicon, `anteprima.png` per Open Graph. Le icone si rigenerano con `python3 scripts/icone.py` (griglia 16×16 nel file) |
@@ -40,7 +41,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   `scelta` è una grandezza (album) o `'casuale'` per la modalità infinita (tutte le carte della grandezza, finché ci sono vite),
   oppure `'giornaliera'` (sfida del giorno). `stato.modo` vale `'infinita'` o `'giornaliera'`. Non c'è più la partita da 20 carte. `esci()` torna al menu.
 - **Sfida del giorno** (sezione omonima di `game.js`): `sfidaDelGiorno(data)` ricava tema, grandezza e 12 carte dalla data
-  con un generatore a seme (`casualeConSeme`), senza server; un tentativo al giorno, salvato in `infila-giornaliera`
+  con un generatore a seme (`casualeConSeme`), senza server; un tentativo al giorno, salvato in `pico-giornaliera`
   dall'inizio della partita (chi esce a metà l'ha usato). Niente record e niente "ANCORA" nello schermo finale.
 - **Condivisione**: `condividi(testo, avviso)` usa il foglio di condivisione del telefono o copia negli appunti;
   i testi sono `testoRisultato()`, `testoGiornaliera(r)` e `t('testoMenu')` (tasto fisso `#btn-condividi-titolo` del menu).
@@ -51,7 +52,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 - **Schermo finale**: `fine()` mostra il rapporto, la fila e `disegnaScala()`, la scala logaritmica in `#fine-scala`.
 - **Costanti** di gioco in cima al file (`VITE`, `SECONDI_PER_CARTA`, `TOLLERANZA`…), quelle della scala
   vicino a `disegnaScala`.
-- **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `infila-record-infinita-<g>` (record della modalità infinita; le vecchie `infila-record-<g>` delle partite da 20 carte non si usano più), `infila-giornaliera`, `infila-audio` (effetti sonori), `infila-musica` (musica; se manca vale `infila-audio`), `infila-partite`, `infila-sbloccate` (carte della collezione, scritta da `collezione.js`).
+- **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `pico-record-infinita-<g>` (record della modalità infinita; le vecchie `infila-record-<g>` delle partite da 20 carte la migrazione le cancella), `pico-giornaliera`, `pico-audio` (effetti sonori), `pico-musica` (musica; se manca vale `pico-audio`), `pico-partite`, `pico-sbloccate` (carte della collezione, scritta da `collezione.js`).
 
 ## Convenzioni
 
@@ -86,7 +87,8 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 
 - Un file JS o CSS nuovo va anche in `PRECARICA` di `sw.js` (e se la lista cambia, aumenta `VERSIONE`).
 - Una nuova chiave di localStorage va elencata nella sezione Privacy di `info.html`
-  (il bottone "Cancella i miei dati" toglie tutte le chiavi che iniziano con `infila-`).
+  (il bottone "Cancella i miei dati" toglie tutte le chiavi che iniziano con `pico-`, e le vecchie `infila-`).
+  Le chiavi degli strumenti iniziano invece con `strumenti-`, così quel bottone non le tocca.
 - Se cambiano regole o punteggio, aggiorna anche le sezioni "Come si gioca" e "Punti" di `info.html`.
 
 ## Verifica

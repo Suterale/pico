@@ -15,13 +15,13 @@
   const DISTANZA_MINIMA = 1.05;  // nello stesso mazzo, due carte differiscono almeno del 5%
   const PUNTI_BASE = 100;
   const SPRITE_LATO = 32;
-  const CHIAVE_RECORD = 'infila-record-';
-  const CHIAVE_AUDIO = 'infila-audio';   // effetti sonori
-  const CHIAVE_MUSICA = 'infila-musica'; // musica di sottofondo
-  const CHIAVE_PARTITE = 'infila-partite';
-  const CHIAVE_GIORNALIERA = 'infila-giornaliera'; // sfida del giorno: data, tema, punti, esiti
-  // record della modalità infinita, uno per grandezza: infila-record-infinita-<g>
-  // (le vecchie chiavi infila-record-<g> erano delle partite da 20 carte, che non ci sono più)
+  // chiavi di localStorage: tutte iniziano con pico- (le vecchie infila-… le migra data/lingua.js)
+  const CHIAVE_RECORD = 'pico-record-';
+  const CHIAVE_AUDIO = 'pico-audio';   // effetti sonori
+  const CHIAVE_MUSICA = 'pico-musica'; // musica di sottofondo
+  const CHIAVE_PARTITE = 'pico-partite';
+  const CHIAVE_GIORNALIERA = 'pico-giornaliera'; // sfida del giorno: data, tema, punti, esiti
+  // record della modalità infinita, uno per grandezza: pico-record-infinita-<g>
   const RECORD_INFINITA = 'infinita-';
 
   // voto finale in base al punteggio (bonus vite compreso)

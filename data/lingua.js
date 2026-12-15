@@ -1,13 +1,33 @@
 // Lingua del gioco: italiano (originale) o inglese.
-// - La scelta si salva in localStorage ('infila-lingua'); la prima volta si segue il browser.
+// - La scelta si salva in localStorage ('pico-lingua'); la prima volta si segue il browser.
 // - Cambiare lingua ricarica la pagina: così dati, menu e carte ripartono già tradotti.
 // - Testi dell'interfaccia: Lingua.t('chiave', ...argomenti). Una voce può essere una funzione.
 // - Testi fissi dell'HTML: attributi data-t (innerHTML), data-t-aria, data-t-title, data-t-placeholder, data-t-href.
 // - Carte: i dati restano in italiano in data/; Lingua.applica() (chiamata in cima a game.js)
 //   sovrascrive nomi, note e frasi con quelli di data/en/ (window.EN_NOMI, EN_NOTE, EN_FRASI).
 //   Un nome o una nota senza traduzione resta in italiano; una frase senza traduzione non si mostra.
+// Migrazione dei dati salvati (dicembre 2026): il gioco si chiamava "In fila!" e le chiavi di
+// localStorage iniziavano con "infila-"; ora iniziano con "pico-". Questo file è il primo script
+// della pagina, quindi copia qui le vecchie chiavi nelle nuove (senza sovrascrivere quelle nuove) e
+// cancella le vecchie. Le chiavi infila-record-<g> delle vecchie partite da 20 carte non servono più
+// e si cancellano soltanto. Le chiavi degli strumenti (pico-compositore, pico-editor-icone) passano a
+// strumenti-…, così il bottone "Cancella i miei dati" (che toglie le pico-…) non le tocca.
+// Si può togliere quando nessun giocatore avrà più dati vecchi.
 (function () {
-  const CHIAVE = 'infila-lingua';
+  try {
+    const STRUMENTI = { 'pico-compositore': 'strumenti-compositore', 'pico-editor-icone': 'strumenti-editor-icone' };
+    const vecchie = Object.keys(localStorage).filter((k) => k.startsWith('infila-') || STRUMENTI[k]);
+    for (const k of vecchie) {
+      const nuova = STRUMENTI[k] ||
+        (k.startsWith('infila-record-') && !k.startsWith('infila-record-infinita-') ? null : 'pico-' + k.slice(7));
+      if (nuova && localStorage.getItem(nuova) === null) localStorage.setItem(nuova, localStorage.getItem(k));
+      localStorage.removeItem(k);
+    }
+  } catch (e) { /* localStorage non disponibile o pieno: si riprova al prossimo avvio */ }
+})();
+
+(function () {
+  const CHIAVE = 'pico-lingua';
   const LINGUE = ['it', 'en'];
 
   function iniziale() {

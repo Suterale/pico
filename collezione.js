@@ -20,7 +20,7 @@
 
   // ---------------- 1. Stato di sblocco ----------------
   const SBLOCCO_ATTIVO = true;
-  const CHIAVE_SBLOCCATE = 'infila-sbloccate';
+  const CHIAVE_SBLOCCATE = 'pico-sbloccate';
 
   const sbloccate = new Set(leggiSbloccate());
   const ascoltatori = [];

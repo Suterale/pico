@@ -122,13 +122,13 @@
       <p>To remember you between visits, the game saves a few pieces of information
         <b>only in your browser</b> (<code>localStorage</code>):</p>
       <ul>
-        <li><code>infila-record-…</code>: your record for each quantity;</li>
-        <li><code>infila-giornaliera</code>: the daily challenge you played (date, theme, points and right or wrong cards);</li>
-        <li><code>infila-partite</code>: how many games you've played;</li>
-        <li><code>infila-audio</code>: whether sound effects are on or off;</li>
-        <li><code>infila-musica</code>: whether music is on or off;</li>
-        <li><code>infila-lingua</code>: the language you chose (Italian or English);</li>
-        <li><code>infila-sbloccate</code>: the collection cards you've unlocked.</li>
+        <li><code>pico-record-…</code>: your record for each quantity;</li>
+        <li><code>pico-giornaliera</code>: the daily challenge you played (date, theme, points and right or wrong cards);</li>
+        <li><code>pico-partite</code>: how many games you've played;</li>
+        <li><code>pico-audio</code>: whether sound effects are on or off;</li>
+        <li><code>pico-musica</code>: whether music is on or off;</li>
+        <li><code>pico-lingua</code>: the language you chose (Italian or English);</li>
+        <li><code>pico-sbloccate</code>: the collection cards you've unlocked.</li>
       </ul>
       <p>So you can play offline too, the browser keeps a copy of the game's files
         (not of your data). As with any website, the hosting service may record
@@ -172,13 +172,13 @@
   <script>
     // i link "Italiano" cambiano anche la lingua del gioco
     document.querySelectorAll('[data-lingua]').forEach((a) => a.addEventListener('click', () => {
-      try { localStorage.setItem('infila-lingua', a.dataset.lingua); } catch (e) { /* niente */ }
+      try { localStorage.setItem('pico-lingua', a.dataset.lingua); } catch (e) { /* niente */ }
     }));
     document.getElementById('cancella-dati').addEventListener('click', () => {
       if (!confirm('Delete Pico records, games played, collection and preferences?')) return;
       const esito = document.getElementById('esito-cancella');
       try {
-        Object.keys(localStorage).filter((k) => k.startsWith('infila-')).forEach((k) => localStorage.removeItem(k));
+        Object.keys(localStorage).filter((k) => (k.startsWith('pico-') || k.startsWith('infila-'))).forEach((k) => localStorage.removeItem(k));
         esito.textContent = 'Done: data deleted.';
       } catch {
         esito.textContent = "Your browser doesn't allow access to saved data.";

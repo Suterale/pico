@@ -166,7 +166,14 @@
   'use strict';
 
   // ---------------- Costanti ----------------
-  const CHIAVE = 'pico-compositore'; // non inizia con infila-: è solo dello strumento, non del gioco
+  // non inizia con pico-: è solo dello strumento, e "Cancella i miei dati" del gioco non la tocca
+  const CHIAVE = 'strumenti-compositore';
+  try { // fino a dicembre 2026 si chiamava pico-compositore
+    if (localStorage.getItem(CHIAVE) === null && localStorage.getItem('pico-compositore') !== null) {
+      localStorage.setItem(CHIAVE, localStorage.getItem('pico-compositore'));
+      localStorage.removeItem('pico-compositore');
+    }
+  } catch (e) { /* niente */ }
   const NOTA_MIN = 36, NOTA_MAX = 84; // do2 … do6
   const RIGHE = NOTA_MAX - NOTA_MIN + 1;
   const TASTI = 50, RIGA = 14, TESTA = 20; // misure del rullo in px
