@@ -438,6 +438,7 @@ button.chip:hover { color: var(--crema); }
 .messaggio { font-size: 28px; font-weight: 600; line-height: 1.2; min-height: 2.4em; }
 .messaggio.giusto { color: var(--ok); }
 .messaggio.sbagliato { color: var(--ko); }
+.nuova-in-collezione { display: inline-block; font-size: .7em; color: var(--prugna-2); white-space: nowrap; }
 
 .timer {
   height: 16px;

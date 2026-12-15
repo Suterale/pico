@@ -52,14 +52,12 @@ Dal menu, **Collezione** apre l'album con tutte le carte: si filtra per grandezz
 per nome, si ordina per numero, nome o misura, e cliccando una carta si apre la scheda
 con tutte le sue misure (← → per sfogliare, Esc per chiudere).
 
-Lo sblocco delle carte è già previsto ma spento: in `collezione.js`
-`SBLOCCO_ATTIVO = false`, quindi tutte le carte sono visibili. Per attivarlo:
+All'inizio le carte sono sagome con nome `???`: una carta si sblocca quando la piazzi
+giusta in una partita (in qualunque modalità) e resta nella collezione, salvata in `localStorage`.
 
-- mettere `SBLOCCO_ATTIVO = true` (le carte non sbloccate diventano sagome con nome `???`);
-- chiamare `window.Collezione.sblocca(id)` dal gioco quando si ottiene una carta
-  (restituisce `true` se è nuova); le carte ottenute si salvano in `localStorage`;
-- `Collezione.alSblocco(fn)` avvisa a ogni nuova carta, `Collezione.conteggio()` dà
-  `{ sbloccate, totale }`.
+- `window.Collezione.sblocca(id)` (chiamata da `piazza()` in `game.js`) restituisce `true` se la carta è nuova;
+- `Collezione.alSblocco(fn)` avvisa a ogni nuova carta, `Collezione.conteggio()` dà `{ sbloccate, totale }`;
+- con `SBLOCCO_ATTIVO = false` in `collezione.js` tutte le carte tornano visibili.
 
 Le carte si identificano con l'`id` dell'oggetto: non cambiare gli id esistenti,
 o le carte già sbloccate andrebbero perse.

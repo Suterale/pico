@@ -1180,6 +1180,13 @@
       testoPopup = `+${guadagno}${m > 1 ? ` ×${m}` : ''}`;
       el.messaggio.className = 'messaggio giusto';
       el.messaggio.textContent = `${t('giusto')} ${dove}`;
+      // indovinata: la carta entra nella collezione (window.Collezione è in collezione.js)
+      if (window.Collezione && window.Collezione.SBLOCCO_ATTIVO && window.Collezione.sblocca(c.o.id)) {
+        const n = document.createElement('span');
+        n.className = 'nuova-in-collezione';
+        n.textContent = t('nuovaInCollezione');
+        el.messaggio.append(' ', n);
+      }
       SUONI.giusto(stato.serie);
       el.punti.classList.remove('pop');
       void el.punti.offsetWidth;

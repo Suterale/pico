@@ -7,11 +7,9 @@
 //  1. lo STATO DI SBLOCCO (quali carte il giocatore ha già ottenuto);
 //  2. lo SCHERMO della collezione, che chiede solo "questa carta è sbloccata?".
 //
-// Per ora lo sblocco è spento (SBLOCCO_ATTIVO = false) e tutte le carte sono visibili.
-// Quando lo implementeremo:
-//  - mettere SBLOCCO_ATTIVO = true;
-//  - chiamare window.Collezione.sblocca(id) dal gioco nel momento scelto
-//    (es. carta indovinata, fine partita, pacchetto…); restituisce true se la carta è nuova.
+// Una carta si sblocca quando il giocatore la piazza giusta (game.js, piazza(), chiama
+// window.Collezione.sblocca(id), che restituisce true se la carta è nuova).
+// Con SBLOCCO_ATTIVO = false tutte le carte tornano visibili.
 // Le carte si identificano con l'id dell'oggetto (stabile), non con il numero N°
 // (che dipende dall'ordine dei file di dati).
 // =====================================================================
@@ -21,7 +19,7 @@
   const perId = new Map(OGGETTI.map((o) => [o.id, o]));
 
   // ---------------- 1. Stato di sblocco ----------------
-  const SBLOCCO_ATTIVO = false;
+  const SBLOCCO_ATTIVO = true;
   const CHIAVE_SBLOCCATE = 'infila-sbloccate';
 
   const sbloccate = new Set(leggiSbloccate());
