@@ -1,0 +1,218 @@
+[
+  {
+    "wikidata": "Q2",
+    "nome": "Terra",
+    "descrizione": "terzo pianeta del sistema solare",
+    "valore_si": 29777.777777777777,
+    "proprieta": "P2052",
+    "sitelinks": 370
+  },
+  {
+    "wikidata": "Q319",
+    "nome": "Giove",
+    "descrizione": "quinto pianeta del Sistema Solare",
+    "valore_si": 13070.0,
+    "proprieta": "P2052",
+    "sitelinks": 271
+  },
+  {
+    "wikidata": "Q193",
+    "nome": "Saturno",
+    "descrizione": "sesto pianeta del sistema solare",
+    "valore_si": 9644.6,
+    "proprieta": "P2052",
+    "sitelinks": 263
+  },
+  {
+    "wikidata": "Q332",
+    "nome": "Nettuno",
+    "descrizione": "ottavo pianeta del sistema solare",
+    "valore_si": 5430.0,
+    "proprieta": "P2052",
+    "sitelinks": 254
+  },
+  {
+    "wikidata": "Q9128",
+    "nome": "luce",
+    "descrizione": "radiazione elettromagnetica visibile all'occhio umano",
+    "valore_si": 299792458.0,
+    "proprieta": "P2052",
+    "sitelinks": 230
+  },
+  {
+    "wikidata": "Q25173",
+    "nome": "RMS Titanic",
+    "descrizione": "transatlantico britannico, naufragato il 15 aprile del 1912 a causa di uno scontro con un iceberg",
+    "valore_si": 12.346666666666666,
+    "proprieta": "P2052",
+    "sitelinks": 160
+  },
+  {
+    "wikidata": "Q23907",
+    "nome": "cheetah",
+    "descrizione": "specie di animali della famiglia Felidae",
+    "valore_si": 33.333333333333336,
+    "proprieta": "P2052",
+    "sitelinks": 151
+  },
+  {
+    "wikidata": "Q36101",
+    "nome": "Phascolarctos cinereus",
+    "descrizione": "specie di animali della famiglia Phascolarctidae",
+    "valore_si": 1.2,
+    "proprieta": "P2052",
+    "sitelinks": 129
+  },
+  {
+    "wikidata": "Q4504",
+    "nome": "Varanus komodoensis",
+    "descrizione": "grossa specie di lucertola diffusa in alcune isole indonesiane",
+    "valore_si": 5.555555555555555,
+    "proprieta": "P2052",
+    "sitelinks": 103
+  },
+  {
+    "wikidata": "Q48469",
+    "nome": "Voyager 1",
+    "descrizione": "sonda interplanetaria",
+    "valore_si": 16999.49,
+    "proprieta": "P2052",
+    "sitelinks": 101
+  },
+  {
+    "wikidata": "Q48475",
+    "nome": "Voyager 2",
+    "descrizione": "sonda spaziale",
+    "valore_si": 15374.14,
+    "proprieta": "P2052",
+    "sitelinks": 93
+  },
+  {
+    "wikidata": "Q48461",
+    "nome": "New Horizons",
+    "descrizione": "sonda spaziale",
+    "valore_si": 13570.0,
+    "proprieta": "P2052",
+    "sitelinks": 93
+  },
+  {
+    "wikidata": "Q15978631",
+    "nome": "Q15978631",
+    "descrizione": "specie di mammifero",
+    "valore_si": 12.42,
+    "proprieta": "P2052",
+    "sitelinks": 80
+  },
+  {
+    "wikidata": "Q6537379",
+    "nome": "deambulazione",
+    "descrizione": "one of the main gaits of locomotion among legged animals, typically slower than running and other gaits; characterized by a 'vaulting' movement of the body over the legs, frequently described as an inverted pendulum",
+    "valore_si": 0.9,
+    "proprieta": "P2052",
+    "sitelinks": 79
+  },
+  {
+    "wikidata": "Q29261",
+    "nome": "Q29261",
+    "descrizione": "aereo caccia multiruolo prodotto dalla azienda Lockheed Martin con la partecipazione di Northrop Grumman, Pratt & Whitney e BAE Systems di quinta generazione",
+    "valore_si": 548.6111111111111,
+    "proprieta": "P2052",
+    "sitelinks": 77
+  },
+  {
+    "wikidata": "Q164338",
+    "nome": "Shinkansen",
+    "descrizione": "alta velocità nipponica",
+    "valore_si": 85.83333333333333,
+    "proprieta": "P2052",
+    "sitelinks": 77
+  },
+  {
+    "wikidata": "Q166530",
+    "nome": "velocità di fuga",
+    "descrizione": "velocità minima che un corpo deve avere in una certa posizione per potersi allontanare indefinitamente da un campo a cui è soggetto",
+    "valore_si": 11186.0,
+    "proprieta": "P2052",
+    "sitelinks": 76
+  },
+  {
+    "wikidata": "Q190035",
+    "nome": "onda gravitazionale",
+    "descrizione": "deformazione dello spaziotempo",
+    "valore_si": 299792458.0,
+    "proprieta": "P2052",
+    "sitelinks": 76
+  },
+  {
+    "wikidata": "Q103585",
+    "nome": "gravitone",
+    "descrizione": "ipotetica particella elementare responsabile della trasmissione della forza di gravità",
+    "valore_si": 299792458.0,
+    "proprieta": "P2052",
+    "sitelinks": 73
+  },
+  {
+    "wikidata": "Q59103",
+    "nome": "Pioneer 10",
+    "descrizione": "sonda spaziale lanciata nel marzo 1972",
+    "valore_si": 16650.0,
+    "proprieta": "P2052",
+    "sitelinks": 72
+  },
+  {
+    "wikidata": "Q185757",
+    "nome": "hovercraft",
+    "descrizione": "veicolo",
+    "valore_si": 41.666666666666664,
+    "proprieta": "P2052",
+    "sitelinks": 69
+  },
+  {
+    "wikidata": "Q129337",
+    "nome": "TGV",
+    "descrizione": "convogli a trazione elettrica francesi progettati dalla SNCF",
+    "valore_si": 88.88888888888889,
+    "proprieta": "P2052",
+    "sitelinks": 68
+  },
+  {
+    "wikidata": "Q172610",
+    "nome": "Bugatti Veyron",
+    "descrizione": "autovettura del 2005 prodotta dalla Bugatti",
+    "valore_si": 113.46388888888889,
+    "proprieta": "P2052",
+    "sitelinks": 65
+  },
+  {
+    "wikidata": "Q173708",
+    "nome": "Perseidi",
+    "descrizione": "sciame meteorico con picco di visibilità attorno al 12 agosto",
+    "valore_si": 59000.0,
+    "proprieta": "P2052",
+    "sitelinks": 64
+  },
+  {
+    "wikidata": "Q34945",
+    "nome": "F-14 Tomcat",
+    "descrizione": "caccia imbarcato Grumman",
+    "valore_si": 690.22976,
+    "proprieta": "P2052",
+    "sitelinks": 63
+  },
+  {
+    "wikidata": "Q328272",
+    "nome": "T-54/55",
+    "descrizione": "Carri armati da combattimento sovietici",
+    "valore_si": 13.4112,
+    "proprieta": "P2052",
+    "sitelinks": 61
+  },
+  {
+    "wikidata": "Q6437",
+    "nome": "Airbus A300",
+    "descrizione": "aereo di linea e cargo a fusoliera larga",
+    "valore_si": 254.72222222222223,
+    "proprieta": "P2052",
+    "sitelinks": 61
+  }
+]

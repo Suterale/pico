@@ -1,0 +1,9 @@
+I font in questa cartella sono distribuiti con la SIL Open Font License, versione 1.1
+(https://openfontlicense.org):
+
+- Press Start 2P — Copyright 2012 The Press Start 2P Project Authors (CodeMan38)
+- VT323 — Copyright 2011 The VT323 Project Authors (Peter Hull)
+- Saira Stencil One — Copyright 2018 The Saira Project Authors (Omnibus-Type)
+
+Testo completo della licenza: https://openfontlicense.org/open-font-license-official-text/
+Scaricati da Google Fonts (fonts.google.com).

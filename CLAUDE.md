@@ -1,0 +1,90 @@
+# Pico — guida per gli agenti
+
+Il gioco si chiamava "In fila!": per questo le chiavi di localStorage (`infila-…`) e gli oggetti
+globali (`window.__infila`, `window.InFila`) hanno ancora il vecchio nome. Non rinominarli: si
+perderebbero i record salvati dei giocatori.
+
+Gioco da browser in italiano: si mettono in ordine carte-oggetto per una grandezza
+(peso, lunghezza, tempo, volume, superficie, velocità) indovinando dove va ogni carta.
+HTML + CSS + JS puro, **niente build, niente server, niente dipendenze**: si apre `index.html`.
+Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modifica il codice.
+
+## File
+
+| File | Contenuto |
+|---|---|
+| `index.html` | 3 schermi `.schermo` (`#schermo-titolo`, `#schermo-gioco`, `#schermo-fine`); il JS li trova per `id` |
+| `style.css` | tema grafico; colori e font sono variabili in `:root` (usa quelle, non colori fissi) |
+| `game.js` | tutta la logica, in un'unica IIFE divisa in sezioni `// ------ Nome ------` |
+| `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; ha già pronto uno sblocco delle carte, per ora spento (`SBLOCCO_ATTIVO = false`, `window.Collezione.sblocca(id)`) |
+| `data/oggetti.js` | `window.GRANDEZZE` (le 6 grandezze) e `window.OGGETTI` (le misure in unità SI) |
+| `data/lingua.js` | lingua (italiano/inglese): `Lingua.t(chiave, …)` con i testi dell'interfaccia, `Lingua.applica()` (chiamata in cima a `game.js`) che traduce grandezze e carte, `Lingua.cambia(l)` che salva in `infila-lingua` e ricarica la pagina |
+| `data/en/` | traduzioni inglesi delle carte: `nomi.js` e `frasi.js` per id, `note.js` per testo italiano della nota |
+| `scripts/wikidata.py` | trova candidati per il dataset → `data/candidati_*.json`, da rivedere a mano |
+| `info.html`, `info-en.html`, `404.html`, `pagine.css` | pagine del sito fuori dal gioco (regole, privacy, crediti; non trovata). `pagine.css` va caricato dopo `style.css` e ne usa le variabili; le sue regole stanno tutte sotto `body.pagina` (nomi come `.testo` esistono anche nel gioco); contiene anche `a.chip`, `.avviso-noscript` e `.sr-solo` usati in `index.html` |
+| `strumenti/` | strumenti per chi sviluppa, non pubblicati col sito: `editor-icone.html`, `compositore.html` (compositore di musica 8-bit a 4 canali; salva in `localStorage` `pico-compositore`, esporta JSON compatto e WAV) |
+| `sw.js` | service worker "prima la rete" con lista `PRECARICA`; registrato in fondo a `index.html` solo da http(s) |
+| `manifest.webmanifest`, `icone/` | installazione come app, favicon, `anteprima.png` per Open Graph. Le icone si rigenerano con `python3 scripts/icone.py` (griglia 16×16 nel file) |
+| `fonts/` | font in locale (`fonts.css` con gli stessi nomi di font-family di Google Fonts). Non tornare a Google Fonts: la pagina privacy dice che non ci sono richieste esterne |
+
+## game.js in breve
+
+- **Stato**: un unico oggetto `stato`. Campi chiave: `g` (grandezza della partita), `fila` (array
+  ordinato di carte), `mazzo`, `corrente`, `vite`, `punti`, `serie`, `partita`.
+- **Carta**: `{ o: oggetto, v: valore SI, nota, esito? }`, dove `esito` vale `'giusta'` o `'sbagliata'` e viene messo da `piazza()`.
+- **Flusso**: `nuovaPartita(scelta)` → `prossimaCarta()` → `piazza(indice | null)` → … → `fine(vinto)`.
+  `scelta = 'casuale'` sceglie una grandezza a caso. `esci()` torna al menu.
+- **Timer/ritardi**: usa sempre `dopo(ms, fn)`, non un `setTimeout` diretto, perché ignora i callback di partite vecchie.
+- **Formattazione**: `fmtMisura(g, v)` produce testo leggibile (può contenere `<sup>`); `htmlMisura` aggiunge lo span dell'unità.
+- **Sprite**: `disegnaSprite(canvas, emoji)` ricava dall'emoji un'immagine pixel art 34×34 (32 + contorno) con la palette PICO-8.
+- **Schermo finale**: `fine()` mostra il rapporto, la fila e `disegnaScala()`, la scala logaritmica in `#fine-scala`.
+- **Costanti** di gioco in cima al file (`VITE`, `SECONDI_PER_CARTA`, `TOLLERANZA`…), quelle della scala
+  vicino a `disegnaScala`.
+- **localStorage**: `infila-record-<g>`, `infila-audio`, `infila-partite`.
+
+## Convenzioni
+
+- Nomi di variabili, funzioni, classi CSS e testi **in italiano**.
+- Dataset: unità SI (m, kg, s, m², m³, m/s). Conta l'ordine di grandezza, ma i valori devono essere
+  plausibili e verificabili. `note` spiega cosa si misura quando non è ovvio.
+- I colori delle grandezze (`GRANDEZZE[g].colore`, in CSS `--accento` / `--c`) sono pastello:
+  usali come **sfondo**, mai come colore del testo su fondo chiaro.
+- Le carte sono polaroid appese a un filo: `.etichetta` ha **altezza fissa** (222px, 196px sotto i 760px)
+  e ruota di `--rot` attorno alla molletta (`::before`). Il filo è uno sfondo ripetuto di `.fila`
+  (`--riga`/`--passo`): se cambi l'altezza delle carte, le righe non coincidono più col filo.
+  Didascalie scritte a mano col font `--f-mano`.
+- Il menu principale (`#schermo-titolo`) **non scorre**: deve stare in una schermata. Le regole sono in fondo a
+  `style.css` ("Menu principale senza scroll") e nascondono le parti meno importanti sugli schermi bassi;
+  se aggiungi qualcosa al menu, controlla che ci stia ancora anche sul telefono.
+- **Due lingue**: ogni testo nuovo dell'interfaccia va in `TESTI.it` e `TESTI.en` di `data/lingua.js` e si usa con `t('chiave')`
+  (nell'HTML: `data-t`, `data-t-aria`, `data-t-placeholder`, `data-t-href`). I dati in `data/` restano in italiano:
+  una **carta nuova** va tradotta anche in `data/en/nomi.js` e `data/en/frasi.js` (e le note nuove in `data/en/note.js`),
+  altrimenti in inglese resta col nome italiano e senza frase. `info.html` e `info-en.html` vanno tenute allineate.
+  Il tasto lingua è la chip `#btn-lingua` del menu (esclusa, come l'audio, dalle regole che nascondono le chip).
+- Accessibilità: gli slot sono `<button>` con `aria-label`; si gioca anche con ← → e INVIO; rispettare
+  `prefers-reduced-motion`.
+
+## Sito
+
+- Un file JS o CSS nuovo va anche in `PRECARICA` di `sw.js` (e se la lista cambia, aumenta `VERSIONE`).
+- Una nuova chiave di localStorage va elencata nella sezione Privacy di `info.html`
+  (il bottone "Cancella i miei dati" toglie tutte le chiavi che iniziano con `infila-`).
+- Se cambiano regole o punteggio, aggiorna anche le sezioni "Come si gioca" e "Punti" di `info.html`.
+
+## Verifica
+
+- `node --check game.js` per la sintassi.
+- Nel browser, dalla console: `__infila.nuovaPartita('massa')`, `__infila.piazza(0)`,
+  `__infila.fine(true)` per arrivare subito allo schermo finale.
+- Non c'è un browser headless installato: se non puoi provare a schermo, dillo all'utente.
+
+## Lavorare in più sessioni
+
+Più sessioni di Claude lavorano spesso su questa cartella insieme, e non c'è git.
+
+- Prima di modificare un file, **rileggilo** (un'altra sessione può averlo cambiato) e fai modifiche
+  mirate (Edit), non riscritture complete, a meno che il file non sia tuo in quel momento.
+- Avvisa le altre sessioni (`ListAgents` / `SendMessage`) dicendo **quali file o funzioni** tocchi;
+  rispetta le richieste di non toccare un file per un po'.
+- Prima di modifiche grandi, salva una copia del file nella tua scratchpad.
+- Dopo una modifica che cambia struttura o convenzioni, aggiorna questo file.

@@ -1,0 +1,177 @@
+/* =====================================================================
+   Pagine del sito fuori dal gioco (info.html, 404.html) e piccoli
+   elementi del sito usati anche in index.html (link nei chip, noscript).
+   Si appoggia a style.css: stessi colori e font (variabili in :root).
+   ===================================================================== */
+
+/* ---------- Usati da index.html ---------- */
+a.chip { text-decoration: none; cursor: pointer; }
+a.chip:hover { color: var(--crema); }
+
+.avviso-noscript {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 20px 24px;
+  background: var(--crema);
+  color: var(--prugna);
+  box-shadow: var(--bordo);
+  text-align: center;
+}
+
+/* ---------- Pagine di testo ----------
+   Tutte le regole stanno sotto .pagina (il <body> di info.html e 404.html):
+   nomi come .testo esistono anche nel gioco e non vanno toccati. */
+.pagina {
+  background:
+    radial-gradient(2px 2px at 12% 18%, var(--muted) 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 9%, var(--crema) 50%, transparent 51%),
+    radial-gradient(2px 2px at 38% 62%, var(--muted) 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 72%, var(--muted) 50%, transparent 51%),
+    radial-gradient(2px 2px at 60% 35%, var(--crema-2) 50%, transparent 51%),
+    var(--night);
+  background-attachment: fixed;
+}
+
+.pagina #app { max-width: 820px; }
+
+.pagina .testata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px var(--px) 18px;
+}
+
+.pagina .testata .marchio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--f-display);
+  font-size: 28px;
+  letter-spacing: .1em;
+  color: var(--crema);
+  text-decoration: none;
+}
+.pagina .testata .marchio img { width: 48px; height: 48px; image-rendering: pixelated; }
+
+.pagina .bottone-gioca {
+  display: inline-block;
+  font-family: var(--f-label);
+  font-size: 13px;
+  color: var(--prugna);
+  background: var(--burro);
+  padding: 12px 16px 10px;
+  text-decoration: none;
+  box-shadow: var(--bordo), 0 calc(2 * var(--px)) 0 0 var(--burro-scuro);
+}
+.pagina .bottone-gioca:hover { background: var(--rosa); }
+.pagina .bottone-gioca:focus-visible, .pagina a:focus-visible { outline: 3px solid var(--burro); outline-offset: 4px; }
+
+.pagina .indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 var(--px) 8px;
+  padding: 0;
+  list-style: none;
+}
+.pagina .indice a { color: var(--muted); font-size: 20px; }
+.pagina .indice a:hover { color: var(--crema); }
+
+.pagina .testo {
+  padding: 22px 28px 26px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.pagina .testo h2 {
+  font-family: var(--f-label);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 14px;
+  padding: 6px 10px 4px;
+  display: inline-block;
+  background: var(--accento);
+}
+.pagina .testo h3 { font-family: var(--f-label); font-size: 12px; margin: 20px 0 8px; }
+.pagina .testo p, .pagina .testo ul, .pagina .testo ol, .pagina .testo dl { margin: 0 0 12px; }
+.pagina .testo ul, .pagina .testo ol { padding-left: 1.3em; }
+.pagina .testo li { margin-bottom: 4px; }
+.pagina .testo a { color: var(--penna); }
+.pagina .testo code {
+  font-family: var(--f-pixel);
+  background: var(--crema-2);
+  padding: 0 5px;
+}
+.pagina .testo kbd {
+  font-family: var(--f-pixel);
+  background: var(--lilla);
+  padding: 0 6px;
+  box-shadow: 0 2px 0 var(--prugna-2);
+}
+.pagina .testo .tenue { color: var(--prugna-2); }
+
+.pagina .tabella-grandezze {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.pagina .tabella-grandezze li {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--c, var(--lilla));
+}
+.pagina .tabella-grandezze b { display: block; font-family: var(--f-label); font-size: 11px; margin-bottom: 4px; }
+
+.pagina .bottone-testo {
+  font-family: var(--f-label);
+  font-size: 11px;
+  cursor: pointer;
+  border: 0;
+  padding: 10px 14px 8px;
+  background: var(--lilla);
+  color: var(--prugna);
+  box-shadow: var(--bordo);
+}
+.pagina .bottone-testo:hover { background: var(--rosa); }
+.pagina .bottone-testo:focus-visible { outline: 3px solid var(--burro); outline-offset: 4px; }
+.pagina #esito-cancella { margin-left: 10px; color: var(--ok); }
+
+.pagina .piede {
+  margin: 30px var(--px) 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+}
+.pagina .piede a { color: var(--muted); }
+.pagina .piede a:hover { color: var(--crema); }
+
+/* ---------- 404 ---------- */
+.pagina .smarrita { text-align: center; padding: 30px 24px 34px; }
+.pagina .smarrita .numero {
+  font-family: var(--f-display);
+  font-size: clamp(48px, 14vw, 96px);
+  margin: 0 0 18px;
+  color: var(--rosa-scuro);
+  letter-spacing: .1em;
+}
+.pagina .smarrita img { width: 128px; height: 128px; image-rendering: pixelated; transform: rotate(-6deg); margin-bottom: 14px; }
+
+@media (max-width: 760px) {
+  .pagina .testo { padding: 18px 16px 22px; font-size: 20px; }
+  .pagina .testata .marchio { font-size: 20px; }
+}
+
+/* testo solo per i lettori di schermo */
+.sr-solo {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

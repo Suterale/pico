@@ -1,0 +1,257 @@
+// Lingua del gioco: italiano (originale) o inglese.
+// - La scelta si salva in localStorage ('infila-lingua'); la prima volta si segue il browser.
+// - Cambiare lingua ricarica la pagina: così dati, menu e carte ripartono già tradotti.
+// - Testi dell'interfaccia: Lingua.t('chiave', ...argomenti). Una voce può essere una funzione.
+// - Testi fissi dell'HTML: attributi data-t (innerHTML), data-t-aria, data-t-title, data-t-placeholder, data-t-href.
+// - Carte: i dati restano in italiano in data/; Lingua.applica() (chiamata in cima a game.js)
+//   sovrascrive nomi, note e frasi con quelli di data/en/ (window.EN_NOMI, EN_NOTE, EN_FRASI).
+//   Un nome o una nota senza traduzione resta in italiano; una frase senza traduzione non si mostra.
+(function () {
+  const CHIAVE = 'infila-lingua';
+  const LINGUE = ['it', 'en'];
+
+  function iniziale() {
+    try {
+      const s = localStorage.getItem(CHIAVE);
+      if (LINGUE.includes(s)) return s;
+    } catch (e) { /* localStorage non disponibile */ }
+    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'it';
+    return /^it\b/i.test(nav) ? 'it' : 'en';
+  }
+
+  const corrente = iniziale();
+  document.documentElement.lang = corrente;
+
+  // nomi e versi delle grandezze in inglese; sMeno/sPiu: superlativi, comp: comparativo
+  const GRANDEZZE_EN = {
+    lunghezza:   { nome: 'Length', meno: 'SHORT', piu: 'LONG', verso: 'from shortest to longest', sMeno: 'the shortest', sPiu: 'the longest', comp: 'longer' },
+    massa:       { nome: 'Weight', meno: 'LIGHT', piu: 'HEAVY', verso: 'from lightest to heaviest', sMeno: 'the lightest', sPiu: 'the heaviest', comp: 'heavier' },
+    tempo:       { nome: 'Time', meno: 'SHORT', piu: 'LONG', verso: 'from shortest to longest', sMeno: 'the shortest', sPiu: 'the longest', comp: 'longer' },
+    volume:      { nome: 'Volume', meno: 'SMALL', piu: 'BIG', verso: 'from smallest to biggest', sMeno: 'the smallest', sPiu: 'the biggest', comp: 'bigger' },
+    area:        { nome: 'Area', meno: 'SMALL', piu: 'BIG', verso: 'from smallest to biggest', sMeno: 'the smallest', sPiu: 'the biggest', comp: 'bigger' },
+    velocita:    { nome: 'Speed', meno: 'SLOW', piu: 'FAST', verso: 'from slowest to fastest', sMeno: 'the slowest', sPiu: 'the fastest', comp: 'faster' },
+    temperatura: { nome: 'Temperature', meno: 'COLD', piu: 'HOT', verso: 'from coldest to hottest', sMeno: 'the coldest', sPiu: 'the hottest', comp: 'hotter' },
+    prezzo:      { nome: 'Price', meno: 'CHEAP', piu: 'PRICEY', verso: 'from cheapest to priciest', sMeno: 'the cheapest', sPiu: 'the priciest', comp: 'pricier' },
+    popolazione: { nome: 'Population', meno: 'FEW', piu: 'MANY', verso: 'from fewest to most', sMeno: 'the fewest', sPiu: 'the most', comp: 'more numerous' },
+  };
+
+  const TESTI = {
+    it: {
+      // pagina (data-t)
+      'pagina.noscript': 'Per giocare a Pico serve JavaScript: attivalo nel browser e ricarica la pagina.',
+      'menu.descrizione': 'Appendi ogni foto al punto giusto del filo e metti in ordine il mondo,<br>dal più piccolo al più grande.',
+      'menu.passo1': '<b>Scatta</b><span>Ogni foto mostra un oggetto con una misura segreta.</span>',
+      'menu.passo2': '<b>Appendila</b><span>Scegli il punto giusto del filo. Più è stretto, più punti vale.</span>',
+      'menu.passo3': '<b>Fai serie</b><span>Tre vite, 15 secondi a foto. Le serie moltiplicano i punti.</span>',
+      'menu.sorpresa': '▶ RULLINO A SORPRESA',
+      'menu.oppure': "OPPURE SCEGLI L'ALBUM",
+      'menu.collezione': 'COLLEZIONE',
+      'menu.vite': '3 vite',
+      'menu.secondi': '⏱ 15 s a foto',
+      'menu.regole': '? regole, privacy e crediti',
+      'menu.regoleLink': 'info.html',
+      'menu.lingua': '⚑ English',
+      'menu.linguaAria': 'Switch to English',
+      'gioco.menu': 'Torna al menu',
+      'gioco.sfida': 'SFIDA',
+      'gioco.vite': 'VITE',
+      'gioco.serie': 'SERIE',
+      'gioco.punti': 'PUNTI',
+      'gioco.suono': 'Suono',
+      'gioco.aiuto': 'Clicca tra due foto per appenderla · oppure ← → e INVIO',
+      'coll.album': 'IL TUO ALBUM',
+      'coll.titolo': 'COLLEZIONE',
+      'coll.carte': 'CARTE',
+      'coll.cerca': 'Cerca una carta…',
+      'coll.ordina': 'Ordina le carte',
+      'coll.perNumero': 'Per numero',
+      'coll.perNome': 'Per nome (A–Z)',
+      'coll.altre': 'MOSTRA ALTRE',
+      'coll.prec': 'Carta precedente',
+      'coll.succ': 'Carta successiva',
+      'coll.chiudi': 'CHIUDI',
+      'fine.album': 'IL TUO ALBUM',
+      'fine.sfida': 'Sfida',
+      'fine.giuste': 'Carte indovinate',
+      'fine.serie': 'Serie migliore',
+      'fine.bonus': 'Bonus vite',
+      'fine.punteggio': 'Punteggio',
+      'fine.ancora': '↻ ANCORA',
+      'fine.menu': 'MENU',
+
+      // numeri e unità
+      locale: 'it-IT',
+      milioni: 'mln', miliardi: 'mld', bilioni: 'mila mld',
+      ore: 'ore', giorni: 'giorni', anni: 'anni', cmAnno: 'cm/anno',
+      unOra: '1 ora', unGiorno: '1 giorno', unAnno: '1 anno',
+
+      // gioco
+      doveLaMetti: 'Dove la metti?',
+      carteNelMazzo: (n) => `${n} carte nel mazzo`,
+      slotPrima: (a) => `Prima di ${a}`,
+      slotDopo: (a) => `Dopo ${a}`,
+      slotTra: (a, b) => `Tra ${a} e ${b}`,
+      piuMenoFinora: (info) => `È la più ${info.meno.toLowerCase()} finora.`,
+      piuPiuFinora: (info) => `È la più ${info.piu.toLowerCase()} finora.`,
+      vaTra: (a, b) => `Va tra ${a} e ${b}.`,
+      timbroGiusto: 'GIUSTO', timbroPelo: 'AL PELO!', timbroPreciso: 'PRECISO',
+      timbroTempo: 'TEMPO!', timbroSbagliato: 'SBAGLIATO',
+      giusto: 'Giusto!', tempoScaduto: 'Tempo scaduto!', sbagliato: 'Sbagliato!',
+      serieX: (m) => `SERIE ×${m}`,
+      suonoOn: '♪ suono on', suonoOff: '♪ suono off',
+      scalaTitolo: 'LA FILA IN SCALA',
+      scalaGiusta: 'giusta', scalaSbagliata: 'sbagliata', scalaPartenza: 'di partenza',
+      scalaVolte: (max, n, info, min) => `${max} è <b>${n}</b> volte più ${info.piu.toLowerCase()} di ${min}.`,
+      scalaSalto: (a, b, n) => ` Il salto più grande della fila: da ${a} a ${b}, <b>×${n}</b>.`,
+      filaCompleta: 'Fila completa!', viteFinite: 'Vite finite', voto: 'VOTO',
+      nuovoRecord: '★ Nuovo record per questa sfida! ★',
+      tuoRecord: (r) => `Il tuo record in questa sfida: ${r}`,
+      nCarte: (n) => `${n} carte`,
+      chipRecord: (r, nome) => `★ record ${r} (${nome})`,
+      nessunRecord: '★ nessun record',
+      menoPiu: '← MENO', piuPiu: 'PIÙ →',
+
+      // collezione
+      tutte: 'Tutte',
+      ordinaMisura: (nome) => `${nome}: dal meno al più`,
+      ordinaMisuraNo: 'Per misura (scegli una grandezza)',
+      infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'carta' : 'carte'}${nomeG ? ` con ${nomeG.toLowerCase()}` : ''}`,
+      nessunaCarta: 'Nessuna carta trovata.',
+      conteggioMenu: (s, tot) => `${s} / ${tot} carte`,
+      ariaCarta: (nome, num) => `${nome}, carta ${num}`,
+      ariaBloccata: (num) => `Carta ${num} non ancora sbloccata`,
+      cartaBloccata: 'Carta non ancora sbloccata.',
+    },
+
+    en: {
+      'pagina.noscript': 'Pico needs JavaScript: turn it on in your browser and reload the page.',
+      'menu.descrizione': 'Hang each photo at the right spot on the line and put the world in order,<br>from the smallest to the biggest.',
+      'menu.passo1': '<b>Snap</b><span>Every photo shows a thing with a secret measure.</span>',
+      'menu.passo2': '<b>Hang it</b><span>Pick the right spot on the line. The tighter the gap, the more points.</span>',
+      'menu.passo3': '<b>Go on a streak</b><span>Three lives, 15 seconds a photo. Streaks multiply your points.</span>',
+      'menu.sorpresa': '▶ SURPRISE ROLL',
+      'menu.oppure': 'OR PICK AN ALBUM',
+      'menu.collezione': 'COLLECTION',
+      'menu.vite': '3 lives',
+      'menu.secondi': '⏱ 15 s a photo',
+      'menu.regole': '? rules, privacy & credits',
+      'menu.regoleLink': 'info-en.html',
+      'menu.lingua': '⚑ Italiano',
+      'menu.linguaAria': "Passa all'italiano",
+      'gioco.menu': 'Back to the menu',
+      'gioco.sfida': 'CHALLENGE',
+      'gioco.vite': 'LIVES',
+      'gioco.serie': 'STREAK',
+      'gioco.punti': 'POINTS',
+      'gioco.suono': 'Sound',
+      'gioco.aiuto': 'Click between two photos to hang it · or ← → and ENTER',
+      'coll.album': 'YOUR ALBUM',
+      'coll.titolo': 'COLLECTION',
+      'coll.carte': 'CARDS',
+      'coll.cerca': 'Search for a card…',
+      'coll.ordina': 'Sort the cards',
+      'coll.perNumero': 'By number',
+      'coll.perNome': 'By name (A–Z)',
+      'coll.altre': 'SHOW MORE',
+      'coll.prec': 'Previous card',
+      'coll.succ': 'Next card',
+      'coll.chiudi': 'CLOSE',
+      'fine.album': 'YOUR ALBUM',
+      'fine.sfida': 'Challenge',
+      'fine.giuste': 'Cards guessed',
+      'fine.serie': 'Best streak',
+      'fine.bonus': 'Lives bonus',
+      'fine.punteggio': 'Score',
+      'fine.ancora': '↻ AGAIN',
+      'fine.menu': 'MENU',
+
+      locale: 'en-GB',
+      milioni: 'M', miliardi: 'bn', bilioni: 'tn',
+      ore: 'hours', giorni: 'days', anni: 'years', cmAnno: 'cm/year',
+      unOra: '1 hour', unGiorno: '1 day', unAnno: '1 year',
+
+      doveLaMetti: 'Where does it go?',
+      carteNelMazzo: (n) => `${n} ${n === 1 ? 'card' : 'cards'} in the deck`,
+      slotPrima: (a) => `Before ${a}`,
+      slotDopo: (a) => `After ${a}`,
+      slotTra: (a, b) => `Between ${a} and ${b}`,
+      piuMenoFinora: (info) => `It's ${info.sMeno} so far.`,
+      piuPiuFinora: (info) => `It's ${info.sPiu} so far.`,
+      vaTra: (a, b) => `It goes between ${a} and ${b}.`,
+      timbroGiusto: 'RIGHT', timbroPelo: 'CLOSE ONE!', timbroPreciso: 'PRECISE',
+      timbroTempo: 'TIME!', timbroSbagliato: 'WRONG',
+      giusto: 'Right!', tempoScaduto: "Time's up!", sbagliato: 'Wrong!',
+      serieX: (m) => `STREAK ×${m}`,
+      suonoOn: '♪ sound on', suonoOff: '♪ sound off',
+      scalaTitolo: 'THE LINE TO SCALE',
+      scalaGiusta: 'right', scalaSbagliata: 'wrong', scalaPartenza: 'starting card',
+      scalaVolte: (max, n, info, min) => `${max} is <b>${n}</b> times ${info.comp} than ${min}.`,
+      scalaSalto: (a, b, n) => ` The biggest jump in the line: from ${a} to ${b}, <b>×${n}</b>.`,
+      filaCompleta: 'Line complete!', viteFinite: 'Out of lives', voto: 'GRADE',
+      nuovoRecord: '★ New record for this challenge! ★',
+      tuoRecord: (r) => `Your record in this challenge: ${r}`,
+      nCarte: (n) => `${n} cards`,
+      chipRecord: (r, nome) => `★ record ${r} (${nome})`,
+      nessunRecord: '★ no record yet',
+      menoPiu: '← LESS', piuPiu: 'MORE →',
+
+      tutte: 'All',
+      ordinaMisura: (nome) => `${nome}: low to high`,
+      ordinaMisuraNo: 'By measure (pick a quantity)',
+      infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'card' : 'cards'}${nomeG ? ` with ${nomeG.toLowerCase()}` : ''}`,
+      nessunaCarta: 'No cards found.',
+      conteggioMenu: (s, tot) => `${s} / ${tot} cards`,
+      ariaCarta: (nome, num) => `${nome}, card ${num}`,
+      ariaBloccata: (num) => `Card ${num}, not unlocked yet`,
+      cartaBloccata: 'Card not unlocked yet.',
+    },
+  };
+
+  function t(chiave, ...arg) {
+    let v = TESTI[corrente][chiave];
+    if (v == null) v = TESTI.it[chiave];
+    if (v == null) return chiave;
+    return typeof v === 'function' ? v(...arg) : v;
+  }
+
+  // testi fissi dell'HTML
+  function traduciPagina(radice = document) {
+    radice.querySelectorAll('[data-t]').forEach((n) => { n.innerHTML = t(n.dataset.t); });
+    radice.querySelectorAll('[data-t-aria]').forEach((n) => n.setAttribute('aria-label', t(n.dataset.tAria)));
+    radice.querySelectorAll('[data-t-title]').forEach((n) => n.setAttribute('title', t(n.dataset.tTitle)));
+    radice.querySelectorAll('[data-t-href]').forEach((n) => n.setAttribute('href', t(n.dataset.tHref)));
+    radice.querySelectorAll('[data-t-placeholder]').forEach((n) => n.setAttribute('placeholder', t(n.dataset.tPlaceholder)));
+  }
+
+  // traduce grandezze e carte (in inglese); va chiamata una volta, dopo il caricamento dei dati
+  let applicata = false;
+  function applica() {
+    if (applicata) return;
+    applicata = true;
+    traduciPagina();
+    if (corrente === 'it') return;
+    for (const [g, tr] of Object.entries(GRANDEZZE_EN)) {
+      if (window.GRANDEZZE && window.GRANDEZZE[g]) Object.assign(window.GRANDEZZE[g], tr);
+    }
+    const nomi = window.EN_NOMI || {}, note = window.EN_NOTE || {}, frasi = window.EN_FRASI || {};
+    for (const o of window.OGGETTI || []) {
+      if (nomi[o.id]) o.nome = nomi[o.id];
+      if (o.note) for (const g in o.note) if (note[o.note[g]]) o.note[g] = note[o.note[g]];
+    }
+    // una frase non tradotta non si mostra (meglio nessuna frase che una in italiano)
+    if (window.FRASI) for (const id in window.FRASI) {
+      if (frasi[id]) window.FRASI[id] = frasi[id];
+      else delete window.FRASI[id];
+    }
+  }
+
+  function cambia(lingua) {
+    if (!LINGUE.includes(lingua) || lingua === corrente) return;
+    try { localStorage.setItem(CHIAVE, lingua); } catch (e) { /* niente */ }
+    location.reload();
+  }
+
+  const altra = () => (corrente === 'it' ? 'en' : 'it');
+
+  window.Lingua = { corrente, t, traduciPagina, applica, cambia, altra };
+})();

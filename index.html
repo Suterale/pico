@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pico</title>
+  <meta name="description" content="Gioco gratuito in pixel art: appendi ogni foto al punto giusto del filo e metti in ordine il mondo per peso, lunghezza, tempo, volume, velocità e altro.">
+  <meta name="theme-color" content="#2a1b3d">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Anteprima quando si condivide il link -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Pico">
+  <meta property="og:title" content="Pico">
+  <meta property="og:description" content="Metti in ordine il mondo, dal più piccolo al più grande. Un gioco di stime in pixel art.">
+  <meta property="og:image" content="icone/anteprima.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Icone e installazione come app -->
+  <link rel="icon" href="icone/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icone/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Pico">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Font ospitati in locale (fonts/): niente richieste a Google, funziona offline -->
+  <link rel="preload" href="fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pagine.css">
+</head>
+<body>
+  <noscript>
+    <div class="avviso-noscript" data-t="pagina.noscript">Per giocare a Pico serve JavaScript: attivalo nel browser e ricarica la pagina.</div>
+  </noscript>
+
+  <!-- Notte in pixel art (sfondo animato) -->
+  <canvas id="scena" aria-hidden="true"></canvas>
+
+  <main id="app">
+
+    <!-- ================= TITOLO ================= -->
+    <section id="schermo-titolo" class="schermo attivo">
+      <div class="foglio copertina">
+        <h1 class="logo">PICO <span class="logo-demo">DEMO</span></h1>
+        <p class="descrizione" data-t="menu.descrizione">Appendi ogni foto al punto giusto del filo e metti in ordine il mondo,<br>dal più piccolo al più grande.</p>
+      </div>
+
+      <div class="foglio menu">
+        <ol class="passi">
+          <li><canvas class="sprite" data-emoji="📸"></canvas><span class="passo" data-t="menu.passo1"><b>Scatta</b><span>Ogni foto mostra un oggetto con una misura segreta.</span></span></li>
+          <li><canvas class="sprite" data-emoji="📌"></canvas><span class="passo" data-t="menu.passo2"><b>Appendila</b><span>Scegli il punto giusto del filo. Più è stretto, più punti vale.</span></span></li>
+          <li><canvas class="sprite" data-emoji="🔥"></canvas><span class="passo" data-t="menu.passo3"><b>Fai serie</b><span>Tre vite, 15 secondi a foto. Le serie moltiplicano i punti.</span></span></li>
+        </ol>
+
+        <button id="btn-sorpresa" class="biglietto principale" type="button">
+          <span class="corpo" data-t="menu.sorpresa">▶ RULLINO A SORPRESA</span>
+          <span class="matrice">N° <span id="numero-partita">1</span></span>
+        </button>
+
+        <div class="etichetta-sezione" data-t="menu.oppure">OPPURE SCEGLI L'ALBUM</div>
+        <div id="scelta-categoria" class="griglia-categorie"></div>
+
+        <button id="btn-collezione" class="biglietto bottone-collezione" type="button">
+          <span class="corpo"><canvas class="sprite" data-emoji="📒"></canvas><span class="testo"><span data-t="menu.collezione">COLLEZIONE</span><small id="collezione-conteggio-menu"></small></span></span>
+        </button>
+      </div>
+
+      <div class="chips">
+        <span class="chip"><span class="rosa">♥♥♥</span> <span data-t="menu.vite">3 vite</span></span>
+        <span class="chip" data-t="menu.secondi">⏱ 15 s a foto</span>
+        <span class="chip" id="chip-record">★ nessun record</span>
+        <button class="chip" id="btn-audio-titolo" type="button">♪ suono on</button>
+        <button class="chip" id="btn-lingua" type="button" data-t="menu.lingua" data-t-aria="menu.linguaAria">⚑ English</button>
+        <a class="chip" href="info.html" data-t="menu.regole" data-t-href="menu.regoleLink">? regole, privacy e crediti</a>
+      </div>
+    </section>
+
+    <!-- ================= GIOCO ================= -->
+    <section id="schermo-gioco" class="schermo">
+      <header class="foglio barra">
+        <button id="btn-esci" class="cella cella-btn" type="button" aria-label="Torna al menu" data-t-aria="gioco.menu">☰</button>
+        <div class="cella sfida">
+          <span class="piccolo"><span data-t="gioco.sfida">SFIDA</span> · <span id="verso"></span></span>
+          <span id="nome-sfida" class="grande-cella">PESO</span>
+        </div>
+        <div class="cella spinta">
+          <span class="piccolo" data-t="gioco.vite">VITE</span>
+          <span id="hud-vite" class="vite"></span>
+        </div>
+        <div class="cella">
+          <span class="piccolo" data-t="gioco.serie">SERIE</span>
+          <span id="hud-combo" class="grande-cella">0</span>
+        </div>
+        <div class="cella">
+          <span class="piccolo" data-t="gioco.punti">PUNTI</span>
+          <span id="hud-punti" class="grande-cella">0</span>
+        </div>
+        <button id="btn-audio" class="cella cella-btn" type="button" aria-label="Suono" data-t-aria="gioco.suono">♪</button>
+      </header>
+
+      <div class="palco">
+        <div id="carta-pescata" class="etichetta grande"></div>
+        <div class="pannello-notte">
+          <div id="messaggio" class="messaggio">Dove la metti?</div>
+          <div class="timer"><div id="timer-barra" class="timer-barra"></div></div>
+          <div class="riga-pannello"><span id="mazzo">40 carte nel mazzo</span><span id="moltiplicatore"></span></div>
+        </div>
+      </div>
+
+      <div class="foglio tavolo">
+        <div class="righello">
+          <span id="estremo-meno">← LEGGERO</span>
+          <span class="tacche"></span>
+          <span id="estremo-piu">PESANTE →</span>
+        </div>
+        <div id="fila" class="fila"></div>
+        <p class="aiuto" data-t="gioco.aiuto">Clicca tra due foto per appenderla · oppure ← → e INVIO</p>
+      </div>
+    </section>
+
+    <!-- ================= COLLEZIONE ================= -->
+    <section id="schermo-collezione" class="schermo">
+      <header class="foglio barra barra-collezione">
+        <button id="btn-collezione-esci" class="cella cella-btn" type="button" aria-label="Torna al menu" data-t-aria="gioco.menu">←</button>
+        <div class="cella sfida">
+          <span class="piccolo" data-t="coll.album">IL TUO ALBUM</span>
+          <span class="grande-cella" data-t="coll.titolo">COLLEZIONE</span>
+        </div>
+        <div class="cella spinta">
+          <span class="piccolo" data-t="coll.carte">CARTE</span>
+          <span id="collezione-conteggio" class="grande-cella"></span>
+        </div>
+      </header>
+
+      <div class="foglio strumenti-collezione">
+        <div class="riga-strumenti">
+          <input id="collezione-cerca" class="campo" type="search" placeholder="Cerca una carta…" aria-label="Cerca una carta" data-t-placeholder="coll.cerca" data-t-aria="coll.cerca">
+          <select id="collezione-ordina" class="campo" aria-label="Ordina le carte" data-t-aria="coll.ordina">
+            <option value="numero" data-t="coll.perNumero">Per numero</option>
+            <option value="nome" data-t="coll.perNome">Per nome (A–Z)</option>
+            <option value="misura">Per misura</option>
+          </select>
+        </div>
+        <div id="collezione-filtri" class="filtri-collezione"></div>
+      </div>
+
+      <div class="foglio tavolo">
+        <p id="collezione-info" class="info-collezione"></p>
+        <div id="collezione-griglia" class="griglia-collezione"></div>
+        <div class="altre-collezione">
+          <button id="collezione-altre" class="bottone-carta" type="button" data-t="coll.altre">MOSTRA ALTRE</button>
+        </div>
+      </div>
+
+      <div id="scheda" class="scheda-sfondo" hidden>
+        <div class="foglio scheda" role="dialog" aria-modal="true" aria-labelledby="scheda-titolo">
+          <div id="scheda-corpo" class="scheda-corpo"></div>
+          <div class="scheda-comandi">
+            <button id="scheda-prec" class="bottone-carta" type="button" aria-label="Carta precedente" data-t-aria="coll.prec">‹</button>
+            <button id="scheda-chiudi" class="bottone-carta" type="button" data-t="coll.chiudi">CHIUDI</button>
+            <button id="scheda-succ" class="bottone-carta" type="button" aria-label="Carta successiva" data-t-aria="coll.succ">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINE ================= -->
+    <section id="schermo-fine" class="schermo">
+      <div class="foglio rapporto">
+        <div class="intestazione-rapporto">
+          <span data-t="fine.album">IL TUO ALBUM</span>
+          <span id="fine-data"></span>
+        </div>
+        <h2 id="fine-titolo" class="titolo-rapporto">Fila completa!</h2>
+        <div class="corpo-rapporto">
+          <div id="fine-timbro" class="timbro-grado"></div>
+          <dl class="voci">
+            <div><dt data-t="fine.sfida">Sfida</dt><dd id="fine-sfida"></dd></div>
+            <div><dt data-t="fine.giuste">Carte indovinate</dt><dd id="fine-giuste"></dd></div>
+            <div><dt data-t="fine.serie">Serie migliore</dt><dd id="fine-serie"></dd></div>
+            <div><dt data-t="fine.bonus">Bonus vite</dt><dd id="fine-bonus"></dd></div>
+            <div class="totale"><dt data-t="fine.punteggio">Punteggio</dt><dd id="fine-totale"></dd></div>
+          </dl>
+        </div>
+        <p id="fine-record" class="nota-record"></p>
+        <div class="bottoni-fine">
+          <button id="btn-rigioca" class="biglietto" type="button">
+            <span class="corpo" data-t="fine.ancora">↻ ANCORA</span>
+          </button>
+          <button id="btn-menu" class="bottone-carta" type="button" data-t="fine.menu">MENU</button>
+        </div>
+      </div>
+
+      <div class="foglio tavolo">
+        <div id="fine-scala" class="scala-log"></div>
+        <div class="righello">
+          <span id="fine-meno" data-t="menoPiu">← MENO</span>
+          <span class="tacche"></span>
+          <span id="fine-piu" data-t="piuPiu">PIÙ →</span>
+        </div>
+        <div id="fine-fila" class="fila finale"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/lingua.js"></script>
+  <script src="data/oggetti.js"></script>
+  <script src="data/extra/animali.js"></script>
+  <script src="data/extra/spazio.js"></script>
+  <script src="data/extra/geografia.js"></script>
+  <script src="data/extra/quotidiano.js"></script>
+  <script src="data/extra/veicoli-sport.js"></script>
+  <script src="data/extra/tempo-natura.js"></script>
+  <script src="data/extra/volumi-velocita-aree.js"></script>
+  <script src="data/extra/temperatura-prezzo-popolazione.js"></script>
+  <script src="data/extra/altre-carte.js"></script>
+  <script src="data/frasi.js"></script>
+  <script src="data/en/nomi.js"></script>
+  <script src="data/en/note.js"></script>
+  <script src="data/en/frasi.js"></script>
+  <script src="game.js"></script>
+  <script src="collezione.js"></script>
+  <script>
+    // Gioco installabile e giocabile offline (solo da http/https, non da file://)
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

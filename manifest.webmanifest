@@ -1,0 +1,19 @@
+{
+  "name": "Pico",
+  "short_name": "Pico",
+  "description": "Gioco a carte in pixel art: metti in ordine oggetti per peso, lunghezza, tempo, volume e altro, dal più piccolo al più grande.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0817",
+  "theme_color": "#2a1b3d",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "icone/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor icone · Pico (strumento temporaneo)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root {
+    --prugna: #2a1b3d; --prugna-2: #5a4673; --prugna-3: #8c7aa6;
+    --crema: #fff6e6; --crema-2: #f1dfc4; --lilla: #d9cbe8; --rosa: #ff8fb1; --burro: #ffd36e;
+    --f: "VT323", ui-monospace, monospace; --f-label: "Press Start 2P", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--f); font-size: 20px; color: var(--prugna); background: #1b1230; }
+  button, select, input { font: inherit; color: inherit; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 12px 18px; background: var(--prugna); color: var(--crema); }
+  header h1 { margin: 0; font-family: var(--f-label); font-size: 14px; }
+  header p { margin: 0; color: var(--lilla); font-size: 18px; }
+  #app { display: grid; grid-template-columns: 290px 1fr; gap: 14px; padding: 14px; align-items: start; }
+  .pannello { background: var(--crema); box-shadow: 0 0 0 3px var(--prugna); padding: 12px 14px; }
+  h2 { margin: 0 0 8px; font-family: var(--f-label); font-size: 11px; letter-spacing: .05em; }
+  .nota { color: var(--prugna-2); font-size: 17px; margin: 0 0 8px; line-height: 1.1; }
+
+  /* elenco */
+  aside { position: sticky; top: 14px; max-height: calc(100vh - 28px); display: flex; flex-direction: column; }
+  aside .filtri { display: flex; gap: 6px; margin-bottom: 8px; }
+  aside select, aside input { flex: 1; min-width: 0; padding: 2px 6px; background: #fff; border: 2px solid var(--prugna); }
+  #elenco { overflow-y: auto; flex: 1; margin: 0 -6px; padding: 0 6px; }
+  .voce { display: grid; grid-template-columns: 36px 26px 1fr; gap: 8px; align-items: center; width: 100%; padding: 3px 6px; border: 0; background: none; text-align: left; cursor: pointer; line-height: 1; }
+  .voce:hover { background: var(--crema-2); }
+  .voce.attiva { background: var(--burro); }
+  .voce canvas { width: 34px; height: 34px; image-rendering: pixelated; }
+  .voce .em { font-size: 22px; }
+  .voce small { display: block; color: var(--prugna-2); font-size: 15px; }
+  .voce .scelta { color: #2f9e62; }
+
+  main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .riga { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+
+  /* parametri */
+  #parametri { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; }
+  #parametri label { display: flex; flex-direction: column; gap: 2px; font-size: 17px; }
+  #parametri label span { color: var(--prugna-2); }
+  #parametri select, #parametri input[type=number] { padding: 1px 4px; background: #fff; border: 2px solid var(--prugna); }
+  #parametri output { color: var(--prugna); }
+  .check { flex-direction: row !important; align-items: center; gap: 8px !important; }
+
+  /* confronto */
+  #originale { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  #originale .grande { font-size: 72px; line-height: 1; }
+  #originale b { font-size: 26px; }
+  #tecniche { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .tecnica { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: #fff; box-shadow: 0 0 0 2px var(--lilla); }
+  .tecnica.scelta { box-shadow: 0 0 0 4px #2f9e62; }
+  .tecnica h3 { margin: 0; font-family: var(--f-label); font-size: 9px; line-height: 1.4; }
+  .tecnica p { margin: 0; font-size: 15px; line-height: 1; color: var(--prugna-2); min-height: 2em; }
+  .tecnica .anteprime { display: flex; align-items: end; gap: 8px; padding: 8px; background: var(--lilla); }
+  .tecnica canvas { image-rendering: pixelated; }
+  .tecnica .bottoni { display: flex; gap: 6px; }
+  .btn { cursor: pointer; padding: 3px 9px; border: 0; background: var(--lilla); box-shadow: 0 0 0 2px var(--prugna); font-size: 17px; }
+  .btn:hover { background: var(--burro); }
+  .btn.primario { background: var(--rosa); }
+
+  /* editor */
+  #editor { display: grid; grid-template-columns: auto 1fr; gap: 16px; }
+  #tela { image-rendering: pixelated; cursor: crosshair; touch-action: none; box-shadow: 0 0 0 2px var(--prugna); }
+  .strumenti { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .strumenti .btn.attivo { background: var(--burro); }
+  #tavolozza { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+  #tavolozza button { width: 22px; height: 22px; border: 0; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  #tavolozza button.attivo { box-shadow: 0 0 0 3px var(--prugna); }
+  #tavolozza .trasparente { background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
+  #sfondi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  #sfondi div { display: flex; align-items: end; gap: 6px; padding: 8px; }
+  #sfondi canvas { image-rendering: pixelated; }
+
+  /* esporta */
+  textarea { width: 100%; height: 160px; font: 14px/1.2 ui-monospace, monospace; border: 2px solid var(--prugna); }
+  .vuoto { color: var(--prugna-3); }
+  @media (max-width: 900px) { #app { grid-template-columns: 1fr; } aside { position: static; max-height: 300px; } #editor { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>EDITOR ICONE</h1>
+  <p>Strumento temporaneo: confronta le tecniche per trasformare le emoji in pixel art, ritocca a mano, esporta.</p>
+</header>
+
+<div id="app">
+  <aside class="pannello">
+    <h2>ICONE</h2>
+    <div class="filtri">
+      <select id="filtro">
+        <option value="iniziale">Pagina iniziale</option>
+        <option value="oggetti">Oggetti delle carte</option>
+        <option value="scelte">Solo quelle scelte</option>
+        <option value="tutto">Tutto</option>
+      </select>
+    </div>
+    <div class="filtri"><input id="cerca" type="search" placeholder="Cerca…"></div>
+    <div id="elenco"></div>
+  </aside>
+
+  <main>
+    <section class="pannello">
+      <div id="originale"></div>
+      <h2>PARAMETRI (valgono per questa icona)</h2>
+      <p class="nota">Cambiandoli si aggiornano subito tutte le tecniche automatiche qui sotto. Quando scegli una tecnica, i parametri vengono salvati con l'icona.</p>
+      <div id="parametri">
+        <label><span>Lato (pixel)</span><select id="p-lato"><option>12</option><option>16</option><option>20</option><option>24</option><option>28</option><option selected>32</option></select></label>
+        <label><span>Riempimento: <output id="o-riempimento"></output>%</span><input id="p-riempimento" type="range" min="60" max="110" step="1"></label>
+        <label><span>Soglia di opacità: <output id="o-soglia"></output>%</span><input id="p-soglia" type="range" min="5" max="95" step="1"></label>
+        <label><span>Palette</span><select id="p-palette">
+          <option value="pico8">PICO-8 (32 colori, come ora)</option>
+          <option value="tema">Colori del tema Pico</option>
+          <option value="entrambe">PICO-8 + tema</option>
+          <option value="originale">Colori originali (nessuna)</option>
+        </select></label>
+        <label><span>Colori per "Pochi colori": <output id="o-k"></output></span><input id="p-k" type="range" min="2" max="16" step="1"></label>
+        <label><span>Contorno</span><select id="p-contorno">
+          <option value="scuro">Scuro esterno (+2 px, come ora)</option>
+          <option value="selettivo">Selettivo esterno (colore scurito)</option>
+          <option value="interno">Interno (bordo dentro la sagoma)</option>
+          <option value="nessuno">Nessuno</option>
+        </select></label>
+        <label class="check"><input id="p-pulizia" type="checkbox"><span>Pulizia (togli pixel isolati e macchioline)</span></label>
+        <label class="check"><input id="p-luce" type="checkbox"><span>Più contrasto (prima di ridurre)</span></label>
+      </div>
+    </section>
+
+    <section class="pannello">
+      <h2>TECNICHE A CONFRONTO</h2>
+      <p class="nota">"Usa questa" la sceglie per l'icona. "Ritocca" la copia nell'editor qui sotto per modificarla pixel per pixel.</p>
+      <div id="tecniche"></div>
+    </section>
+
+    <section class="pannello">
+      <h2>RITOCCO A MANO</h2>
+      <div id="editor">
+        <div>
+          <canvas id="tela"></canvas>
+        </div>
+        <div>
+          <div class="strumenti">
+            <button class="btn attivo" data-strumento="matita">✏️ Matita</button>
+            <button class="btn" data-strumento="gomma">🧽 Gomma</button>
+            <button class="btn" data-strumento="secchiello">🪣 Riempi</button>
+            <button class="btn" data-strumento="contagocce">💧 Contagocce</button>
+          </div>
+          <div class="strumenti">
+            <button class="btn" id="annulla">↶ Annulla</button>
+            <button class="btn" id="ripeti">↷ Ripeti</button>
+            <button class="btn" id="specchio">⇋ Specchia</button>
+            <button class="btn" data-sposta="-1,0">←</button>
+            <button class="btn" data-sposta="1,0">→</button>
+            <button class="btn" data-sposta="0,-1">↑</button>
+            <button class="btn" data-sposta="0,1">↓</button>
+          </div>
+          <div class="strumenti">
+            <button class="btn" id="aggiungi-contorno">+ Contorno scuro</button>
+            <label>Dimensione <input id="dimensione" type="number" min="8" max="48" style="width:60px"></label>
+            <button class="btn" id="svuota">Svuota</button>
+          </div>
+          <p class="nota">Click sinistro disegna, click destro cancella. Ctrl+Z annulla. Le modifiche vengono salvate e la tecnica diventa "A mano".</p>
+          <div id="tavolozza"></div>
+          <label>Colore libero <input id="colore-libero" type="color" value="#2a1b3d"></label>
+          <div id="sfondi"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pannello">
+      <h2>ESPORTA / IMPORTA</h2>
+      <p class="nota">Il testo qui sotto contiene tutte le icone scelte nel formato che il gioco leggerà (<code>data/icone.js</code>). Copialo o scaricalo e dimmi quando è pronto: lo collego io al gioco. Il lavoro è salvato anche in questo browser.</p>
+      <div class="strumenti">
+        <button class="btn primario" id="copia">Copia</button>
+        <button class="btn" id="scarica">Scarica icone.js</button>
+        <button class="btn" id="importa">Importa dal testo</button>
+        <button class="btn" id="azzera">Azzera tutto</button>
+      </div>
+      <textarea id="testo" spellcheck="false"></textarea>
+    </section>
+  </main>
+</div>
+
+<!-- i dati del gioco, per l'elenco degli oggetti -->
+<script src="../data/oggetti.js"></script>
+<script src="../data/extra/animali.js"></script>
+<script src="../data/extra/spazio.js"></script>
+<script src="../data/extra/geografia.js"></script>
+<script src="../data/extra/quotidiano.js"></script>
+<script src="../data/extra/veicoli-sport.js"></script>
+<script src="../data/extra/tempo-natura.js"></script>
+<script src="../data/extra/volumi-velocita-aree.js"></script>
+<script src="../data/extra/temperatura-prezzo-popolazione.js"></script>
+<script src="../data/extra/altre-carte.js"></script>
+
+<script>
+/* Bozze disegnate a mano (15×15, il contorno scuro si aggiunge dopo → 17×17). */
+const COLORI_BOZZE = {
+  k: '#2a1b3d', w: '#fdfbf5', c: '#e3f4fb', g: '#a7a3b8', G: '#5f5a73', y: '#ffd36e', Y: '#d9a53c',
+  r: '#e2475d', R: '#ff8fb1', D: '#a02c3f', o: '#ff9f43', b: '#7ec8e3', B: '#3d7fb8', m: '#86e3b5',
+  M: '#2f9e62', l: '#e6c08a', L: '#b98a52', p: '#c3b1ff', P: '#7d5fc9', s: '#ffcc9e',
+};
+const BOZZE = {
+  '📏': ['...............', '...............', '...............', '...............', '...............',
+         'yyyyyyyyyyyyyyy', 'ykykykykykykyky', 'ykyyykyyykyyyky', 'ykyyykyyykyyyky', 'yyyyyyyyyyyyyyy',
+         'YYYYYYYYYYYYYYY', '...............', '...............', '...............', '...............'],
+  '⚖️': ['...............', '.....GGGGG.....', '....GG...GG....', '....G.....G....', '....G.....G....',
+         '...GGGGGGGGG...', '..GgggggggggG..', '.GgwgggggggggG.', '.GgwgggggggggG.', '.GgggggggggggG.',
+         '.GgggggggggggG.', '.GGgggggggggGG.', '..GGgggggggGG..', '...GGGGGGGGG...', '...............'],
+  '⏳': ['..LLLLLLLLLLL..', '...bbbbbbbbb...', '...byyyyyyyb...', '....byyyyyb....', '.....byyyb.....',
+         '......byb......', '......byb......', '.....bcycb.....', '....bccyccb....', '...bcccycccb...',
+         '...bccyyyccb...', '...byyyyyyyb...', '...bbbbbbbbb...', '..LLLLLLLLLLL..', '...............'],
+  '🧪': ['...............', '...bbbbbbbbb...', '....bcccccb....', '....bcwcccb....', '....bcwcccb....',
+         '....bcccccb....', '....bmmmmmb....', '....bmmwmmb....', '....bmmmmmb....', '....bmmmmMb....',
+         '....bmmmmMb....', '.....bmmMb.....', '......bMb......', '.......b.......', '...............'],
+  '📐': ['...............', '.kkkkkkkkkkkkk.', '.kpppkPPPkpppk.', '.kpppkPPPkpppk.', '.kpppkPPPkpppk.',
+         '.kkkkkkkkkkkkk.', '.kPPPkpppkPPPk.', '.kPPPkpppkPPPk.', '.kPPPkpppkPPPk.', '.kkkkkkkkkkkkk.',
+         '.kpppkPPPkpppk.', '.kpppkPPPkpppk.', '.kpppkPPPkpppk.', '.kkkkkkkkkkkkk.', '...............'],
+  '💨': ['...............', '...............', '...............', '........o......', '........oo.....',
+         '........ooo....', 'bb.bbooooooooo.', '...bbbooooooooo', 'bb.bbooooooooo.', '........ooo....',
+         '........oo.....', '........o......', '...............', '...............', '...............'],
+  '🌡️': ['......www......', '.....wcccw.....', '.....wcccwG....', '.....wcccw.....', '.....wcrcwG....',
+         '.....wcrcw.....', '.....wcrcwG....', '.....wcrcw.....', '.....wcrcwG....', '....wwcrcww....',
+         '....wrrrrrw....', '...wrrRrrrrw...', '...wrRrrrrrw...', '....wrrrrrw....', '.....wwwww.....'],
+  '💶': ['...............', '...............', '...............', 'MMMMMMMMMMMMMMM', 'MmmmmmmmmmmmmmM',
+         'MmMmmmmmmmmmMmM', 'MmmmmmwwwmmmmmM', 'MmmmmwMMMwmmmmM', 'MmmmmmwwwmmmmmM', 'MmMmmmmmmmmmMmM',
+         'MmmmmmmmmmmmmmM', 'MMMMMMMMMMMMMMM', '...............', '...............', '...............'],
+  '👥': ['...............', '..........sss..', '.........sssss.', '.........sssss.', '....sss...sss..',
+         '...sssss...s...', '...sssss.PPPPP.', '...sssss.PPPPPP', '....sss.PPPPPPP', '..BBBBBBBkPPPPP',
+         '.BBBBBBBBBkPPPP', '.BBBBBBBBBkPPPP', '.BBBBBBBBBkPPPP', '.BBBBBBBBB.....', '...............'],
+  '📸': ['...............', '...............', '..GG......rr...', '.wwwwwwwwwwwww.', '.wwwwkkkkkwwww.',
+         '.rrrkbbbbbkwww.', '.yyykbbwbbkwww.', '.mmmkbbbbbkwww.', '.PPPkbbbbbkwww.', '.wwwwkkkkkwwww.',
+         '.wwwwwwwwwwwww.', '.ggggggggggggg.', '...............', '...............', '...............'],
+  '📌': ['...............', '....rrrrrrr....', '....rRrrrrr....', '.....rRrrr.....', '.....rrrrr.....',
+         '.....rrrrr.....', '...rrrrrrrrr...', '..DDDDDDDDDDD..', '.......G.......', '.......G.......',
+         '.......G.......', '.......G.......', '.......G.......', '...............', '...............'],
+  '🔥': ['.......r.......', '......rr.......', '......rrr......', '.....rrrr...r..', '....rrrorr..rr.',
+         '...rrroorrrrrr.', '..rrrooooorrrr.', '..rroooyooorrr.', '.rrooyyyyooorr.', '.rrooyyyyyoorr.',
+         '.rroyywwyyyorr.', '..rooywwwyyor..', '..rrooyyyyoor..', '...rrrooooorr..', '.....rrrrr.....'],
+  '📒': ['...............', '..LyyyyyyyyyY..', '..LyyyyyyyyyYw.', '..LyywwwwwyyYw.', '..LyywkkkwyyYw.',
+         '..LyywwwwwyyYw.', '..LyyyyyyyyyYw.', '..LyyyyyyyyyYw.', '..LyyyyRyyyyYw.', '..LyyyRRRyyyYw.',
+         '..LyyyyRyyyyYw.', '..LyyyyyyyyyYw.', '..LyyyyyyyyyYw.', '..LYYYYYYYYYY..', '...............'],
+};
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const CHIAVE = 'pico-editor-icone';
+
+  // ---------- palette ----------
+  const PICO8 = ['#000000', '#1d2b53', '#7e2553', '#008751', '#ab5236', '#5f574f', '#c2c3c7', '#fff1e8',
+    '#ff004d', '#ffa300', '#ffec27', '#00e436', '#29adff', '#83769c', '#ff77a8', '#ffccaa',
+    '#291814', '#111d35', '#422136', '#125359', '#742f29', '#49333b', '#a28879', '#f3ef7d',
+    '#be1250', '#ff6c24', '#a8e72e', '#00b543', '#065ab5', '#754665', '#ff6e59', '#ff9d81'];
+  const TEMA = ['#2a1b3d', '#5a4673', '#8c7aa6', '#fff6e6', '#f1dfc4', '#d9cbe8', '#ff8fb1', '#d9608a',
+    '#ffd36e', '#d9a53c', '#86e3b5', '#7ec8e3', '#2f9e62', '#e2475d', '#fdfbf5', '#e6c08a', '#b98a52',
+    '#c9a876', '#2f4f9e', '#c3b1ff', '#ffb787', '#ff9a9a', '#ff9f43', '#3d7fb8', '#7d5fc9', '#a7a3b8',
+    '#5f5a73', '#a02c3f', '#ffcc9e', '#e3f4fb', '#140c0a', '#ffffff'];
+  const PALETTE = { pico8: PICO8, tema: TEMA, entrambe: [...PICO8, ...TEMA], originale: null };
+  const SCURO = '#140c0a';
+
+  const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const hex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  function distanza(a, b) {
+    const rm = (a[0] + b[0]) / 2, dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
+    return (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
+  }
+  function vicino(lista, c) {
+    let m = lista[0], d = Infinity;
+    for (const x of lista) { const dd = distanza(x, c); if (dd < d) { d = dd; m = x; } }
+    return m;
+  }
+  const cachePal = new Map();
+  const palRgb = (nome) => {
+    if (!PALETTE[nome]) return null;
+    if (!cachePal.has(nome)) cachePal.set(nome, PALETTE[nome].map(rgb));
+    return cachePal.get(nome);
+  };
+
+  // ---------- emoji ad alta risoluzione, ritagliata ----------
+  const cacheAlta = new Map();
+  function emojiAlta(e) {
+    if (cacheAlta.has(e)) return cacheAlta.get(e);
+    const G = 256, c = document.createElement('canvas');
+    c.width = c.height = G;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.font = '150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(e, G / 2, G / 2);
+    const d = x.getImageData(0, 0, G, G).data;
+    let x0 = G, y0 = G, x1 = -1, y1 = -1;
+    for (let y = 0; y < G; y++) for (let xx = 0; xx < G; xx++) {
+      if (d[(y * G + xx) * 4 + 3] > 20) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 < 0) { x0 = y0 = 0; x1 = y1 = G - 1; }
+    const r = { c, x0, y0, bw: x1 - x0 + 1, bh: y1 - y0 + 1 };
+    cacheAlta.set(e, r);
+    return r;
+  }
+
+  // disegna l'emoji su una griglia L×L sovracampionata (S sottopixel per cella)
+  function campiona(e, p) {
+    const S = 8, L = p.lato, N = L * S, A = emojiAlta(e);
+    const c = document.createElement('canvas');
+    c.width = c.height = N;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    if (p.luce) x.filter = 'contrast(1.25) saturate(1.2)';
+    const k = (N * p.riempimento / 100) / Math.max(A.bw, A.bh);
+    const w = A.bw * k, h = A.bh * k;
+    x.drawImage(A.c, A.x0, A.y0, A.bw, A.bh, (N - w) / 2, (N - h) / 2, w, h);
+    return { S, L, N, d: x.getImageData(0, 0, N, N).data };
+  }
+
+  // una cella → { c: [r,g,b], a: copertura 0..1 }
+  function celle(cam, metodo, pal) {
+    const { S, L, N, d } = cam, out = [];
+    for (let cy = 0; cy < L; cy++) for (let cx = 0; cx < L; cx++) {
+      if (metodo === 'centro') {
+        const i = ((cy * S + S / 2) * N + cx * S + S / 2) * 4;
+        out.push({ c: [d[i], d[i + 1], d[i + 2]], a: d[i + 3] / 255 });
+        continue;
+      }
+      let sa = 0, sr = 0, sg = 0, sb = 0, pieni = 0;
+      const conta = new Map();
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const i = ((cy * S + y) * N + cx * S + x) * 4, a = d[i + 3] / 255;
+        sa += a; sr += d[i] * a; sg += d[i + 1] * a; sb += d[i + 2] * a;
+        if (metodo === 'moda' && a > 0.5) {
+          pieni++;
+          const col = [d[i], d[i + 1], d[i + 2]];
+          const chiave = pal ? hex(vicino(pal, col)) : (col[0] >> 5) + ',' + (col[1] >> 5) + ',' + (col[2] >> 5);
+          const v = conta.get(chiave) || { n: 0, s: [0, 0, 0] };
+          v.n++; v.s[0] += col[0]; v.s[1] += col[1]; v.s[2] += col[2];
+          conta.set(chiave, v);
+        }
+      }
+      if (metodo === 'moda') {
+        let best = null;
+        for (const v of conta.values()) if (!best || v.n > best.n) best = v;
+        out.push(best ? { c: best.s.map((s) => s / best.n), a: pieni / (S * S) } : { c: [0, 0, 0], a: 0 });
+      } else {
+        out.push(sa ? { c: [sr / sa, sg / sa, sb / sa], a: sa / (S * S) } : { c: [0, 0, 0], a: 0 });
+      }
+    }
+    return out;
+  }
+
+  function kmeans(colori, k) {
+    if (!colori.length) return [];
+    // inizio: il colore più frequente, poi i più lontani
+    const centri = [colori[0]];
+    while (centri.length < Math.min(k, colori.length)) {
+      let far = null, dMax = -1;
+      for (const c of colori) { const d = Math.min(...centri.map((m) => distanza(m, c))); if (d > dMax) { dMax = d; far = c; } }
+      if (dMax <= 0) break;
+      centri.push(far);
+    }
+    for (let it = 0; it < 12; it++) {
+      const somme = centri.map(() => [0, 0, 0, 0]);
+      for (const c of colori) {
+        let j = 0, d = Infinity;
+        centri.forEach((m, i) => { const dd = distanza(m, c); if (dd < d) { d = dd; j = i; } });
+        somme[j][0] += c[0]; somme[j][1] += c[1]; somme[j][2] += c[2]; somme[j][3]++;
+      }
+      somme.forEach((s, i) => { if (s[3]) centri[i] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+    }
+    return centri;
+  }
+
+  // ---------- rifiniture ----------
+  function pulisci(g) {
+    const { w, h } = g, px = g.px.slice();
+    const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? null : g.px[y * w + x];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const v = at(x, y);
+      const vic = [at(x - 1, y), at(x + 1, y), at(x, y - 1), at(x, y + 1)];
+      const pieni = vic.filter(Boolean);
+      if (v && pieni.length === 0) { px[y * w + x] = null; continue; }
+      // macchiolina: un pixel diverso circondato da 4 vicini uguali
+      if (v && pieni.length === 4 && pieni.every((c) => c === pieni[0]) && pieni[0] !== v) px[y * w + x] = pieni[0];
+      // buchino: un vuoto con 4 vicini pieni
+      if (!v && pieni.length === 4) px[y * w + x] = pieni[0];
+    }
+    return { w, h, px };
+  }
+  const scurisci = (h, f) => hex(rgb(h).map((v) => v * f));
+  function contorna(g, tipo) {
+    if (tipo === 'nessuno') return g;
+    const { w, h } = g;
+    const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? null : g.px[y * w + x];
+    if (tipo === 'interno') {
+      const px = g.px.slice();
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (!at(x, y)) continue;
+        if (!at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1)) px[y * w + x] = SCURO;
+      }
+      return { w, h, px };
+    }
+    const W = w + 2, H = h + 2, px = new Array(W * H).fill(null);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) px[(y + 1) * W + x + 1] = g.px[y * w + x];
+    const res = px.slice();
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (px[y * W + x]) continue;
+      const v = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]
+        .map(([a, b]) => (a < 0 || b < 0 || a >= W || b >= H) ? null : px[b * W + a]).filter(Boolean);
+      if (v.length) res[y * W + x] = tipo === 'selettivo' ? scurisci(v[0], 0.4) : SCURO;
+    }
+    return { w: W, h: H, px: res };
+  }
+
+  // ---------- le tecniche ----------
+  const TECNICHE = [
+    { id: 'media', nome: 'MEDIA', desc: 'Come ora nel gioco: media dei colori in ogni cella, poi palette.' },
+    { id: 'centro', nome: 'NITIDO', desc: 'Prende il pixel al centro di ogni cella: più netto, a volte perde dettagli.' },
+    { id: 'moda', nome: 'COLORE PREVALENTE', desc: 'In ogni cella vince il colore più presente: niente sfumature sporche.' },
+    { id: 'kmeans', nome: 'POCHI COLORI', desc: 'Riduce l\'emoji ai suoi N colori principali (cursore "Colori").' },
+  ];
+
+  function automatica(e, tecnica, p) {
+    const pal = palRgb(p.palette);
+    const cam = campiona(e, p);
+    const cel = celle(cam, tecnica === 'kmeans' ? 'media' : tecnica, pal);
+    const soglia = p.soglia / 100;
+    let px = cel.map((c) => (c.a >= soglia ? c.c : null));
+    if (tecnica === 'kmeans') {
+      const centri = kmeans(px.filter(Boolean), p.k).map((c) => (pal ? vicino(pal, c) : c));
+      px = px.map((c) => (c ? vicino(centri, c) : null));
+    } else if (pal) {
+      px = px.map((c) => (c ? vicino(pal, c) : null));
+    }
+    let g = { w: p.lato, h: p.lato, px: px.map((c) => (c ? hex(c) : null)) };
+    if (p.pulizia) g = pulisci(g);
+    return contorna(g, p.contorno);
+  }
+
+  function daBozza(righe) {
+    const h = righe.length, w = righe[0].length;
+    const px = [];
+    for (const r of righe) for (const ch of r) px.push(ch === '.' ? null : COLORI_BOZZE[ch]);
+    return contorna({ w, h, px }, 'scuro');
+  }
+
+  // ---------- stato ----------
+  const PARAM_BASE = { lato: 32, riempimento: 100, soglia: 43, palette: 'pico8', k: 6, contorno: 'scuro', pulizia: false, luce: false };
+  const stato = {
+    sel: null,
+    param: { ...PARAM_BASE },
+    scelte: {},           // emoji → { tecnica, param, griglia? }
+    strumento: 'matita',
+    colore: '#2a1b3d',
+    storia: [], futuro: [],
+  };
+  try {
+    const s = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+    if (s && s.scelte) stato.scelte = s.scelte;
+  } catch (_) { /* niente */ }
+  // le bozze fatte a mano partono come scelta, se non c'è già altro
+  for (const [e, righe] of Object.entries(BOZZE)) {
+    if (!stato.scelte[e]) stato.scelte[e] = { tecnica: 'mano', param: { ...PARAM_BASE }, griglia: daBozza(righe), bozza: true };
+  }
+  const salva = () => { localStorage.setItem(CHIAVE, JSON.stringify({ scelte: stato.scelte })); aggiornaTesto(); };
+
+  function risultato(e) {
+    const s = stato.scelte[e];
+    if (s && s.tecnica === 'mano' && s.griglia) return s.griglia;
+    return automatica(e, s ? s.tecnica : 'media', s ? s.param : PARAM_BASE);
+  }
+
+  // ---------- disegno ----------
+  function disegna(cv, g, scala, sfondo) {
+    cv.width = g.w * scala; cv.height = g.h * scala;
+    const x = cv.getContext('2d');
+    x.clearRect(0, 0, cv.width, cv.height);
+    if (sfondo) { x.fillStyle = sfondo; x.fillRect(0, 0, cv.width, cv.height); }
+    g.px.forEach((c, i) => { if (c) { x.fillStyle = c; x.fillRect((i % g.w) * scala, Math.floor(i / g.w) * scala, scala, scala); } });
+    return cv;
+  }
+
+  // ---------- elenco ----------
+  const voci = [];
+  const visti = new Set();
+  const aggiungi = (emoji, nome, gruppo) => {
+    if (!emoji || visti.has(emoji)) return;
+    visti.add(emoji); voci.push({ emoji, nome, gruppo });
+  };
+  aggiungi('📸', 'Passo: Scatta', 'iniziale');
+  aggiungi('📌', 'Passo: Appendila', 'iniziale');
+  aggiungi('🔥', 'Passo: Fai serie', 'iniziale');
+  aggiungi('📒', 'Bottone Collezione', 'iniziale');
+  for (const [, g] of Object.entries(window.GRANDEZZE || {})) aggiungi(g.icona, 'Categoria: ' + g.nome, 'iniziale');
+  for (const o of (window.OGGETTI || [])) aggiungi(o.emoji, o.nome, 'oggetti');
+
+  function filtrate() {
+    const f = $('filtro').value, q = $('cerca').value.trim().toLowerCase();
+    return voci.filter((v) =>
+      (f === 'tutto' || (f === 'scelte' ? stato.scelte[v.emoji] : v.gruppo === f)) &&
+      (!q || v.nome.toLowerCase().includes(q) || v.emoji.includes(q)));
+  }
+
+  let lavoroElenco = 0;
+  function disegnaElenco() {
+    const el = $('elenco');
+    el.innerHTML = '';
+    const lista = filtrate();
+    const mio = ++lavoroElenco;
+    const righe = lista.map((v) => {
+      const b = document.createElement('button');
+      b.className = 'voce' + (v.emoji === stato.sel ? ' attiva' : '');
+      b.dataset.emoji = v.emoji;
+      const cv = document.createElement('canvas');
+      const s = stato.scelte[v.emoji];
+      b.innerHTML = `<span class="em">${v.emoji}</span><span>${v.nome}<small class="${s ? 'scelta' : ''}">${s ? '● ' + nomeTecnica(s.tecnica) : 'non scelta'}</small></span>`;
+      b.prepend(cv);
+      b.addEventListener('click', () => seleziona(v.emoji));
+      el.append(b);
+      return { cv, emoji: v.emoji };
+    });
+    // anteprime a blocchi, per non bloccare la pagina
+    let i = 0;
+    (function passo() {
+      if (mio !== lavoroElenco) return;
+      const fine = Math.min(i + 12, righe.length);
+      for (; i < fine; i++) disegna(righe[i].cv, risultato(righe[i].emoji), 1);
+      if (i < righe.length) setTimeout(passo, 0);
+    })();
+  }
+  const nomeTecnica = (id) => id === 'mano' ? 'a mano' : (TECNICHE.find((t) => t.id === id) || {}).nome.toLowerCase();
+
+  function aggiornaVoce(emoji) {
+    const b = document.querySelector(`.voce[data-emoji="${CSS.escape(emoji)}"]`);
+    if (!b) return;
+    disegna(b.querySelector('canvas'), risultato(emoji), 1);
+    const s = stato.scelte[emoji], sm = b.querySelector('small');
+    sm.className = s ? 'scelta' : '';
+    sm.textContent = s ? '● ' + nomeTecnica(s.tecnica) : 'non scelta';
+  }
+
+  // ---------- selezione e parametri ----------
+  function seleziona(e) {
+    stato.sel = e;
+    const s = stato.scelte[e];
+    stato.param = { ...PARAM_BASE, ...(s ? s.param : {}) };
+    scriviParametri();
+    document.querySelectorAll('.voce').forEach((b) => b.classList.toggle('attiva', b.dataset.emoji === e));
+    const v = voci.find((x) => x.emoji === e);
+    $('originale').innerHTML = `<span class="grande">${e}</span><div><b>${v ? v.nome : ''}</b><p class="nota">Emoji originale del sistema. Sotto: le tecniche, i parametri e il ritocco.</p></div>`;
+    stato.storia = []; stato.futuro = [];
+    if (!s || s.tecnica !== 'mano' || !s.griglia) caricaInEditor(risultato(e), false);
+    else caricaInEditor(s.griglia, false);
+    disegnaTecniche();
+  }
+
+  const P = ['lato', 'riempimento', 'soglia', 'palette', 'k', 'contorno', 'pulizia', 'luce'];
+  function scriviParametri() {
+    for (const k of P) {
+      const el = $('p-' + k);
+      if (el.type === 'checkbox') el.checked = !!stato.param[k]; else el.value = stato.param[k];
+      const o = $('o-' + k); if (o) o.textContent = stato.param[k];
+    }
+  }
+  function leggiParametri() {
+    for (const k of P) {
+      const el = $('p-' + k);
+      stato.param[k] = el.type === 'checkbox' ? el.checked : (el.tagName === 'SELECT' && k !== 'lato' ? el.value : Number(el.value));
+      const o = $('o-' + k); if (o) o.textContent = stato.param[k];
+    }
+  }
+  P.forEach((k) => $('p-' + k).addEventListener('input', () => {
+    leggiParametri();
+    // se l'icona usa una tecnica automatica, i parametri nuovi valgono subito per lei
+    const s = stato.scelte[stato.sel];
+    if (s && s.tecnica !== 'mano') { s.param = { ...stato.param }; salva(); aggiornaVoce(stato.sel); }
+    disegnaTecniche();
+  }));
+
+  // ---------- schede delle tecniche ----------
+  function disegnaTecniche() {
+    const box = $('tecniche'), e = stato.sel;
+    box.innerHTML = '';
+    if (!e) return;
+    const s = stato.scelte[e];
+    const elenco = TECNICHE.map((t) => ({ ...t, g: automatica(e, t.id, stato.param) }));
+    if (s && s.tecnica === 'mano' && s.griglia) elenco.push({ id: 'mano', nome: 'A MANO', desc: s.bozza ? 'Bozza disegnata pixel per pixel (ritoccabile qui sotto).' : 'La tua versione ritoccata.', g: s.griglia });
+    for (const t of elenco) {
+      const card = document.createElement('div');
+      card.className = 'tecnica' + (s && s.tecnica === t.id ? ' scelta' : '');
+      const an = document.createElement('div');
+      an.className = 'anteprime';
+      an.append(disegna(document.createElement('canvas'), t.g, 4), disegna(document.createElement('canvas'), t.g, 2), disegna(document.createElement('canvas'), t.g, 1));
+      card.innerHTML = `<h3>${t.nome}${s && s.tecnica === t.id ? ' ✓' : ''}</h3><p>${t.desc}</p>`;
+      card.append(an);
+      const bt = document.createElement('div');
+      bt.className = 'bottoni';
+      const usa = document.createElement('button');
+      usa.className = 'btn primario'; usa.textContent = 'Usa questa';
+      usa.addEventListener('click', () => {
+        if (t.id === 'mano') return;
+        stato.scelte[e] = { tecnica: t.id, param: { ...stato.param } };
+        salva(); aggiornaVoce(e); disegnaTecniche(); caricaInEditor(t.g, false);
+      });
+      const ritocca = document.createElement('button');
+      ritocca.className = 'btn'; ritocca.textContent = 'Ritocca';
+      ritocca.addEventListener('click', () => { caricaInEditor(t.g, true); $('tela').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      if (t.id !== 'mano') bt.append(usa);
+      bt.append(ritocca);
+      card.append(bt);
+      box.append(card);
+    }
+  }
+
+  // ---------- editor a mano ----------
+  let G = { w: 17, h: 17, px: [] };
+  const tela = $('tela');
+  const zoom = () => Math.max(6, Math.floor(440 / Math.max(G.w, G.h)));
+  const copia = (g) => ({ w: g.w, h: g.h, px: g.px.slice() });
+
+  function caricaInEditor(g, comeMano) {
+    G = copia(g);
+    $('dimensione').value = Math.max(G.w, G.h);
+    if (comeMano) { stato.storia = []; stato.futuro = []; conferma(); }
+    disegnaEditor();
+  }
+  function disegnaEditor() {
+    const z = zoom();
+    tela.width = G.w * z; tela.height = G.h * z;
+    const x = tela.getContext('2d');
+    for (let y = 0; y < G.h; y++) for (let xx = 0; xx < G.w; xx++) {
+      x.fillStyle = (xx + y) % 2 ? '#e9e4ee' : '#f7f4fa';
+      x.fillRect(xx * z, y * z, z, z);
+      const c = G.px[y * G.w + xx];
+      if (c) { x.fillStyle = c; x.fillRect(xx * z, y * z, z, z); }
+    }
+    x.strokeStyle = 'rgba(42,27,61,.12)'; x.lineWidth = 1;
+    for (let i = 0; i <= G.w; i++) { x.beginPath(); x.moveTo(i * z + .5, 0); x.lineTo(i * z + .5, G.h * z); x.stroke(); }
+    for (let i = 0; i <= G.h; i++) { x.beginPath(); x.moveTo(0, i * z + .5); x.lineTo(G.w * z, i * z + .5); x.stroke(); }
+    disegnaTavolozza();
+    disegnaSfondi();
+  }
+  // salva la griglia dell'editor come scelta "a mano" per l'icona
+  function conferma() {
+    if (!stato.sel) return;
+    stato.scelte[stato.sel] = { tecnica: 'mano', param: { ...stato.param }, griglia: copia(G) };
+    salva(); aggiornaVoce(stato.sel);
+  }
+  function memorizza() { stato.storia.push(copia(G)); if (stato.storia.length > 100) stato.storia.shift(); stato.futuro = []; }
+
+  function cella(ev) {
+    const r = tela.getBoundingClientRect(), z = r.width / G.w;
+    const x = Math.floor((ev.clientX - r.left) / z), y = Math.floor((ev.clientY - r.top) / z);
+    return (x >= 0 && y >= 0 && x < G.w && y < G.h) ? [x, y] : null;
+  }
+  function riempi(x, y, nuovo) {
+    const vecchio = G.px[y * G.w + x];
+    if (vecchio === nuovo) return;
+    const pila = [[x, y]];
+    while (pila.length) {
+      const [a, b] = pila.pop();
+      if (a < 0 || b < 0 || a >= G.w || b >= G.h || G.px[b * G.w + a] !== vecchio) continue;
+      G.px[b * G.w + a] = nuovo;
+      pila.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
+    }
+  }
+  let disegnando = false, cancella = false;
+  function applica(ev) {
+    const c = cella(ev); if (!c) return;
+    const [x, y] = c, i = y * G.w + x;
+    const st = cancella ? 'gomma' : stato.strumento;
+    if (st === 'matita') G.px[i] = stato.colore;
+    else if (st === 'gomma') G.px[i] = null;
+    else if (st === 'secchiello') riempi(x, y, stato.colore);
+    else if (st === 'contagocce') { stato.colore = G.px[i] || null; scegliStrumento('matita'); }
+    disegnaEditor();
+  }
+  tela.addEventListener('contextmenu', (e) => e.preventDefault());
+  tela.addEventListener('pointerdown', (e) => {
+    if (!stato.sel) return;
+    tela.setPointerCapture(e.pointerId);
+    cancella = e.button === 2;
+    if (stato.strumento !== 'contagocce' || cancella) memorizza();
+    disegnando = true; applica(e);
+  });
+  tela.addEventListener('pointermove', (e) => { if (disegnando && (cancella || stato.strumento === 'matita' || stato.strumento === 'gomma')) applica(e); });
+  const stop = () => { if (disegnando) { disegnando = false; if (stato.strumento !== 'contagocce' || cancella) conferma(); disegnaTecniche(); } };
+  tela.addEventListener('pointerup', stop);
+  tela.addEventListener('pointercancel', stop);
+
+  function scegliStrumento(s) {
+    stato.strumento = s;
+    document.querySelectorAll('[data-strumento]').forEach((b) => b.classList.toggle('attivo', b.dataset.strumento === s));
+  }
+  document.querySelectorAll('[data-strumento]').forEach((b) => b.addEventListener('click', () => scegliStrumento(b.dataset.strumento)));
+
+  function modifica(fn) { memorizza(); fn(); conferma(); disegnaEditor(); disegnaTecniche(); }
+  function annulla() { if (!stato.storia.length) return; stato.futuro.push(copia(G)); G = stato.storia.pop(); conferma(); disegnaEditor(); disegnaTecniche(); }
+  function ripeti() { if (!stato.futuro.length) return; stato.storia.push(copia(G)); G = stato.futuro.pop(); conferma(); disegnaEditor(); disegnaTecniche(); }
+  $('annulla').addEventListener('click', annulla);
+  $('ripeti').addEventListener('click', ripeti);
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault(); e.shiftKey ? ripeti() : annulla();
+    }
+  });
+  $('specchio').addEventListener('click', () => modifica(() => {
+    const px = [];
+    for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) px.push(G.px[y * G.w + (G.w - 1 - x)]);
+    G.px = px;
+  }));
+  document.querySelectorAll('[data-sposta]').forEach((b) => b.addEventListener('click', () => modifica(() => {
+    const [dx, dy] = b.dataset.sposta.split(',').map(Number), px = new Array(G.w * G.h).fill(null);
+    for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < G.w && ny < G.h) px[ny * G.w + nx] = G.px[y * G.w + x];
+    }
+    G.px = px;
+  })));
+  $('aggiungi-contorno').addEventListener('click', () => modifica(() => { G = contorna(G, 'scuro'); }));
+  $('svuota').addEventListener('click', () => modifica(() => { G.px = G.px.map(() => null); }));
+  $('dimensione').addEventListener('change', () => modifica(() => {
+    const n = Math.max(8, Math.min(48, Number($('dimensione').value) || G.w));
+    const px = new Array(n * n).fill(null), ox = Math.floor((n - G.w) / 2), oy = Math.floor((n - G.h) / 2);
+    for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
+      const nx = x + ox, ny = y + oy;
+      if (nx >= 0 && ny >= 0 && nx < n && ny < n) px[ny * n + nx] = G.px[y * G.w + x];
+    }
+    G = { w: n, h: n, px };
+  }));
+  $('colore-libero').addEventListener('input', (e) => { stato.colore = e.target.value; scegliStrumento('matita'); disegnaTavolozza(); });
+
+  function disegnaTavolozza() {
+    const box = $('tavolozza');
+    box.innerHTML = '';
+    const usati = [...new Set(G.px.filter(Boolean))];
+    const pal = PALETTE[stato.param.palette] || TEMA;
+    const tutti = [...new Set([...usati, ...pal])];
+    const t = document.createElement('button');
+    t.className = 'trasparente' + (stato.colore === null ? ' attivo' : '');
+    t.title = 'Trasparente';
+    t.addEventListener('click', () => { stato.colore = null; scegliStrumento('matita'); disegnaTavolozza(); });
+    box.append(t);
+    for (const c of tutti) {
+      const b = document.createElement('button');
+      b.style.background = c; b.title = c + (usati.includes(c) ? ' (già usato)' : '');
+      if (c === stato.colore) b.classList.add('attivo');
+      b.addEventListener('click', () => { stato.colore = c; if (stato.strumento === 'gomma' || stato.strumento === 'contagocce') scegliStrumento('matita'); disegnaTavolozza(); });
+      box.append(b);
+    }
+  }
+
+  // anteprime su gli sfondi del gioco, alle dimensioni reali
+  function disegnaSfondi() {
+    const box = $('sfondi');
+    box.innerHTML = '';
+    const sfondi = [['#d9cbe8', 'menu'], ['#fff6e6', 'crema'], ['#7ec8e3', 'polaroid'], ['#ffd36e', 'polaroid'], ['#1b1230', 'notte']];
+    for (const [c, n] of sfondi) {
+      const d = document.createElement('div');
+      d.style.background = c; d.title = n;
+      d.append(disegna(document.createElement('canvas'), G, 1), disegna(document.createElement('canvas'), G, 2), disegna(document.createElement('canvas'), G, 3));
+      box.append(d);
+    }
+  }
+
+  // ---------- esporta / importa ----------
+  const SIMBOLI = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&*+-/:;<=>?@^_~';
+  function codifica(g) {
+    const colori = [...new Set(g.px.filter(Boolean))].slice(0, SIMBOLI.length);
+    const righe = [];
+    for (let y = 0; y < g.h; y++) {
+      let r = '';
+      for (let x = 0; x < g.w; x++) { const c = g.px[y * g.w + x]; r += c ? SIMBOLI[colori.indexOf(c)] : '.'; }
+      righe.push(r);
+    }
+    return { colori, righe };
+  }
+  function aggiornaTesto() {
+    const voci = Object.keys(stato.scelte);
+    let t = '// Icone in pixel art per Pico. Generato da strumenti/editor-icone.html: non modificare a mano.\n';
+    t += '// Ogni icona: colori (indice = simbolo in righe), righe ("." = trasparente).\n';
+    t += 'window.ICONE_PIXEL = {\n';
+    for (const e of voci) {
+      const s = stato.scelte[e], { colori, righe } = codifica(risultato(e));
+      t += `  ${JSON.stringify(e)}: { tecnica: ${JSON.stringify(s.tecnica)}, colori: ${JSON.stringify(colori)},\n    righe: [\n${righe.map((r) => '      ' + JSON.stringify(r)).join(',\n')},\n    ] },\n`;
+    }
+    t += '};\n';
+    $('testo').value = t;
+  }
+  $('copia').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('testo').value); $('copia').textContent = 'Copiato ✓'; }
+    catch (_) { $('testo').select(); document.execCommand('copy'); $('copia').textContent = 'Copiato ✓'; }
+    setTimeout(() => { $('copia').textContent = 'Copia'; }, 1500);
+  });
+  $('scarica').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([$('testo').value], { type: 'text/javascript' }));
+    a.download = 'icone.js'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('importa').addEventListener('click', () => {
+    try {
+      const finta = {};
+      new Function('window', $('testo').value)(finta);
+      const dati = finta.ICONE_PIXEL || {};
+      for (const [e, v] of Object.entries(dati)) {
+        const w = v.righe[0].length, h = v.righe.length, px = [];
+        for (const r of v.righe) for (const ch of r) px.push(ch === '.' ? null : v.colori[SIMBOLI.indexOf(ch)]);
+        stato.scelte[e] = { tecnica: 'mano', param: { ...PARAM_BASE }, griglia: { w, h, px } };
+      }
+      salva(); disegnaElenco(); if (stato.sel) seleziona(stato.sel);
+      alert(`Importate ${Object.keys(dati).length} icone.`);
+    } catch (err) { alert('Testo non valido: ' + err.message); }
+  });
+  $('azzera').addEventListener('click', () => {
+    if (!confirm('Cancellare tutte le scelte e i ritocchi? (le bozze a mano tornano come all\'inizio)')) return;
+    localStorage.removeItem(CHIAVE); location.reload();
+  });
+
+  // ---------- avvio ----------
+  $('filtro').addEventListener('change', disegnaElenco);
+  $('cerca').addEventListener('input', disegnaElenco);
+  scriviParametri();
+  disegnaElenco();
+  aggiornaTesto();
+  seleziona(voci[0].emoji);
+})();
+</script>
+</body>
+</html>

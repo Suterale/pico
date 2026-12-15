@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagina non trovata · Pico</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2a1b3d">
+  <!-- Percorsi assoluti: la 404 può essere servita da qualunque cartella del sito.
+       Se il sito sta in una sottocartella (es. GitHub Pages), il <base> lo corregge lo script qui sotto. -->
+  <script>
+    (function () {
+      // Su GitHub Pages di progetto il sito vive in /<nome-repo>/: usa la prima cartella come base.
+      var parti = location.pathname.split('/').filter(Boolean);
+      var base = location.hostname.endsWith('github.io') && parti.length ? '/' + parti[0] + '/' : '/';
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <link rel="icon" href="icone/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pagine.css">
+</head>
+<body class="pagina">
+  <main id="app">
+    <section class="foglio testo smarrita">
+      <img src="icone/favicon.svg" alt="">
+      <p class="numero">404</p>
+      <h1 class="sr-solo">Pagina non trovata</h1>
+      <p>Questa foto è caduta dal filo: la pagina che cerchi non c'è.</p>
+      <p class="tenue" lang="en">This photo fell off the line: the page you're looking for isn't here.</p>
+      <p><a class="bottone-gioca" href="./">▶ TORNA AL GIOCO</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Info, rules and privacy · Pico</title>
+  <meta name="description" content="How to play Pico: rules, scoring, where the data comes from, privacy and credits.">
+  <meta name="theme-color" content="#2a1b3d">
+  <link rel="icon" href="icone/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icone/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" hreflang="it" href="info.html">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pagine.css">
+</head>
+<body class="pagina">
+  <!-- Versione inglese di info.html: se cambi una delle due pagine, aggiorna anche l'altra. -->
+  <main id="app">
+    <header class="testata">
+      <a class="marchio" href="index.html"><img src="icone/favicon.svg" alt="">PICO</a>
+      <a class="bottone-gioca" href="index.html">▶ PLAY</a>
+    </header>
+
+    <nav aria-label="On this page">
+      <ul class="indice">
+        <li><a href="#come-si-gioca">How to play</a></li>
+        <li><a href="#punti">Points</a></li>
+        <li><a href="#grandezze">Quantities</a></li>
+        <li><a href="#dati">The data</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#crediti">Credits</a></li>
+        <li><a href="info.html" hreflang="it" lang="it" data-lingua="it">Italiano</a></li>
+      </ul>
+    </nav>
+
+    <section id="come-si-gioca" class="foglio testo">
+      <h2>HOW TO PLAY</h2>
+      <p>Pico is an estimation game: every card is a photo of a thing with a secret measure.
+        You have to hang it at the right spot on the line, so that the line stays in order
+        from the smallest to the biggest.</p>
+      <ol>
+        <li>Pick an album (a quantity) or the <b>surprise roll</b>.</li>
+        <li>There's already one card on the line. You draw another one and choose which two photos it goes between.</li>
+        <li>If you're right, the card stays there and you score points. If you're wrong, or the 15 seconds run out,
+          you lose a life and the card goes to its proper place anyway.</li>
+        <li>A game lasts 20 cards. You have 3 lives.</li>
+      </ol>
+      <p>At the end of the game you see the whole line with the real measures and a logarithmic scale,
+        to understand how far apart things really are (a bee and a whale don't fit on the
+        same ruler!).</p>
+      <h3>CONTROLS</h3>
+      <ul>
+        <li>Click or tap the gap between two photos to hang the card.</li>
+        <li><kbd>←</kbd> <kbd>→</kbd> to choose the spot and <kbd>ENTER</kbd> to hang it.</li>
+        <li>In the collection: <kbd>←</kbd> <kbd>→</kbd> to flip through the cards, <kbd>Esc</kbd> to close.</li>
+      </ul>
+    </section>
+
+    <section id="punti" class="foglio testo">
+      <h2>POINTS</h2>
+      <ul>
+        <li><b>100 points</b> for every right card.</li>
+        <li><b>Tight-gap bonus</b>: +100 if the two neighbouring cards are less than 10 times apart,
+          +200 if less than 2 times.</li>
+        <li><b>Time bonus</b>: +10 for every second left.</li>
+        <li><b>Streak</b>: every 3 right cards in a row the multiplier goes up by 1, up to ×5.
+          A mistake resets it.</li>
+        <li><b>Line complete</b>: +500 for every life left.</li>
+      </ul>
+      <p class="tenue">Two almost equal measures (less than 2% apart) count as right in either spot.</p>
+    </section>
+
+    <section id="grandezze" class="foglio testo">
+      <h2>THE QUANTITIES</h2>
+      <ul class="tabella-grandezze">
+        <li style="--c:#ff9a9a"><b>WEIGHT</b>from lightest to heaviest</li>
+        <li style="--c:#7ec8e3"><b>LENGTH</b>from shortest to longest</li>
+        <li style="--c:#ffd36e"><b>TIME</b>from shortest to longest</li>
+        <li style="--c:#86e3b5"><b>VOLUME</b>from smallest to biggest</li>
+        <li style="--c:#c3b1ff"><b>AREA</b>from smallest to biggest</li>
+        <li style="--c:#ffb787"><b>SPEED</b>from slowest to fastest</li>
+        <li style="--c:#ff7b54"><b>TEMPERATURE</b>from coldest to hottest</li>
+        <li style="--c:#9be564"><b>PRICE</b>from cheapest to priciest</li>
+        <li style="--c:#f49cbb"><b>POPULATION</b>from fewest to most</li>
+      </ul>
+    </section>
+
+    <section id="dati" class="foglio testo">
+      <h2>WHERE THE DATA COMES FROM</h2>
+      <p>The measures are typical values, collected by hand and partly starting from
+        <a href="https://www.wikidata.org" rel="noopener">Wikidata</a> (public-domain data, CC0),
+        then checked one by one. What matters most is the order of magnitude: an elephant may weigh
+        a few hundred kilos more or less, but it's still far heavier than a car.</p>
+      <p>When it isn't obvious what is being measured (a diameter, the life of an adult, speed in flight…)
+        the card says so in a note. Prices are indicative and in euros. The game was born in Italy,
+        so some cards (regions, cities, prices) are Italian.</p>
+      <p>Found a wrong measure? Let the person who shared the game with you know.</p>
+    </section>
+
+    <section id="privacy" class="foglio testo">
+      <h2>PRIVACY</h2>
+      <p><b>Pico doesn't collect personal data.</b> There are no accounts, cookies, ads or
+        third-party analytics, and the game doesn't send your scores to any server.
+        Even the fonts are loaded from this site, not from outside services.</p>
+      <p>To remember you between visits, the game saves a few pieces of information
+        <b>only in your browser</b> (<code>localStorage</code>):</p>
+      <ul>
+        <li><code>infila-record-…</code>: your record for each quantity;</li>
+        <li><code>infila-partite</code>: how many games you've played;</li>
+        <li><code>infila-audio</code>: whether sound is on or off;</li>
+        <li><code>infila-lingua</code>: the language you chose (Italian or English);</li>
+        <li><code>infila-sbloccate</code>: the collection cards you've unlocked.</li>
+      </ul>
+      <p>So you can play offline too, the browser keeps a copy of the game's files
+        (not of your data). As with any website, the hosting service may record
+        the IP address and time of visits in its technical logs.</p>
+      <p>
+        <button id="cancella-dati" class="bottone-testo" type="button">DELETE MY DATA</button>
+        <span id="esito-cancella" role="status"></span>
+      </p>
+    </section>
+
+    <section id="crediti" class="foglio testo">
+      <h2>CREDITS</h2>
+      <ul>
+        <li>Fonts <b>Press Start 2P</b> (CodeMan38), <b>VT323</b> (Peter Hull) and
+          <b>Saira Stencil One</b> (Omnibus-Type), licensed under the
+          <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License 1.1</a>.</li>
+        <li>Sprite colour palette inspired by the one of the PICO-8 fantasy console.</li>
+        <li>The sprites are generated on the fly from your device's emoji: that's why they can
+          look a little different from one phone to another.</li>
+        <li>Data partly from <a href="https://www.wikidata.org" rel="noopener">Wikidata</a> (CC0).</li>
+      </ul>
+    </section>
+
+    <footer class="piede">
+      <a href="index.html">Play</a> · <a href="#privacy">Privacy</a> · <a href="info.html" hreflang="it" lang="it" data-lingua="it">Italiano</a> · Pico
+    </footer>
+  </main>
+
+  <script>
+    // i link "Italiano" cambiano anche la lingua del gioco
+    document.querySelectorAll('[data-lingua]').forEach((a) => a.addEventListener('click', () => {
+      try { localStorage.setItem('infila-lingua', a.dataset.lingua); } catch (e) { /* niente */ }
+    }));
+    document.getElementById('cancella-dati').addEventListener('click', () => {
+      if (!confirm('Delete Pico records, games played, collection and preferences?')) return;
+      const esito = document.getElementById('esito-cancella');
+      try {
+        Object.keys(localStorage).filter((k) => k.startsWith('infila-')).forEach((k) => localStorage.removeItem(k));
+        esito.textContent = 'Done: data deleted.';
+      } catch {
+        esito.textContent = "Your browser doesn't allow access to saved data.";
+      }
+    });
+  </script>
+</body>
+</html>
