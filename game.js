@@ -580,7 +580,7 @@
     nomeSfida: $('nome-sfida'), verso: $('verso'),
     pescata: $('carta-pescata'), messaggio: $('messaggio'), timerBarra: $('timer-barra'),
     mazzo: $('mazzo'), molt: $('moltiplicatore'),
-    estremoMeno: $('estremo-meno'), estremoPiu: $('estremo-piu'), fila: $('fila'),
+    estremoMeno: $('estremo-meno'), estremoPiu: $('estremo-piu'), fila: $('fila'), schermoGioco: $('schermo-gioco'),
     fineTitolo: $('fine-titolo'), fineData: $('fine-data'), fineTimbro: $('fine-timbro'),
     fineSfida: $('fine-sfida'), fineGiuste: $('fine-giuste'), fineSerie: $('fine-serie'),
     fineBonus: $('fine-bonus'), fineTotale: $('fine-totale'), fineRecord: $('fine-record'),
@@ -695,6 +695,7 @@
 
   // ---------------- Fila ----------------
   function disegnaFila(evidenzia) {
+    const giaScorsa = el.fila.scrollLeft;   // ridisegnando, la fila resta dov'era
     el.fila.innerHTML = '';
     for (let i = 0; i <= stato.fila.length; i++) {
       const slot = document.createElement('button');
@@ -719,8 +720,84 @@
         el.fila.append(div);
       }
     }
+    el.fila.scrollLeft = giaScorsa;
+    aggiornaOmbre();
     evidenziaSlot();
   }
+
+  // lo spazio del filo più vicino al centro della parte visibile
+  function slotAlCentro() {
+    const r = el.fila.getBoundingClientRect();
+    const centro = r.left + r.width / 2;
+    let migliore = stato.slotAttivo, dMin = Infinity;
+    el.fila.querySelectorAll('.slot').forEach((s, i) => {
+      const q = s.getBoundingClientRect();
+      const d = Math.abs(q.left + q.width / 2 - centro);
+      if (d < dMin) { dMin = d; migliore = i; }
+    });
+    return migliore;
+  }
+
+  // ---------------- Scorrimento della fila ----------------
+  // Le foto stanno su una sola riga: col mouse vicino a un bordo la fila scorre da quella
+  // parte, più veloce quanto più il mouse è vicino al bordo (anche oltre, fino al lato dello schermo).
+  // Col dito e col trackpad scorre da sola (overflow-x in style.css).
+  const BORDO_FRAZIONE = 0.18;            // parte della larghezza della fila sensibile, per lato
+  const BORDO_MIN = 60, BORDO_MAX = 190;  // px
+  const BORDO_FASCIA = 40;                // px sopra e sotto la fila in cui vale ancora
+  const SCORRI_VEL = 1100;                // px/s col mouse proprio sul bordo
+  const scorri = { vel: 0, pos: 0, ultimo: 0, inCorso: false };
+
+  function aggiornaOmbre() {
+    const f = el.fila;
+    const max = f.scrollWidth - f.clientWidth;
+    f.classList.toggle('oltre-sx', f.scrollLeft > 2);
+    f.classList.toggle('oltre-dx', f.scrollLeft < max - 2);
+  }
+
+  function passoScorrimento(t) {
+    const f = el.fila;
+    const max = f.scrollWidth - f.clientWidth;
+    if (!scorri.vel || max <= 0 || !el.schermoGioco.classList.contains('attivo')) {
+      scorri.inCorso = false;
+      return;
+    }
+    const dt = scorri.ultimo ? Math.min(0.05, (t - scorri.ultimo) / 1000) : 0;
+    scorri.ultimo = t;
+    // posizione tenuta a virgola mobile: scrollLeft arrotonda e i passi piccoli si perderebbero
+    if (Math.abs(f.scrollLeft - scorri.pos) > 2) scorri.pos = f.scrollLeft;
+    scorri.pos = Math.max(0, Math.min(max, scorri.pos + scorri.vel * dt));
+    f.scrollLeft = scorri.pos;
+    // arrivati in fondo ci si ferma: ripartirà al prossimo movimento del mouse
+    if ((scorri.vel > 0 && scorri.pos >= max) || (scorri.vel < 0 && scorri.pos <= 0)) {
+      scorri.inCorso = false;
+      return;
+    }
+    requestAnimationFrame(passoScorrimento);
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    scorri.vel = 0;
+    if (!el.schermoGioco.classList.contains('attivo')) return;
+    const f = el.fila;
+    if (f.scrollWidth <= f.clientWidth) return;
+    const r = f.getBoundingClientRect();
+    if (e.clientY < r.top - BORDO_FASCIA || e.clientY > r.bottom + BORDO_FASCIA) return;
+    const zona = Math.max(BORDO_MIN, Math.min(BORDO_MAX, r.width * BORDO_FRAZIONE));
+    let forza = 0;
+    if (e.clientX > r.right - zona) forza = Math.min(1, (e.clientX - (r.right - zona)) / zona);
+    else if (e.clientX < r.left + zona) forza = -Math.min(1, (r.left + zona - e.clientX) / zona);
+    scorri.vel = Math.sign(forza) * forza * forza * SCORRI_VEL;  // parte piano, poi accelera
+    if (scorri.vel && !scorri.inCorso) {
+      scorri.inCorso = true;
+      scorri.ultimo = 0;
+      scorri.pos = f.scrollLeft;
+      requestAnimationFrame(passoScorrimento);
+    }
+  });
+  // il mouse esce dalla finestra: ci si ferma
+  document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) scorri.vel = 0; });
 
   function descriviSlot(i) {
     const f = stato.fila;
@@ -824,6 +901,8 @@
     stato.slotAttivo = Math.floor(stato.fila.length / 2 + 0.5);
     el.fila.classList.remove('bloccata');
     disegnaFila();
+    // con la fila più larga dello schermo, la scelta iniziale è lo spazio al centro della parte visibile
+    if (el.fila.scrollWidth > el.fila.clientWidth) { stato.slotAttivo = slotAlCentro(); evidenziaSlot(); }
     stato.inAttesa = true;
     SUONI.pesca();
     avviaTimer();
@@ -901,7 +980,7 @@
     disegnaFila({ carta: c, ok: giusto, testo: testoTimbro });
     const nuova = el.fila.querySelector('.etichetta.nuova');
     if (nuova) {
-      nuova.scrollIntoView({ block: 'nearest', behavior: fermo ? 'auto' : 'smooth' });
+      nuova.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: fermo ? 'auto' : 'smooth' });
       if (testoPopup) mostraPopup(nuova, testoPopup);
     }
 
@@ -1154,7 +1233,7 @@
       stato.slotAttivo = Math.max(0, Math.min(max, stato.slotAttivo + (e.key === 'ArrowLeft' ? -1 : 1)));
       evidenziaSlot();
       const s = el.fila.querySelector('.slot.attivo');
-      if (s) { s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'nearest' }); }
+      if (s) { s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'nearest', inline: 'center', behavior: fermo ? 'auto' : 'smooth' }); }
       SUONI.sposta();
     } else if (e.key === 'Enter' || e.key === ' ') {
       // INVIO su un altro bottone (menu, musica…) deve premere quel bottone, non appendere la foto
@@ -1167,6 +1246,8 @@
 
   // la scala si ridisegna una volta per fotogramma, e solo se è cambiata la larghezza
   let scalaInCoda = false, scalaLarg = 0;
+  el.fila.addEventListener('scroll', aggiornaOmbre, { passive: true });
+  window.addEventListener('resize', aggiornaOmbre);
   window.addEventListener('resize', () => {
     if (scalaInCoda || !$('schermo-fine').classList.contains('attivo')) return;
     scalaInCoda = true;

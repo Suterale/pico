@@ -595,6 +595,36 @@ button.chip:hover { color: var(--crema); }
 }
 .fila::before { content: none; }
 
+/* In gioco le foto stanno su una sola riga che scorre di lato (col mouse ai bordi, gestito da
+   game.js, col dito o col trackpad). Lo spago resta solo in cima e scorre insieme alle foto
+   (background-attachment: local). Lo schermo finale (.fila.finale) va invece a capo. */
+.fila:not(.finale) {
+  --sx: 0px;          /* sfumatura ai lati quando ci sono altre foto fuori vista */
+  --dx: 0px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--prugna-3) transparent;
+  padding-top: 44px;  /* spazio per l'animazione della foto che arriva dall'alto */
+  background:
+    linear-gradient(transparent 2px, var(--spago) 2px 5px, transparent 5px) 0 0 / 100% var(--passo) repeat-x;
+  background-attachment: local;
+  background-origin: content-box;
+  background-clip: padding-box;
+  -webkit-mask: linear-gradient(to right, rgba(0, 0, 0, .2), #000 var(--sx), #000 calc(100% - var(--dx)), rgba(0, 0, 0, .2));
+          mask: linear-gradient(to right, rgba(0, 0, 0, .2), #000 var(--sx), #000 calc(100% - var(--dx)), rgba(0, 0, 0, .2));
+}
+.fila:not(.finale).oltre-sx { --sx: 70px; }
+.fila:not(.finale).oltre-dx { --dx: 70px; }
+.fila:not(.finale) > * { flex-shrink: 0; }
+/* centrata quando c'è posto; i margini automatici, a differenza di justify-content: center,
+   non nascondono l'inizio della riga quando le foto sono troppe */
+.fila:not(.finale) > :first-child { margin-left: auto; }
+.fila:not(.finale) > :last-child { margin-right: auto; }
+
 .fila .etichetta.nuova { animation: appendi .9s var(--ease-out) both; }
 @keyframes appendi {
   0%   { transform: translateY(-40px) rotate(18deg); opacity: 0; }

@@ -54,8 +54,11 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 - I colori delle grandezze (`GRANDEZZE[g].colore`, in CSS `--accento` / `--c`) sono pastello:
   usali come **sfondo**, mai come colore del testo su fondo chiaro.
 - Le carte sono polaroid appese a un filo: `.etichetta` ha **altezza fissa** (222px, 196px sotto i 760px)
-  e ruota di `--rot` attorno alla molletta (`::before`). Il filo è uno sfondo ripetuto di `.fila`
+  e ruota di `--rot` attorno alla molletta (`::before`). Il filo è uno sfondo di `.fila`
   (`--riga`/`--passo`): se cambi l'altezza delle carte, le righe non coincidono più col filo.
+  In gioco (`#fila`, cioè `.fila:not(.finale)`) c'è **una sola riga** che scorre di lato: col mouse
+  vicino ai bordi (sezione "Scorrimento della fila" di `game.js`), col dito o col trackpad; le classi
+  `oltre-sx`/`oltre-dx` sfumano i lati. Nello schermo finale `.fila.finale` va ancora a capo su più righe.
   Didascalie scritte a mano col font `--f-mano`.
 - Il menu principale (`#schermo-titolo`) **non scorre**: deve stare in una schermata. Le regole sono in fondo a
   `style.css` ("Menu principale senza scroll") e nascondono le parti meno importanti sugli schermi bassi;
