@@ -58,7 +58,11 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   (`--riga`/`--passo`): se cambi l'altezza delle carte, le righe non coincidono più col filo.
   In gioco (`#fila`, cioè `.fila:not(.finale)`) c'è **una sola riga** che scorre di lato: col mouse
   vicino ai bordi (sezione "Scorrimento della fila" di `game.js`), col dito o col trackpad; le classi
-  `oltre-sx`/`oltre-dx` sfumano i lati. Nello schermo finale `.fila.finale` va ancora a capo su più righe.
+  `oltre-sx`/`oltre-dx` sfumano i lati. Col dito la foto pescata si trascina sul filo (sezione
+  "Trascinamento (touch)": `translate`/`scale` invece di `transform`, classi `trascinata`, `lasciata`, `bersaglio`).
+  Su schermi ≤760px foto pescata e fumetto stanno affiancati e ridotti.
+- **Audio su telefono**: si sblocca solo con fine tocco / click / tasto (non `pointerdown`); `navigator.audioSession.type = 'playback'`
+  fa suonare l'iPhone anche col tasto silenzioso. Nello schermo finale `.fila.finale` va ancora a capo su più righe.
   Didascalie scritte a mano col font `--f-mano`.
 - Il menu principale (`#schermo-titolo`) **non scorre**: deve stare in una schermata. Le regole sono in fondo a
   `style.css` ("Menu principale senza scroll") e nascondono le parti meno importanti sugli schermi bassi;

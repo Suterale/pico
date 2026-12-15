@@ -538,6 +538,27 @@
   // chi aveva spento tutto il suono prima che esistesse il tasto della musica la trova spenta
   let musicaAttiva = (memoria.leggi(CHIAVE_MUSICA) || memoria.leggi(CHIAVE_AUDIO)) !== 'off';
 
+  // iPhone: senza questo, col tasto laterale su "silenzioso" il browser tace del tutto.
+  // 'playback' è il tipo dei giochi e dei lettori musicali (Safari 17+; altrove non c'è e non serve)
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* niente */ }
+
+  // i telefoni accendono l'audio solo durante un gesto vero (fine del tocco, click, tasto):
+  // al primo si crea il contesto e si suona un campione muto, così poi i suoni partono anche dal timer
+  function sbloccaAudio() {
+    if (!audioAttivo) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const muto = audioCtx.createBufferSource();
+      muto.buffer = audioCtx.createBuffer(1, 1, 22050);
+      muto.connect(audioCtx.destination);
+      muto.start(0);
+    } catch (e) { /* audio non disponibile */ }
+  }
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach((tipo) => document.addEventListener(tipo, () => {
+    if (audioAttivo && (!audioCtx || audioCtx.state !== 'running')) sbloccaAudio();
+  }, true));
+
   function bip(freq, inizio = 0, durata = 0.08, tipo = 'square', vol = 0.05) {
     if (!audioAttivo) return;
     try {
@@ -578,7 +599,7 @@
     musica: $('btn-musica'), musicaTitolo: $('btn-musica-titolo'),
     categorie: $('scelta-categoria'), numeroPartita: $('numero-partita'), chipRecord: $('chip-record'),
     nomeSfida: $('nome-sfida'), verso: $('verso'),
-    pescata: $('carta-pescata'), messaggio: $('messaggio'), timerBarra: $('timer-barra'),
+    pescata: $('carta-pescata'), palco: document.querySelector('#schermo-gioco .palco'), messaggio: $('messaggio'), timerBarra: $('timer-barra'),
     mazzo: $('mazzo'), molt: $('moltiplicatore'),
     estremoMeno: $('estremo-meno'), estremoPiu: $('estremo-piu'), fila: $('fila'), schermoGioco: $('schermo-gioco'),
     fineTitolo: $('fine-titolo'), fineData: $('fine-data'), fineTimbro: $('fine-timbro'),
@@ -725,17 +746,21 @@
     evidenziaSlot();
   }
 
-  // lo spazio del filo più vicino al centro della parte visibile
-  function slotAlCentro() {
-    const r = el.fila.getBoundingClientRect();
-    const centro = r.left + r.width / 2;
+  // lo spazio del filo più vicino, in orizzontale, alla x data (coordinate dello schermo)
+  function slotVicinoA(x) {
     let migliore = stato.slotAttivo, dMin = Infinity;
     el.fila.querySelectorAll('.slot').forEach((s, i) => {
       const q = s.getBoundingClientRect();
-      const d = Math.abs(q.left + q.width / 2 - centro);
+      const d = Math.abs(q.left + q.width / 2 - x);
       if (d < dMin) { dMin = d; migliore = i; }
     });
     return migliore;
+  }
+
+  // lo spazio del filo più vicino al centro della parte visibile
+  function slotAlCentro() {
+    const r = el.fila.getBoundingClientRect();
+    return slotVicinoA(r.left + r.width / 2);
   }
 
   // ---------------- Scorrimento della fila ----------------
@@ -768,6 +793,7 @@
     if (Math.abs(f.scrollLeft - scorri.pos) > 2) scorri.pos = f.scrollLeft;
     scorri.pos = Math.max(0, Math.min(max, scorri.pos + scorri.vel * dt));
     f.scrollLeft = scorri.pos;
+    if (trascina.attiva) aggiornaBersaglio();   // la fila scorre sotto il dito
     // arrivati in fondo ci si ferma: ripartirà al prossimo movimento del mouse
     if ((scorri.vel > 0 && scorri.pos >= max) || (scorri.vel < 0 && scorri.pos <= 0)) {
       scorri.inCorso = false;
@@ -776,28 +802,110 @@
     requestAnimationFrame(passoScorrimento);
   }
 
-  document.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    scorri.vel = 0;
-    if (!el.schermoGioco.classList.contains('attivo')) return;
+  // velocità di scorrimento per un puntatore in (x, y): 0 se non è vicino a un bordo della fila
+  function velocitaBordo(x, y, fascia) {
     const f = el.fila;
-    if (f.scrollWidth <= f.clientWidth) return;
+    if (!el.schermoGioco.classList.contains('attivo') || f.scrollWidth <= f.clientWidth) return 0;
     const r = f.getBoundingClientRect();
-    if (e.clientY < r.top - BORDO_FASCIA || e.clientY > r.bottom + BORDO_FASCIA) return;
+    if (y < r.top - fascia || y > r.bottom + fascia) return 0;
     const zona = Math.max(BORDO_MIN, Math.min(BORDO_MAX, r.width * BORDO_FRAZIONE));
     let forza = 0;
-    if (e.clientX > r.right - zona) forza = Math.min(1, (e.clientX - (r.right - zona)) / zona);
-    else if (e.clientX < r.left + zona) forza = -Math.min(1, (r.left + zona - e.clientX) / zona);
-    scorri.vel = Math.sign(forza) * forza * forza * SCORRI_VEL;  // parte piano, poi accelera
-    if (scorri.vel && !scorri.inCorso) {
-      scorri.inCorso = true;
-      scorri.ultimo = 0;
-      scorri.pos = f.scrollLeft;
-      requestAnimationFrame(passoScorrimento);
-    }
+    if (x > r.right - zona) forza = Math.min(1, (x - (r.right - zona)) / zona);
+    else if (x < r.left + zona) forza = -Math.min(1, (r.left + zona - x) / zona);
+    return Math.sign(forza) * forza * forza * SCORRI_VEL;  // parte piano, poi accelera
+  }
+
+  function avviaScorrimento() {
+    if (!scorri.vel || scorri.inCorso) return;
+    scorri.inCorso = true;
+    scorri.ultimo = 0;
+    scorri.pos = el.fila.scrollLeft;
+    requestAnimationFrame(passoScorrimento);
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    scorri.vel = velocitaBordo(e.clientX, e.clientY, BORDO_FASCIA);
+    avviaScorrimento();
   });
   // il mouse esce dalla finestra: ci si ferma
   document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) scorri.vel = 0; });
+
+  // ---------------- Trascinamento (touch) ----------------
+  // Col dito la foto pescata si trascina sul filo: lo spazio sotto il dito si accende e,
+  // vicino ai bordi, la fila scorre da sola. Lasciata sul filo, si appende lì; lasciata
+  // altrove, torna al suo posto. Un tocco senza movimento non fa niente (si può ancora
+  // toccare lo spazio tra due foto). Col mouse non si trascina.
+  const TRASCINA_SOGLIA = 8;    // px di movimento prima che un tocco diventi trascinamento
+  const TRASCINA_FASCIA = 90;   // px sopra e sotto la fila in cui la foto si può lasciare
+  const TRASCINA_SOPRA = 50;    // px di cui la foto sta sopra il dito, per vederla
+  const trascina = { id: null, attiva: false, sopra: false, x0: 0, y0: 0, cx: 0, cy: 0, x: 0, y: 0 };
+
+  function aggiornaBersaglio() {
+    const r = el.fila.getBoundingClientRect();
+    trascina.sopra = trascina.y > r.top - TRASCINA_FASCIA && trascina.y < r.bottom + TRASCINA_FASCIA;
+    el.fila.classList.toggle('bersaglio', trascina.sopra);
+    if (!trascina.sopra) return;
+    const i = slotVicinoA(trascina.x);
+    if (i !== stato.slotAttivo) {
+      stato.slotAttivo = i;
+      evidenziaSlot();
+      SUONI.sposta();
+    }
+  }
+
+  function fineTrascina(lascia) {
+    if (trascina.id === null) return;
+    const id = trascina.id, era = trascina.attiva;
+    trascina.id = null;
+    trascina.attiva = false;
+    try { el.pescata.releasePointerCapture(id); } catch (e) { /* già rilasciato */ }
+    scorri.vel = 0;
+    el.fila.classList.remove('bersaglio');
+    el.palco.classList.remove('in-trascina');
+    el.pescata.classList.remove('trascinata');
+    if (era && lascia && trascina.sopra && stato.inAttesa) {
+      // appesa: la foto grande sparisce subito, il valore si legge sulla foto nel filo
+      el.pescata.classList.add('lasciata');
+      el.pescata.style.translate = '';
+      piazza(stato.slotAttivo);
+    } else {
+      el.pescata.style.translate = '';   // torna al suo posto (transizione in style.css)
+    }
+  }
+
+  el.pescata.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !stato.inAttesa || trascina.id !== null) return;
+    trascina.id = e.pointerId;
+    trascina.attiva = false;
+    trascina.x0 = e.clientX;
+    trascina.y0 = e.clientY;
+    try { el.pescata.setPointerCapture(e.pointerId); } catch (err) { /* niente */ }
+  });
+
+  el.pescata.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== trascina.id) return;
+    if (!stato.inAttesa) { fineTrascina(false); return; }   // tempo scaduto durante il trascinamento
+    trascina.x = e.clientX;
+    trascina.y = e.clientY;
+    if (!trascina.attiva) {
+      if (Math.hypot(trascina.x - trascina.x0, trascina.y - trascina.y0) < TRASCINA_SOGLIA) return;
+      trascina.attiva = true;
+      const r = el.pescata.getBoundingClientRect();
+      trascina.cx = r.left + r.width / 2;
+      trascina.cy = r.top + r.height / 2;
+      el.pescata.classList.add('trascinata');
+      el.palco.classList.add('in-trascina');
+    }
+    el.pescata.style.translate = `${trascina.x - trascina.cx}px ${trascina.y - trascina.cy - TRASCINA_SOPRA}px`;
+    aggiornaBersaglio();
+    scorri.vel = trascina.sopra ? velocitaBordo(trascina.x, trascina.y, TRASCINA_FASCIA) : 0;
+    avviaScorrimento();
+  });
+
+  el.pescata.addEventListener('pointerup', (e) => { if (e.pointerId === trascina.id) fineTrascina(true); });
+  el.pescata.addEventListener('pointercancel', (e) => { if (e.pointerId === trascina.id) fineTrascina(false); });
+  el.pescata.addEventListener('lostpointercapture', (e) => { if (e.pointerId === trascina.id) fineTrascina(true); });
 
   function descriviSlot(i) {
     const f = stato.fila;
@@ -889,7 +997,8 @@
     if (!stato.mazzo.length) { fine(true); return; }
     stato.corrente = stato.mazzo.pop();
 
-    el.pescata.classList.remove('via', 'entra');
+    fineTrascina(false);
+    el.pescata.classList.remove('via', 'entra', 'lasciata');
     riempiEtichetta(el.pescata, stato.corrente, stato.g, true);
     void el.pescata.offsetWidth;
     el.pescata.classList.add('entra');

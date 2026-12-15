@@ -5,7 +5,7 @@
    Con una rete molto lenta, dopo ATTESA_RETE ms si usa la copia (se c'è) e la versione
    nuova si salva lo stesso per la volta dopo.
    Se cambi la lista PRECARICA, aumenta VERSIONE. */
-const VERSIONE = 'pico-v6';
+const VERSIONE = 'pico-v7';
 const ATTESA_RETE = 4000;
 
 const PRECARICA = [
@@ -55,7 +55,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSIONE);
     // Un file mancante non deve bloccare l'installazione: si caricano uno per uno.
-    await Promise.all(PRECARICA.map((url) => cache.add(url).catch(() => {})));
+    await Promise.all(PRECARICA.map((url) => cache.add(new Request(url, { cache: 'no-cache' })).catch(() => {})));
     await self.skipWaiting();
   })());
 });
@@ -75,7 +75,9 @@ self.addEventListener('fetch', (e) => {
   // la copia per la cache si fa subito (prima che il browser legga la risposta) e si salva
   // in sottofondo: waitUntil tiene vivo il service worker finché il salvataggio non finisce
   let salvataggio = Promise.resolve();
-  const rete = fetch(req).then((risposta) => {
+  // cache: 'no-cache' chiede sempre al server se il file è cambiato (risponde 304 se no):
+  // senza, la cache HTTP del browser (10 minuti su GitHub Pages) mostrerebbe la versione vecchia
+  const rete = fetch(req, { cache: 'no-cache' }).then((risposta) => {
     if (risposta.ok) {
       const copia = risposta.clone();
       salvataggio = caches.open(VERSIONE).then((cache) => cache.put(req, copia));

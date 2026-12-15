@@ -234,8 +234,9 @@
     if (!sbloccato) { sbloccato = true; aggiorna(); }
     else if (ctx && ctx.state === 'suspended' && !document.hidden) ctx.resume();
   };
-  document.addEventListener('pointerdown', gesto, true);
-  document.addEventListener('keydown', gesto, true);
+  // su telefono l'inizio del tocco (pointerdown, touchstart) non conta come gesto per l'audio:
+  // valgono la fine del tocco e il click
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((tipo) => document.addEventListener(tipo, gesto, true));
 
   // in secondo piano la musica si mette in pausa
   document.addEventListener('visibilitychange', () => {
