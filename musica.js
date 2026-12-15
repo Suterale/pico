@@ -1,0 +1,250 @@
+/* Musica di sottofondo in stile 8-bit.
+   Suona window.MUSICA (data/musica.js) nel formato di strumenti/compositore.html.
+   Il motore (strumenti, effetti, lo-fi) è copiato dal compositore: se cambi il suono
+   in uno dei due file, cambialo anche nell'altro, così la musica nel gioco suona come nel compositore.
+   game.js chiama Musica.attiva(on) col tasto audio e Musica.schermo(id) a ogni cambio di schermo. */
+(() => {
+  'use strict';
+
+  const VOLUME = 0.3;              // volume generale della musica: sotto gli effetti sonori
+  const SCHERMI_SENZA = ['schermo-fine']; // lì suona il jingle di vittoria / fine partita
+  const PRE_LOFI = 1.2;
+
+  // stessi indici del compositore: non cambiarne l'ordine
+  const STRUMENTI = [
+    { onda: 'triangle', vol: 1.3 },
+    { duty: 0.5, vol: 0.5 },
+    { duty: 0.25, vol: 0.55 },
+    { duty: 0.125, vol: 0.6 },
+    { onda: 'sawtooth', vol: 0.5 },
+    { armoniche: [0, 1, 0.6, 0.4, 0.3, 0, 0.15, 0, 0.1], vol: 0.7 },
+    { rumore: true, vol: 0.45 },
+    { batteria: 'cassa', vol: 1.6 },
+    { batteria: 'rullante', vol: 0.8 },
+    { batteria: 'charleston', vol: 0.5 },
+  ];
+
+  const limita = (x, a, b) => Math.max(a, Math.min(b, x));
+  const midiHz = (n) => 440 * 2 ** ((n - 69) / 12);
+
+  function leggi(d) {
+    if (!d || !Array.isArray(d.pattern)) return null;
+    const pattern = d.pattern.map((p) => [0, 1, 2, 3].map((k) => (Array.isArray(p[k]) ? p[k] : []).map((a) => ({
+      s: a[0] | 0, n: a[1] | 0, l: Math.max(1, a[2] | 0),
+      i: limita(a[3] | 0, 0, STRUMENTI.length - 1), v: limita(a[4] | 0, 1, 7), e: a[5] | 0,
+    }))));
+    const ordine = (d.ordine || []).filter((p) => pattern[p]);
+    if (!ordine.length) return null;
+    return { bpm: limita(+d.bpm || 120, 40, 300), passi: +d.passi || 32, pattern, ordine };
+  }
+
+  const canzone = leggi(window.MUSICA);
+
+  // ---------------- Motore ----------------
+  let ctx = null, r = null;
+
+  function ondaImpulso(duty) {
+    const N = 64, re = new Float32Array(N), im = new Float32Array(N);
+    for (let n = 1; n < N; n++) {
+      re[n] = Math.sin(2 * Math.PI * n * duty) / (n * Math.PI);
+      im[n] = (1 - Math.cos(2 * Math.PI * n * duty)) / (n * Math.PI);
+    }
+    return ctx.createPeriodicWave(re, im);
+  }
+
+  function risorse() {
+    const ris = { onde: {} };
+    const len = ctx.sampleRate, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    let lfsr = 1, val = 1;
+    for (let k = 0; k < len; k++) {
+      if (k % 4 === 0) {
+        const bit = (lfsr ^ (lfsr >> 1)) & 1;
+        lfsr = (lfsr >> 1) | (bit << 14);
+        val = lfsr & 1 ? 1 : -1;
+      }
+      d[k] = val;
+    }
+    ris.rumore = buf;
+    STRUMENTI.forEach((s, i) => {
+      if (s.duty) ris.onde[i] = ondaImpulso(s.duty);
+      else if (s.armoniche) ris.onde[i] = ctx.createPeriodicWave(new Float32Array(s.armoniche.length), new Float32Array(s.armoniche));
+    });
+    const curva = new Float32Array(8192);
+    for (let k = 0; k < 8192; k++) curva[k] = Math.round((k / 8191 * 2 - 1) * 48) / 48;
+    ris.ingresso = ctx.createGain();
+    ris.ingresso.gain.value = PRE_LOFI;
+    const lofi = ctx.createWaveShaper();
+    lofi.curve = curva;
+    const uscita = ctx.createGain();
+    uscita.gain.value = VOLUME / PRE_LOFI;
+    ris.ingresso.connect(lofi).connect(uscita).connect(ctx.destination);
+    return ris;
+  }
+
+  function batteria(st, nota, t, vol, g) {
+    const k = 2 ** ((nota.n - 60) / 12);
+    const rumore = (rate, durata, filtro) => {
+      const src = ctx.createBufferSource();
+      src.buffer = r.rumore; src.loop = true; src.playbackRate.value = rate;
+      let nodo = src;
+      if (filtro) { const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = filtro; src.connect(f); nodo = f; }
+      nodo.connect(g);
+      src.start(t, Math.random() * 0.5); src.stop(t + durata + 0.02);
+    };
+    let durata;
+    if (st.batteria === 'cassa') {
+      durata = 0.22;
+      const o = ctx.createOscillator();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(170 * Math.sqrt(k), t);
+      o.frequency.exponentialRampToValueAtTime(38, t + 0.16);
+      o.connect(g); o.start(t); o.stop(t + durata + 0.02);
+    } else if (st.batteria === 'rullante') {
+      durata = 0.16;
+      rumore(0.7 * k, durata);
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(200 * Math.sqrt(k), t);
+      o.frequency.exponentialRampToValueAtTime(110, t + 0.08);
+      og.gain.setValueAtTime(1, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      o.connect(og).connect(g); o.start(t); o.stop(t + 0.1);
+    } else {
+      durata = nota.l >= 2 ? 0.22 : 0.05;
+      rumore(1.2 * k, durata, 6500);
+    }
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + durata);
+  }
+
+  function suonaNota(uscita, nota, t, dur, prima) {
+    const st = STRUMENTI[nota.i];
+    const vol = (nota.v / 7) * 0.22 * st.vol;
+    const g = ctx.createGain();
+    g.connect(uscita);
+    if (st.batteria) return batteria(st, nota, t, vol, g);
+
+    const fine = t + dur;
+    let src, param, k;
+    if (st.rumore) {
+      src = ctx.createBufferSource();
+      src.buffer = r.rumore; src.loop = true;
+      param = src.playbackRate; k = 1 / midiHz(72);
+    } else {
+      src = ctx.createOscillator();
+      if (r.onde[nota.i]) src.setPeriodicWave(r.onde[nota.i]); else src.type = st.onda;
+      param = src.frequency; k = 1;
+    }
+    const P = (n) => midiHz(n) * k;
+    const f = P(nota.n);
+    param.setValueAtTime(f, t);
+    switch (nota.e) {
+      case 1:
+        if (prima != null && prima !== nota.n) {
+          param.setValueAtTime(P(prima), t);
+          param.linearRampToValueAtTime(f, t + Math.min(dur, 0.2));
+        }
+        break;
+      case 2: {
+        const lfo = ctx.createOscillator(), lg = ctx.createGain();
+        lfo.frequency.value = 6; lg.gain.value = f * 0.03;
+        lfo.connect(lg).connect(param);
+        lfo.start(t); lfo.stop(fine + 0.05);
+        break;
+      }
+      case 3: param.exponentialRampToValueAtTime(f / 8, fine); break;
+      case 4: param.exponentialRampToValueAtTime(f * 2, fine); break;
+      case 7: case 8: case 9: {
+        const iv = nota.e === 7 ? [0, 4, 7] : nota.e === 8 ? [0, 3, 7] : [0, 12];
+        for (let x = t, j = 0; x < fine; x += 0.05, j++) param.setValueAtTime(P(nota.n + iv[j % iv.length]), x);
+        break;
+      }
+    }
+    const A = 0.004, R = 0.015, picco = Math.max(t + A, fine - R);
+    g.gain.setValueAtTime(0, t);
+    if (nota.e === 6) g.gain.linearRampToValueAtTime(vol, picco);
+    else g.gain.linearRampToValueAtTime(vol, t + A);
+    if (nota.e === 5) g.gain.linearRampToValueAtTime(0, fine);
+    else { g.gain.setValueAtTime(vol, picco); g.gain.linearRampToValueAtTime(0, fine); }
+    src.connect(g);
+    src.start(t);
+    src.stop(fine + 0.03);
+  }
+
+  // ---------------- Riproduzione ----------------
+  let rip = null, timer = null;
+  let attivo = false, voluta = true, sbloccato = false;
+
+  const durataPasso = () => 60 / canzone.bpm / 4;
+
+  function avvia() {
+    if (rip) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      r = r || risorse();
+    } catch (e) { return; /* audio non disponibile */ }
+    const sessione = ctx.createGain();
+    sessione.gain.setValueAtTime(0, ctx.currentTime);
+    sessione.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.6); // entra piano
+    sessione.connect(r.ingresso);
+    rip = { pos: 0, passo: 0, tempo: ctx.currentTime + 0.1, ultima: [null, null, null, null], sessione };
+    timer = setInterval(pianifica, 50);
+    pianifica();
+  }
+
+  function ferma() {
+    if (!rip) return;
+    clearInterval(timer);
+    const g = rip.sessione;
+    g.gain.cancelScheduledValues(ctx.currentTime);
+    g.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
+    setTimeout(() => g.disconnect(), 600);
+    rip = null;
+  }
+
+  function pianifica() {
+    const R = rip;
+    if (!R) return;
+    // se il timer è rimasto indietro (scheda in secondo piano), si riparte da adesso senza recuperare le note perse
+    if (R.tempo < ctx.currentTime) R.tempo = ctx.currentTime + 0.02;
+    while (R.tempo < ctx.currentTime + 0.2) {
+      const pat = canzone.pattern[canzone.ordine[R.pos]];
+      pat.forEach((ch, c) => {
+        for (const n of ch) {
+          if (n.s !== R.passo) continue;
+          const l = Math.min(n.l, canzone.passi - n.s);
+          suonaNota(R.sessione, n, R.tempo, l * durataPasso() - 0.003, R.ultima[c]);
+          R.ultima[c] = n.n;
+        }
+      });
+      R.tempo += durataPasso();
+      if (++R.passo >= canzone.passi) {
+        R.passo = 0;
+        R.pos = (R.pos + 1) % canzone.ordine.length;
+      }
+    }
+  }
+
+  function aggiorna() {
+    if (canzone && attivo && voluta && sbloccato) avvia(); else ferma();
+  }
+
+  // i browser fanno partire l'audio solo dopo un gesto del giocatore
+  const gesto = () => {
+    if (!sbloccato) { sbloccato = true; aggiorna(); }
+    else if (ctx && ctx.state === 'suspended' && !document.hidden) ctx.resume();
+  };
+  document.addEventListener('pointerdown', gesto, true);
+  document.addEventListener('keydown', gesto, true);
+
+  // in secondo piano la musica si mette in pausa
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend(); else if (rip) ctx.resume();
+  });
+
+  window.Musica = {
+    attiva(on) { attivo = on; aggiorna(); },
+    schermo(id) { voluta = !SCHERMI_SENZA.includes(id); aggiorna(); },
+  };
+})();

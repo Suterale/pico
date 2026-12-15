@@ -15,7 +15,8 @@
   const PUNTI_BASE = 100;
   const SPRITE_LATO = 32;
   const CHIAVE_RECORD = 'infila-record-';
-  const CHIAVE_AUDIO = 'infila-audio';
+  const CHIAVE_AUDIO = 'infila-audio';   // effetti sonori
+  const CHIAVE_MUSICA = 'infila-musica'; // musica di sottofondo
   const CHIAVE_PARTITE = 'infila-partite';
 
   // voto finale in base al punteggio (bonus vite compreso)
@@ -484,6 +485,8 @@
   // ---------------- Audio 8-bit ----------------
   let audioCtx = null;
   let audioAttivo = localStorage.getItem(CHIAVE_AUDIO) !== 'off';
+  // chi aveva spento tutto il suono prima che esistesse il tasto della musica la trova spenta
+  let musicaAttiva = (localStorage.getItem(CHIAVE_MUSICA) || localStorage.getItem(CHIAVE_AUDIO)) !== 'off';
 
   function bip(freq, inizio = 0, durata = 0.08, tipo = 'square', vol = 0.05) {
     if (!audioAttivo) return;
@@ -521,6 +524,7 @@
   const el = {
     vite: $('hud-vite'), punti: $('hud-punti'), combo: $('hud-combo'),
     audio: $('btn-audio'), audioTitolo: $('btn-audio-titolo'),
+    musica: $('btn-musica'), musicaTitolo: $('btn-musica-titolo'),
     categorie: $('scelta-categoria'), numeroPartita: $('numero-partita'), chipRecord: $('chip-record'),
     nomeSfida: $('nome-sfida'), verso: $('verso'),
     pescata: $('carta-pescata'), messaggio: $('messaggio'), timerBarra: $('timer-barra'),
@@ -536,6 +540,7 @@
   function mostraSchermo(id) {
     document.querySelectorAll('.schermo').forEach((s) => s.classList.toggle('attivo', s.id === id));
     window.scrollTo(0, 0);
+    if (window.Musica) window.Musica.schermo(id); // musica di sottofondo (musica.js)
   }
 
   const leggiRecord = (g) => Number(localStorage.getItem(CHIAVE_RECORD + g) || 0);
@@ -574,6 +579,10 @@
   function aggiornaAudioBtn() {
     el.audio.classList.toggle('spento', !audioAttivo);
     el.audioTitolo.textContent = audioAttivo ? t('suonoOn') : t('suonoOff');
+    el.audio.setAttribute('aria-pressed', String(audioAttivo));
+    el.musica.classList.toggle('spento', !musicaAttiva);
+    el.musicaTitolo.textContent = musicaAttiva ? t('musicaOn') : t('musicaOff');
+    el.musica.setAttribute('aria-pressed', String(musicaAttiva));
   }
 
   function cambiaAudio() {
@@ -581,6 +590,13 @@
     localStorage.setItem(CHIAVE_AUDIO, audioAttivo ? 'on' : 'off');
     aggiornaAudioBtn();
     SUONI.sposta();
+  }
+
+  function cambiaMusica() {
+    musicaAttiva = !musicaAttiva;
+    localStorage.setItem(CHIAVE_MUSICA, musicaAttiva ? 'on' : 'off');
+    aggiornaAudioBtn();
+    if (window.Musica) window.Musica.attiva(musicaAttiva);
   }
 
   // ---------------- Etichette (carte) ----------------
@@ -1116,10 +1132,13 @@
   $('btn-esci').addEventListener('click', esci);
   el.audio.addEventListener('click', cambiaAudio);
   el.audioTitolo.addEventListener('click', cambiaAudio);
+  el.musica.addEventListener('click', cambiaMusica);
+  el.musicaTitolo.addEventListener('click', cambiaMusica);
   $('btn-lingua').addEventListener('click', () => window.Lingua.cambia(window.Lingua.altra()));
 
   document.querySelectorAll('canvas.sprite[data-emoji]').forEach((c) => disegnaSprite(c, c.dataset.emoji));
   aggiornaAudioBtn();
+  if (window.Musica) window.Musica.attiva(musicaAttiva);
   aggiornaHud();
   preparaMenu();
   Scena.avvia();

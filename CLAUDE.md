@@ -23,6 +23,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 | `scripts/wikidata.py` | trova candidati per il dataset → `data/candidati_*.json`, da rivedere a mano |
 | `info.html`, `info-en.html`, `404.html`, `pagine.css` | pagine del sito fuori dal gioco (regole, privacy, crediti; non trovata). `pagine.css` va caricato dopo `style.css` e ne usa le variabili; le sue regole stanno tutte sotto `body.pagina` (nomi come `.testo` esistono anche nel gioco); contiene anche `a.chip`, `.avviso-noscript` e `.sr-solo` usati in `index.html` |
 | `strumenti/` | strumenti per chi sviluppa, non pubblicati col sito: `editor-icone.html`, `compositore.html` (compositore di musica 8-bit a 4 canali; salva in `localStorage` `pico-compositore`, esporta JSON compatto e WAV) |
+| `musica.js`, `data/musica.js` | musica di sottofondo: `data/musica.js` è `window.MUSICA` (testo esportato dal compositore), `musica.js` la suona (`window.Musica.attiva(on)`, `.schermo(id)`, chiamate da `game.js`; tace su `#schermo-fine`, parte al primo gesto). Il motore è una copia di quello del compositore: tienili uguali |
 | `sw.js` | service worker "prima la rete" con lista `PRECARICA`; registrato in fondo a `index.html` solo da http(s) |
 | `manifest.webmanifest`, `icone/` | installazione come app, favicon, `anteprima.png` per Open Graph. Le icone si rigenerano con `python3 scripts/icone.py` (griglia 16×16 nel file) |
 | `fonts/` | font in locale (`fonts.css` con gli stessi nomi di font-family di Google Fonts). Non tornare a Google Fonts: la pagina privacy dice che non ci sono richieste esterne |
@@ -40,7 +41,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 - **Schermo finale**: `fine()` mostra il rapporto, la fila e `disegnaScala()`, la scala logaritmica in `#fine-scala`.
 - **Costanti** di gioco in cima al file (`VITE`, `SECONDI_PER_CARTA`, `TOLLERANZA`…), quelle della scala
   vicino a `disegnaScala`.
-- **localStorage**: `infila-record-<g>`, `infila-audio`, `infila-partite`.
+- **localStorage**: `infila-record-<g>`, `infila-audio` (effetti sonori), `infila-musica` (musica; se manca vale `infila-audio`), `infila-partite`.
 
 ## Convenzioni
 
@@ -60,7 +61,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   (nell'HTML: `data-t`, `data-t-aria`, `data-t-placeholder`, `data-t-href`). I dati in `data/` restano in italiano:
   una **carta nuova** va tradotta anche in `data/en/nomi.js` e `data/en/frasi.js` (e le note nuove in `data/en/note.js`),
   altrimenti in inglese resta col nome italiano e senza frase. `info.html` e `info-en.html` vanno tenute allineate.
-  Il tasto lingua è la chip `#btn-lingua` del menu (esclusa, come l'audio, dalle regole che nascondono le chip).
+  Il tasto lingua è la chip `#btn-lingua` del menu (esclusa, come le chip di musica ed effetti, dalle regole che nascondono le chip).
 - Accessibilità: gli slot sono `<button>` con `aria-label`; si gioca anche con ← → e INVIO; rispettare
   `prefers-reduced-motion`.
 

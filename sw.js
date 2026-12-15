@@ -3,7 +3,7 @@
    (così le modifiche si vedono subito) e se ne tiene una copia; offline si usa la copia.
    Funziona solo da http(s), non aprendo index.html da file://.
    Se cambi la lista PRECARICA, aumenta VERSIONE. */
-const VERSIONE = 'pico-v4';
+const VERSIONE = 'pico-v5';
 
 const PRECARICA = [
   './',
@@ -15,6 +15,8 @@ const PRECARICA = [
   'pagine.css',
   'game.js',
   'collezione.js',
+  'musica.js',
+  'data/musica.js',
   'data/lingua.js',
   'data/oggetti.js',
   'data/frasi.js',
