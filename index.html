@@ -70,6 +70,9 @@
           <button id="btn-infinita" class="biglietto principale infinita" type="button">
             <span class="corpo"><span class="testo"><span data-t="menu.infinita">∞ INFINITA</span><small id="infinita-info"></small></span></span>
           </button>
+          <button id="btn-relax" class="biglietto principale relax" type="button">
+            <span class="corpo"><span class="testo"><span data-t="menu.relax">☾ RELAX</span><small data-t="menu.relaxSotto">10 carte, senza fretta</small></span></span>
+          </button>
         </div>
 
         <button id="btn-collezione" class="biglietto bottone-collezione" type="button">
@@ -110,7 +113,7 @@
 
     <section id="schermo-gioco" class="schermo">
       <header class="foglio barra">
-        <button id="btn-esci" class="cella cella-btn" type="button" aria-label="Torna al menu" data-t-aria="gioco.menu">☰</button>
+        <button id="btn-esci" class="cella cella-btn" type="button" aria-label="Torna al menu" data-t-aria="gioco.menu"><svg class="icona-casa" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v1h1v1h1v1h1v1h1v1h1v1h-2v6h-3v-4h-2v4h-3v-6h-2v-1h1v-1h1v-1h1v-1h1v-1h1z"/></svg></button>
         <div class="cella sfida">
           <span class="piccolo"><span data-t="gioco.sfida">SFIDA</span> · <span id="verso"></span></span>
           <span id="nome-sfida" class="grande-cella">PESO</span>
@@ -173,6 +176,7 @@
             <option value="nome" data-t="coll.perNome">Per nome (A–Z)</option>
             <option value="misura">Per misura</option>
           </select>
+          <button id="collezione-solo-sbloccate" class="campo interruttore" type="button" aria-pressed="false" data-t="coll.soloSbloccate">Solo sbloccate</button>
         </div>
         <div id="collezione-filtri" class="filtri-collezione"></div>
       </div>
@@ -257,6 +261,7 @@
   <script src="data/extra/volumi-velocita-aree.js"></script>
   <script src="data/extra/temperatura-prezzo-popolazione.js"></script>
   <script src="data/extra/altre-carte.js"></script>
+  <script src="data/unioni.js"></script>
   <script src="data/temi.js"></script>
   <script src="data/frasi.js"></script>
   <script src="data/en/nomi.js"></script>

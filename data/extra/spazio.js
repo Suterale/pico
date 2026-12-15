@@ -42,7 +42,6 @@
     ['m87', 'Buco nero M87*', '🕳️', { M: 1.3e40 }, { M: '6,5 miliardi di Soli' }],
     ['andromeda', 'Galassia di Andromeda', '🌌', { L: 2.1e21, S: 110000 }, { S: 'si avvicina a noi' }],
     ['dist-andromeda', 'Distanza da Andromeda', '🔭', { L: 2.4e22 }, { L: 'la galassia grande più vicina' }],
-    ['universo-osservabile', 'Universo osservabile', '🌌', { L: 8.8e26 }],
   ], { L: 'diametro' });
 
   window.aggiungiOggetti([
@@ -57,11 +56,7 @@
     ['gps', 'Satellite GPS', '🛰️', { L: 20200 * KM, T: 12 * ORA }, { L: 'altezza dal suolo', T: 'un giro intorno alla Terra' }],
 
     // --- Tempi ---
-    ['giorno-venere', 'Giorno su Venere', '🟡', { T: 243 * GIORNO }, { T: 'un giro su se stessa: più lungo del suo anno' }],
-    ['giorno-giove', 'Giorno su Giove', '🟠', { T: 9.93 * ORA }],
-    ['sol-marte', 'Giorno su Marte', '🔴', { T: 24.62 * ORA }],
     ['ciclo-solare', 'Ciclo delle macchie solari', '🌞', { T: 11 * ANNO }],
-    ['vita-sole', 'Vita totale del Sole', '☀️', { T: 1e10 * ANNO }],
     ['luce-luna', 'Luce dalla Luna alla Terra', '🌕', { T: 1.28 }],
     ['luce-proxima', 'Luce da Proxima Centauri', '⭐', { T: 4.24 * ANNO }],
     ['luce-andromeda', 'Luce da Andromeda', '🌌', { T: 2.5e6 * ANNO }],
@@ -74,17 +69,12 @@
     ['mese-lunare', 'Mese lunare', '🌗', { T: 29.53 * GIORNO }, { T: 'da una luna nuova alla successiva' }],
 
     // --- Velocità ---
-    ['rotazione-terra', 'Rotazione della Terra', '🌍', { S: 465 }, { S: 'all\'equatore' }],
-    ['velocita-fuga', 'Velocità di fuga dalla Terra', '🚀', { S: 11186 }],
     ['parker', 'Sonda Parker', '☀️', { S: 191700 }, { S: 'record: l\'oggetto umano più veloce' }],
     ['new-horizons', 'Sonda New Horizons', '🛰️', { S: 16260 }, { S: 'al passaggio vicino a Plutone' }],
     ['vento-solare', 'Vento solare', '🌞', { S: 400000 }],
-    ['luce-vetro', 'Luce nel vetro', '🔍', { S: 2e8 }],
 
     // --- Masse ---
     ['atmosfera', 'Atmosfera terrestre', '🌫️', { M: 5.15e18 }],
-    ['acqua-oceani', 'Acqua degli oceani', '🌊', { M: 1.4e21 }],
-    ['halley-massa', 'Nucleo della cometa di Halley', '☄️', { M: 2.2e14, L: 11 * KM }, { L: 'larghezza' }],
     ['hoba', 'Meteorite di Hoba', '🪨', { M: 60000 }, { M: 'il più grande mai trovato' }],
   ]);
 })();

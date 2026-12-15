@@ -28,7 +28,13 @@
   function leggiSbloccate() {
     try {
       const v = JSON.parse(localStorage.getItem(CHIAVE_SBLOCCATE) || '[]');
-      return Array.isArray(v) ? v : [];
+      if (!Array.isArray(v)) return [];
+      // carte unite in un'altra (data/unioni.js): chi le aveva sbloccate ottiene la carta madre
+      const unite = window.CARTE_UNITE || {};
+      if (!v.some((id) => unite[id])) return v;
+      const nuove = [...new Set(v.map((id) => unite[id] || id))];
+      try { localStorage.setItem(CHIAVE_SBLOCCATE, JSON.stringify(nuove)); } catch { /* archiviazione bloccata */ }
+      return nuove;
     } catch { return []; }
   }
   function salvaSbloccate() {
@@ -64,6 +70,7 @@
     bottoneMenu: $('btn-collezione'), conteggioMenu: $('collezione-conteggio-menu'),
     esci: $('btn-collezione-esci'), conteggio: $('collezione-conteggio'),
     cerca: $('collezione-cerca'), ordina: $('collezione-ordina'), filtri: $('collezione-filtri'),
+    soloSbloccate: $('collezione-solo-sbloccate'),
     info: $('collezione-info'), griglia: $('collezione-griglia'), altre: $('collezione-altre'),
     scheda: $('scheda'), schedaCorpo: $('scheda-corpo'),
     schedaPrec: $('scheda-prec'), schedaSucc: $('scheda-succ'), schedaChiudi: $('scheda-chiudi'),
@@ -72,6 +79,7 @@
   const vista = {
     g: null,          // grandezza filtrata (null = tutte)
     testo: '',
+    soloSbloccate: false, // interruttore "solo sbloccate" (non si salva: vale finché la pagina è aperta)
     ordine: 'numero', // numero · nome · misura
     elenco: [],       // oggetti dopo filtri e ordinamento
     mostrate: 0,
@@ -88,6 +96,7 @@
     const q = normalizza(vista.testo.trim());
     let elenco = OGGETTI.filter((o) =>
       (!vista.g || o.misure[vista.g] != null) &&
+      (!vista.soloSbloccate || sbloccata(o.id)) &&
       // il nome di una carta bloccata resta segreto: la ricerca non la trova
       (!q || (sbloccata(o.id) && nomeCercabile.get(o.id).includes(q))));
     if (vista.ordine === 'nome') {
@@ -190,7 +199,10 @@
     el.griglia.innerHTML = '';
     vista.mostrate = 0;
     const n = vista.elenco.length;
-    el.info.textContent = n ? t('infoCarte', n, vista.g && GRANDEZZE[vista.g].nome) : t('nessunaCarta');
+    el.info.textContent = n ? t('infoCarte', n, vista.g && GRANDEZZE[vista.g].nome)
+      : vista.soloSbloccate && !vista.testo.trim() ? t('nessunaSbloccata') : t('nessunaCarta');
+    el.soloSbloccate.classList.toggle('attivo', vista.soloSbloccate);
+    el.soloSbloccate.setAttribute('aria-pressed', String(vista.soloSbloccate));
     mostraAltre();
     aggiornaConteggi();
   }
@@ -244,8 +256,8 @@
       const lista = document.createElement('dl');
       lista.className = 'scheda-misure';
       for (const g of ordineGrandezze) {
-        const v = o.misure[g];
-        if (v == null) continue;
+        const valori = window.valoriDi(o, g);
+        if (!valori.length) continue;
         const info = GRANDEZZE[g];
         const riga = document.createElement('div');
         riga.style.setProperty('--c', info.colore);
@@ -255,12 +267,17 @@
         disegnaSprite(icona, info.icona);
         dt.append(icona, document.createTextNode(info.nome));
         const dd = document.createElement('dd');
-        dd.innerHTML = `<span class="timbro-valore">${htmlMisura(g, v)}</span>`;
-        const nota = o.note && o.note[g];
-        if (nota) {
-          const s = document.createElement('small');
-          s.textContent = nota;
-          dd.append(s);
+        // più valori della stessa grandezza (es. i due tempi di Giove): uno sotto l'altro, ognuno con la sua nota
+        for (const { v, nota } of valori) {
+          const timbro = document.createElement('span');
+          timbro.className = 'timbro-valore';
+          timbro.innerHTML = htmlMisura(g, v);
+          dd.append(timbro);
+          if (nota) {
+            const s = document.createElement('small');
+            s.textContent = nota;
+            dd.append(s);
+          }
         }
         riga.append(dt, dd);
         lista.append(riga);
@@ -304,6 +321,13 @@
   el.altre.addEventListener('click', mostraAltre);
   el.cerca.addEventListener('input', () => { vista.testo = el.cerca.value; aggiorna(); });
   el.ordina.addEventListener('change', () => { vista.ordine = el.ordina.value; aggiorna(); });
+  // senza sblocco tutte le carte sono visibili: l'interruttore non serve
+  el.soloSbloccate.hidden = !SBLOCCO_ATTIVO;
+  el.soloSbloccate.addEventListener('click', () => {
+    vista.soloSbloccate = !vista.soloSbloccate;
+    SUONI.sposta();
+    aggiorna();
+  });
   el.schedaChiudi.addEventListener('click', chiudiScheda);
   el.schedaPrec.addEventListener('click', () => spostaScheda(-1));
   el.schedaSucc.addEventListener('click', () => spostaScheda(1));

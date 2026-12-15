@@ -31,7 +31,7 @@ I font sono nella cartella `fonts/`, quindi funziona anche senza connessione.
 
 - Scegli una modalità: la **sfida del giorno** (un tema e una grandezza al giorno, 12 carte
   uguali per tutti, un solo tentativo) o l'**infinita** (scegli un album o il rullino a sorpresa,
-  e le carte continuano finché hai vite). Peschi una carta alla volta e la infili
+  e le carte continuano finché hai vite) o il **relax** (10 carte, senza timer, vite né punti). Peschi una carta alla volta e la infili
   nella fila, dalla misura più piccola alla più grande.
 - Le carte si pescano a caso tra le centinaia della grandezza, scartando
   quelle che differiscono meno del 5% da una carta già pescata.

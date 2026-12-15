@@ -136,8 +136,6 @@
     ['atlantico', 'Oceano Atlantico', '🌊', { A: 1.06e8 * KM2, V: 3.1e8 * KM3 }],
     ['indiano', 'Oceano Indiano', '🌊', { A: 7.06e7 * KM2, V: 2.64e8 * KM3 }],
     ['artico', 'Mar Glaciale Artico', '🧊', { A: 1.4e7 * KM2, V: 1.87e7 * KM3 }],
-    ['ghiaccio-antartide', 'Ghiaccio dell\'Antartide', '❄️', { V: 2.65e7 * KM3 }],
-    ['ghiaccio-groenlandia', 'Ghiaccio della Groenlandia', '🧊', { V: 2.85e6 * KM3 }],
     ['grand-canyon', 'Grand Canyon', '🏜️', { L: 446 * KM, V: 4170 * KM3 }],
   ]);
 

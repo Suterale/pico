@@ -281,4 +281,32 @@
       if (Object.keys(note).length) o.note = { ...(o.note || {}), ...espandi(note) };
     }
   };
+
+  // Più misure per la stessa grandezza (es. Giove: un giro intorno al Sole e un giro su se stesso).
+  // Come arricchisci, ma non sovrascrive: se la carta ha già quella grandezza, il valore va in
+  // o.altre[g] = [{ v, nota }]. o.misure[g] resta la misura principale (ordinamento della collezione);
+  // in partita ogni valore è una carta a sé (game.js, carteDi), distinta dalla nota.
+  window.aggiungiMisure = function (lista) {
+    for (const [id, misure, note = {}] of lista) {
+      const o = perId.get(id);
+      if (!o) { console.error('Oggetto a cui aggiungere misure non trovato:', id); continue; }
+      const m = espandi(misure), n = espandi(note);
+      for (const g in m) {
+        if (o.misure[g] == null) {
+          o.misure[g] = m[g];
+          if (n[g]) o.note = { ...(o.note || {}), [g]: n[g] };
+        } else {
+          o.altre = o.altre || {};
+          (o.altre[g] = o.altre[g] || []).push({ v: m[g], nota: n[g] || '' });
+        }
+      }
+    }
+  };
+
+  // tutti i valori di una carta per la grandezza g: [{ v, nota }], prima quello principale
+  window.valoriDi = function (o, g) {
+    if (o.misure[g] == null) return [];
+    const principale = { v: o.misure[g], nota: (o.note && o.note[g]) || '' };
+    return [principale, ...((o.altre && o.altre[g]) || [])];
+  };
 })();

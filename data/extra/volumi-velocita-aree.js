@@ -27,7 +27,6 @@
     ['betelgeuse', { V: 9.7e35 }, {}],
     ['stella-neutroni', { V: 4.19e12 }, {}],
     ['fobos', { V: 5.78e12 }, {}],
-    ['universo-osservabile', { V: 3.6e80 }, {}],
     ['titano', { A: 8.3e13 }, { A: 'superficie' }],
     // velocità di oggetti già presenti
     ['coccodrillo', { S: 17 * KMH }, { S: 'scatto sulla terraferma' }],
@@ -41,8 +40,6 @@
 
   // --- Volumi ---
   window.aggiungiOggetti([
-    ['sabbia-volume', 'Granello di sabbia (volume)', '🏖️', { V: 6.5e-11 }],
-    ['goccia-pioggia', 'Goccia di pioggia', '🌧️', { V: 3.4e-8 }, { V: 'goccia grande, 4 mm' }],
     ['shot', 'Bicchierino', '🥃', { V: 4e-5 }],
     ['yogurt', 'Vasetto di yogurt', '🥣', { V: 1.25e-4 }],
     ['cappuccino', 'Cappuccino', '☕', { V: 1.5e-4 }],
@@ -79,10 +76,7 @@
     ['huron', 'Lago Huron', '🏞️', { V: 3540 * KM3 }],
     ['malawi', 'Lago Malawi', '🐟', { V: 8400 * KM3 }],
     ['cumulonembo', 'Nube temporalesca', '⛈️', { V: 1e12 }, { V: 'circa 10 km per lato' }],
-    ['adriatico-v', 'Acqua del Mar Adriatico', '⛵', { V: 35000 * KM3 }],
     ['mare-nord', 'Mare del Nord', '⚓', { V: 54000 * KM3 }],
-    ['golfo-messico-v', 'Acqua del Golfo del Messico', '🌊', { V: 2.43e6 * KM3 }],
-    ['caraibi-v', 'Acqua del Mar dei Caraibi', '🏝️', { V: 6.86e6 * KM3 }],
     ['oceano-antartico', 'Oceano Antartico', '🐧', { V: 7.18e7 * KM3 }],
   ]);
 
@@ -121,8 +115,6 @@
     ['lhc', 'Protoni nel CERN (LHC)', '⚛️', { S: 299792455 }, { S: 'il 99,999999% della luce' }],
     ['molecole-aria', 'Molecole dell\'aria', '💨', { S: 470 }, { S: 'a temperatura ambiente' }],
     ['perseidi', 'Stelle cadenti (Perseidi)', '🌠', { S: 59000 }, { S: 'entrando nell\'atmosfera' }],
-    ['via-lattea-moto', 'La Via Lattea nello spazio', '🌌', { S: 600000 }, { S: 'rispetto all\'universo lontano' }],
-    ['rotazione-sole', 'Rotazione del Sole', '☀️', { S: 2000 }, { S: 'all\'equatore' }],
   ], { S: 'velocità massima' });
 
   // --- Superfici ---

@@ -17,9 +17,10 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 | `index.html` | schermi `.schermo` (`#schermo-titolo`, `#schermo-infinita` con rullino a sorpresa e album, `#schermo-gioco`, `#schermo-fine`, più `#schermo-collezione`); il JS li trova per `id` |
 | `style.css` | tema grafico; colori e font sono variabili in `:root` (usa quelle, non colori fissi) |
 | `game.js` | tutta la logica, in un'unica IIFE divisa in sezioni `// ------ Nome ------` |
-| `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; le carte si sbloccano quando le piazzi giuste (`piazza()` chiama `window.Collezione.sblocca(id)`, salvate in `pico-sbloccate`); le bloccate sono sagome con `???`. `SBLOCCO_ATTIVO = false` le rende di nuovo tutte visibili |
+| `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; le carte si sbloccano quando le piazzi giuste (`piazza()` chiama `window.Collezione.sblocca(id)`, salvate in `pico-sbloccate`); le bloccate sono sagome con `???`. L'interruttore `#collezione-solo-sbloccate` (`vista.soloSbloccate`, non salvato) mostra solo le sbloccate. `SBLOCCO_ATTIVO = false` le rende di nuovo tutte visibili. |
 | `data/oggetti.js` | `window.GRANDEZZE` (le 9 grandezze) e `window.OGGETTI` (le misure in unità SI) |
 | `data/extra/*.js` | altre carte per tema; usano `window.UNITA` e `window.arricchisci` (misure in più per carte esistenti). Un file nuovo va in `index.html` e in `PRECARICA` |
+| `data/unioni.js` | carte unite (caricato dopo `data/extra/`): le misure che erano carte a sé ("Giorno su Giove") entrano nella carta della cosa ("Giove") con `window.aggiungiMisure`, che non sovrascrive: se la grandezza c'è già, il valore va in `o.altre[g] = [{ v, nota }]`. `window.CARTE_UNITE` (id tolto → id madre) fa ritrovare sbloccata la carta madre a chi aveva la vecchia. Per **leggere tutti i valori** di una grandezza usa `window.valoriDi(o, g)` (`o.misure[g]` è solo quello principale, usato per ordinare la collezione). Unendo una carta: togli la riga dai dati, da `frasi.js`, `en/nomi.js`, `en/frasi.js`, metti l'id madre in `temi.js`, traduci le note nuove |
 | `data/temi.js` | `window.TEMI`: i temi della sfida del giorno (`id`, `nome`, `en`, `emoji`, `carte`: id degli oggetti). Una coppia tema + grandezza entra nel calendario se ha almeno `CARTE_SFIDA` carte; cambiare i temi cambia le sfide dei giorni seguenti |
 | `data/frasi.js` | `window.FRASI`: una frase per carta (per id), mostrata nella scheda della collezione |
 | `data/lingua.js` | lingua (italiano/inglese): `Lingua.t(chiave, …)` con i testi dell'interfaccia, `Lingua.applica()` (chiamata in cima a `game.js`) che traduce grandezze e carte, `Lingua.cambia(l)` che salva in `pico-lingua` e ricarica la pagina |
@@ -37,9 +38,13 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 - **Stato**: un unico oggetto `stato`. Campi chiave: `g` (grandezza della partita), `fila` (array
   ordinato di carte), `mazzo`, `corrente`, `vite`, `punti`, `serie`, `partita`.
 - **Carta**: `{ o: oggetto, v: valore SI, nota, esito? }`, dove `esito` vale `'giusta'` o `'sbagliata'` e viene messo da `piazza()`.
+  Un oggetto dà **una carta per ogni valore** della grandezza (`carteDi(o, g)`), quindi in una partita possono esserci
+  due carte "Giove", distinte dalla nota; nei testi usa `nomeCarta(c)`, che in quel caso aggiunge la nota al nome.
 - **Flusso**: `nuovaPartita(scelta)` → `prossimaCarta()` → `piazza(indice | null)` → … → `fine(vinto)`.
   `scelta` è una grandezza (album) o `'casuale'` per la modalità infinita (tutte le carte della grandezza, finché ci sono vite),
-  oppure `'giornaliera'` (sfida del giorno). `stato.modo` vale `'infinita'` o `'giornaliera'`. Non c'è più la partita da 20 carte. `esci()` torna al menu.
+  `'giornaliera'` (sfida del giorno) o `'relax'` (`CARTE_RELAX` carte di una grandezza a caso: niente timer, vite, punti né record;
+  la classe `relax` su `#schermo-gioco` e `#schermo-fine` nasconde HUD, barra del tempo e righe dei punti).
+  `stato.modo` vale `'infinita'`, `'giornaliera'` o `'relax'`. Non c'è più la partita da 20 carte. `esci()` torna al menu.
 - **Sfida del giorno** (sezione omonima di `game.js`): `sfidaDelGiorno(data)` ricava tema, grandezza e 12 carte dalla data
   con un generatore a seme (`casualeConSeme`), senza server; un tentativo al giorno, salvato in `pico-giornaliera`
   dall'inizio della partita (chi esce a metà l'ha usato). Niente record e niente "ANCORA" nello schermo finale.
@@ -65,7 +70,8 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   e ruota di `--rot` attorno alla molletta (`::before`). Il filo è uno sfondo di `.fila`
   (`--riga`/`--passo`): se cambi l'altezza delle carte, le righe non coincidono più col filo.
   In gioco (`#fila`, cioè `.fila:not(.finale)`) c'è **una sola riga** che scorre di lato: col mouse
-  vicino ai bordi (sezione "Scorrimento della fila" di `game.js`), col dito o col trackpad; le classi
+  vicino ai bordi (sezione "Scorrimento della fila" di `game.js`), col dito o col trackpad; lo spazio scelto (`.slot.attivo`) si allarga
+  quanto una foto (`--larg-foto`) e mostra una carta fantasma grigia (`.fantasma`, creata in `disegnaFila`); le classi
   `oltre-sx`/`oltre-dx` sfumano i lati. Col dito la foto pescata si trascina sul filo (sezione
   "Trascinamento (touch)": `translate`/`scale` invece di `transform`, classi `trascinata`, `lasciata`, `bersaglio`).
   Su schermi ≤760px foto pescata e fumetto stanno affiancati e ridotti.

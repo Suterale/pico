@@ -23,7 +23,6 @@
     ['bugatti', 'Hypercar da record', '🏎️', { S: 490 * KMH }, { S: 'la più veloce omologata per strada' }],
     ['thrust', 'Auto a reazione Thrust SSC', '🚀', { S: 1228 * KMH }, { S: 'record di velocità su terra (1997)' }],
     ['motoscafo-record', 'Motoscafo da record', '🚤', { S: 511 * KMH }],
-    ['nave-crociera-vel', 'Nave da crociera in navigazione', '🛳️', { S: 22 * 1.852 * KMH }],
     ['portaerei', 'Portaerei', '🚢', { L: 333, M: 1e8 }, { M: 'dislocamento' }],
     ['portacontainer', 'Nave portacontainer', '🚢', { L: 400 }, { L: 'le più grandi' }],
     ['cessna', 'Aereo da turismo', '🛩️', { S: 226 * KMH, M: 770 }],

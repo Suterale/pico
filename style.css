@@ -272,8 +272,8 @@ canvas.sprite { image-rendering: pixelated; display: block; object-fit: contain;
 }
 @keyframes brilla { 50% { opacity: .2; } }
 
-/* Le due modalità del menu: sfida del giorno e infinita, affiancate */
-.modi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+/* Le tre modalità del menu: sfida del giorno, infinita e relax, affiancate */
+.modi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .modi .biglietto.principale .corpo { padding: 16px 14px 18px; font-size: 17px; }
 .modi .testo { display: flex; flex-direction: column; align-items: center; gap: 6px; line-height: 1.1; text-align: center; min-width: 0; }
 .modi .testo small {
@@ -285,6 +285,8 @@ canvas.sprite { image-rendering: pixelated; display: block; object-fit: contain;
 }
 .modi .infinita { --c: var(--menta); }
 .modi .infinita::after { content: none; }
+.modi .relax { --c: var(--lilla); }
+.modi .relax::after { content: none; }
 .modi .biglietto:disabled { filter: grayscale(1); cursor: default; }
 
 /* Schermo della modalità infinita: rullino a sorpresa e album */
@@ -399,6 +401,8 @@ button.chip:hover { color: var(--crema); }
   box-shadow: var(--bordo), inset 0 -4px 0 0 var(--prugna-3);
 }
 .cella-btn:hover { background: #e8ddf3; }
+/* casetta in pixel art del tasto "torna al menu" (index.html, #btn-esci): 12×12, multipli interi per restare netta */
+.icona-casa { width: 24px; height: 24px; fill: var(--prugna); shape-rendering: crispEdges; }
 .cella-btn:active { transform: translateY(2px); box-shadow: var(--bordo); }
 .cella-btn.spento { color: var(--prugna-3); text-decoration: line-through; }
 
@@ -578,7 +582,6 @@ button.chip:hover { color: var(--crema); }
 .palco.in-trascina { position: relative; z-index: 40; }
 .etichetta.grande.trascinata { z-index: 40; scale: .6; transition: none; box-shadow: 0 1px 0 rgba(42, 27, 61, .15), 10px 18px 0 rgba(8, 4, 18, .45); }
 .etichetta.grande.lasciata { opacity: 0; transition: none; }
-.fila.bersaglio .slot.attivo::before { border-left-color: var(--ok); border-left-width: 4px; }
 
 .aiuto-touch { display: none; }
 @media (pointer: coarse) {
@@ -700,49 +703,61 @@ button.chip:hover { color: var(--crema); }
 .timbro.ko { background: var(--ko); }
 @keyframes adesivo { from { transform: translateX(-50%) rotate(-30deg) scale(0); } }
 
-/* punto del filo dove appendere la foto */
+/* punto del filo dove appendere la foto. Lo spazio scelto (.attivo) si allarga quanto una foto
+   e mostra una carta fantasma, grigia e trasparente, con la sua molletta (game.js, disegnaFila).
+   Si allarga solo verso destra: le foto prima restano ferme, così il mouse non "salta" di spazio. */
 .slot {
+  --larg-foto: 128px;   /* come .etichetta */
   position: relative;
+  flex: none;
   width: 34px;
   height: var(--riga);
   border: 0;
   padding: 0;
   background: transparent;
   cursor: pointer;
+  transition: width .22s var(--ease-out);
 }
-/* sagoma tratteggiata della foto che verrebbe appesa */
-.slot::before {
-  content: '';
+.fila:not(.bloccata) .slot.attivo { width: calc(var(--larg-foto) + 34px); }
+.fantasma {
   position: absolute;
-  top: 12px;
-  bottom: 40px;
+  top: 0;
   left: 50%;
-  width: 0;
-  border-left: 3px dashed transparent;
-  margin-left: -1px;
-  transition: border-color .15s;
+  width: var(--larg-foto);
+  height: var(--riga);
+  margin-left: calc(var(--larg-foto) / -2);
+  padding: 10px 10px 8px;
+  background: rgba(214, 208, 226, .28);
+  box-shadow: inset 0 0 0 2px rgba(214, 208, 226, .55);
+  opacity: 0;
+  transform: translateY(-8px) rotate(-2deg);
+  transform-origin: 50% -10px;
+  transition: opacity .18s, transform .3s var(--ease-snap);
+  pointer-events: none;
 }
-/* molletta libera sul filo */
-.slot::after {
+/* la molletta, grigia anche lei */
+.fantasma::before {
   content: '';
   position: absolute;
-  top: -22px;
+  top: -20px;
   left: 50%;
   width: 14px;
-  height: 30px;
+  height: 34px;
   margin-left: -7px;
-  background: var(--rosa);
-  box-shadow: 0 0 0 2px var(--prugna);
-  opacity: 0;
-  transform: translateY(-14px) rotate(-10deg);
-  transition: opacity .15s, transform .3s var(--ease-snap);
+  background: rgba(214, 208, 226, .75);
+  box-shadow: 0 0 0 2px rgba(42, 27, 61, .55);
 }
-.slot:hover::before, .slot.attivo::before { border-left-color: var(--rosa); }
-.slot:hover::after, .slot.attivo::after { opacity: 1; transform: none; animation: pinza .7s ease-in-out .3s infinite; }
-@keyframes pinza { 50% { transform: rotate(8deg); } }
+/* il riquadro della foto, vuoto */
+.fantasma-foto {
+  display: block;
+  height: 104px;
+  background: rgba(42, 27, 61, .12);
+  box-shadow: inset 0 0 0 2px rgba(214, 208, 226, .4);
+}
+.fila:not(.bloccata) .slot.attivo .fantasma { opacity: 1; transform: none; }
+/* trascinando col dito sopra il filo, il fantasma diventa verde: lì la foto verrà appesa */
+.fila.bersaglio .slot.attivo .fantasma { background: rgba(134, 227, 181, .3); box-shadow: inset 0 0 0 2px rgba(134, 227, 181, .7); }
 .fila.bloccata .slot { pointer-events: none; }
-.fila.bloccata .slot::before { border-left-color: transparent; }
-.fila.bloccata .slot::after { opacity: 0; animation: none; }
 
 .aiuto { margin: 4px 0 0; text-align: center; font-size: 19px; color: var(--prugna-2); }
 
@@ -1001,6 +1016,12 @@ button.chip:hover { color: var(--crema); }
 .campo:focus-visible { outline: 3px dashed var(--burro); outline-offset: 6px; }
 #collezione-cerca { flex: 1 1 220px; min-width: 0; }
 #collezione-ordina { flex: 0 1 auto; cursor: pointer; }
+/* interruttore "solo sbloccate": una casella che si spunta */
+.interruttore { flex: 0 0 auto; cursor: pointer; white-space: nowrap; }
+.interruttore::before { content: '☐ '; }
+.interruttore.attivo { background: var(--menta); }
+.interruttore.attivo::before { content: '☑ '; }
+.interruttore[hidden] { display: none; }
 
 .filtri-collezione { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .filtro {
@@ -1117,8 +1138,7 @@ button.chip:hover { color: var(--crema); }
   line-height: .95;
   text-transform: uppercase;
 }
-.scheda-bloccata, .scheda-misure, .scheda-frase { grid-column: 1 / -1; }
-.scheda-frase {
+.scheda-bloccata, .scheda-misure, .scheda-frase, .scheda-frase {
   margin: 14px 0 0;
   padding: 10px 14px;
   font-size: 23px;
@@ -1148,6 +1168,7 @@ button.chip:hover { color: var(--crema); }
 .scheda-misure dt canvas { width: 34px; height: 34px; background: var(--c); box-shadow: 0 0 0 2px var(--prugna); }
 .scheda-misure dd { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .scheda-misure dd small { font-size: 18px; line-height: 1; color: var(--prugna-2); }
+.scheda-misure dd > * + .timbro-valore { margin-top: 8px; } /* più valori della stessa grandezza */
 .scheda-comandi {
   flex: none;
   display: flex;
@@ -1203,7 +1224,10 @@ button.chip:hover { color: var(--crema); }
   .etichetta.grande .nome { margin-top: 4px; font-size: 19px; }
   .etichetta.grande .nota { font-size: 15px; }
   .etichetta.grande .timbro-valore { font-size: 22px; }
-  .slot { width: 22px; }
+  .slot { width: 22px; --larg-foto: 106px; }
+  .fila:not(.bloccata) .slot.attivo { width: calc(var(--larg-foto) + 22px); }
+  .fantasma { padding: 8px 8px 6px; }
+  .fantasma-foto { height: 86px; }
   .corpo-rapporto { grid-template-columns: 1fr; justify-items: center; }
   .scala-area { margin: 0 14px; }
   .rapporto { padding: 18px 16px 24px; }
@@ -1290,8 +1314,8 @@ html:has(#schermo-titolo.attivo), html:has(#schermo-titolo.attivo) body { height
   #schermo-titolo .griglia-categorie .testo small,
   #schermo-titolo .bottone-collezione .testo small { font-size: 15px; }
   #schermo-titolo .biglietto.principale .corpo { padding: 12px 14px 14px; }
-  #schermo-titolo .modi { gap: 10px; }
-  #schermo-titolo .modi .biglietto.principale .corpo { padding: 10px 6px 12px; font-size: 12px; }
+  #schermo-titolo .modi { gap: 8px; }
+  #schermo-titolo .modi .biglietto.principale .corpo { padding: 10px 4px 12px; font-size: 11px; }
   #schermo-titolo .modi .testo small { font-size: 16px; }
   #schermo-titolo .modi .biglietto.principale::after { top: 4px; right: 6px; font-size: 18px; }
   #schermo-titolo .bottone-collezione .corpo { padding: 8px 12px 10px; font-size: 12px; }
@@ -1310,3 +1334,14 @@ html:has(#schermo-titolo.attivo), html:has(#schermo-titolo.attivo) body { height
    display: contents lascia <b> e <span> come celle del grid di .passi li. */
 .passi .passo { display: contents; }
 #btn-lingua { color: var(--crema); }
+
+/* ================= Modalità relax =================
+   Niente timer, vite, serie e punti: game.js mette la classe .relax su #schermo-gioco e #schermo-fine. */
+#schermo-gioco.relax .cella:has(#hud-vite),
+#schermo-gioco.relax .cella:has(#hud-combo),
+#schermo-gioco.relax .cella:has(#hud-punti),
+#schermo-gioco.relax .timer { display: none; }
+#schermo-gioco.relax #btn-musica { margin-left: auto; }
+#schermo-fine.relax .voci div:has(#fine-serie),
+#schermo-fine.relax .voci div:has(#fine-bonus),
+#schermo-fine.relax .voci .totale { display: none; }

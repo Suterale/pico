@@ -11,6 +11,7 @@
   const SECONDI_PER_CARTA = 15;
   const TOLLERANZA = 1.02;       // valori quasi uguali: vanno bene entrambe le posizioni
   const CARTE_SFIDA = 12;        // carte della sfida del giorno, compresa quella di partenza
+  const CARTE_RELAX = 10;        // carte da appendere nella modalità relax (più quella di partenza)
   const INIZIO_CALENDARIO = Date.UTC(2026, 0, 1); // giorno 0 del calendario delle sfide del giorno
   const DISTANZA_MINIMA = 1.05;  // nello stesso mazzo, due carte differiscono almeno del 5%
   const PUNTI_BASE = 100;
@@ -629,7 +630,7 @@
   const stato = {
     partita: 0,     // id della partita in corso: i timer di partite vecchie si ignorano
     scelta: null,
-    modo: 'infinita', // 'infinita' o 'giornaliera'
+    modo: 'infinita', // 'infinita', 'giornaliera' o 'relax' (senza timer, vite e punti)
     sfida: null,     // sfida del giorno in corso: { data, tema, g, mazzo }
     g: null,
     totaleCarte: 0,
@@ -682,8 +683,16 @@
   }
 
   // ---------------- Etichette (carte) ----------------
-  function creaCarta(oggetto, g) {
-    return { o: oggetto, v: oggetto.misure[g], nota: (oggetto.note && oggetto.note[g]) || '' };
+  // una carta per ogni valore della grandezza g: un oggetto può averne più d'uno
+  // (Giove: un giro intorno al Sole e un giro su se stesso), distinti dalla nota
+  function carteDi(oggetto, g) {
+    return window.valoriDi(oggetto, g).map(({ v, nota }) => ({ o: oggetto, v, nota }));
+  }
+  const contaCarte = (oggetti, g) => oggetti.reduce((n, o) => n + window.valoriDi(o, g).length, 0);
+  // nome della carta nei testi ("va tra … e …"): se l'oggetto ha più valori per questa grandezza,
+  // aggiunge la nota, così due carte "Giove" nella stessa fila si distinguono
+  function nomeCarta(c, g = stato.g) {
+    return c.nota && window.valoriDi(c.o, g).length > 1 ? `${c.o.nome} (${c.nota})` : c.o.nome;
   }
 
   function riempiEtichetta(div, c, g, nascosta) {
@@ -737,6 +746,12 @@
       slot.addEventListener('click', () => piazza(i));
       slot.addEventListener('mouseenter', () => { stato.slotAttivo = i; evidenziaSlot(); });
       slot.addEventListener('focus', () => { stato.slotAttivo = i; evidenziaSlot(); });
+      // carta fantasma: si vede nello spazio scelto (.slot.attivo), che si allarga per farle posto
+      const fantasma = document.createElement('span');
+      fantasma.className = 'fantasma';
+      fantasma.setAttribute('aria-hidden', 'true');
+      fantasma.innerHTML = '<span class="fantasma-foto"></span>';
+      slot.append(fantasma);
       el.fila.append(slot);
       if (i < stato.fila.length) {
         const c = stato.fila[i];
@@ -919,9 +934,9 @@
 
   function descriviSlot(i) {
     const f = stato.fila;
-    if (i === 0) return t('slotPrima', f[0].o.nome);
-    if (i === f.length) return t('slotDopo', f[f.length - 1].o.nome);
-    return t('slotTra', f[i - 1].o.nome, f[i].o.nome);
+    if (i === 0) return t('slotPrima', nomeCarta(f[0]));
+    if (i === f.length) return t('slotDopo', nomeCarta(f[f.length - 1]));
+    return t('slotTra', nomeCarta(f[i - 1]), nomeCarta(f[i]));
   }
 
   function evidenziaSlot() {
@@ -966,7 +981,7 @@
   // vicine (meno di DISTANZA_MINIMA volte) a una carta già scelta
   function scegliCarte(g, quante, oggetti = OGGETTI, rnd = Math.random) {
     const scelte = [];
-    for (const c of mescola(oggetti.filter((o) => o.misure[g] != null).map((o) => creaCarta(o, g)), rnd)) {
+    for (const c of mescola(oggetti.flatMap((o) => carteDi(o, g)), rnd)) {
       if (scelte.length >= quante) break;
       if (scelte.every((s) => Math.max(s.v, c.v) / Math.min(s.v, c.v) >= DISTANZA_MINIMA)) scelte.push(c);
     }
@@ -1017,7 +1032,7 @@
     for (const tema of window.TEMI || []) {
       for (const g of Object.keys(GRANDEZZE)) {
         const oggetti = tema.carte.map((id) => perId.get(id)).filter((o) => o && o.misure[g] != null);
-        if (oggetti.length >= CARTE_SFIDA) coppie.push({ tema, g, oggetti });
+        if (contaCarte(oggetti, g) >= CARTE_SFIDA) coppie.push({ tema, g, oggetti });
       }
     }
     let sfida = null;
@@ -1051,20 +1066,22 @@
     }));
   }
 
-  // nome della sfida in corso: "∞ Peso" o "Animali · Peso"
+  // nome della sfida in corso: "∞ Peso", "☾ Peso" (relax) o "Animali · Peso"
   function nomeSfida() {
     const nome = GRANDEZZE[stato.g].nome;
-    return stato.modo === 'giornaliera' ? `${stato.sfida.tema.nome} · ${nome}` : `∞ ${nome}`;
+    if (stato.modo === 'giornaliera') return `${stato.sfida.tema.nome} · ${nome}`;
+    return `${stato.modo === 'relax' ? '☾' : '∞'} ${nome}`;
   }
 
   // scelta: una grandezza (album) o 'casuale' per la modalità infinita (tutte le carte della grandezza,
-  // si va avanti finché ci sono vite), oppure 'giornaliera' per la sfida del giorno (un tentativo)
+  // si va avanti finché ci sono vite), 'giornaliera' per la sfida del giorno (un tentativo)
+  // oppure 'relax' (CARTE_RELAX carte di una grandezza a caso, senza timer, vite né punti)
   function nuovaPartita(scelta) {
     if (scelta === 'giornaliera' && (giornalieraFatta() || !sfidaDelGiorno(oggi()))) return;
     stato.partita++;
     memoria.scrivi(CHIAVE_PARTITE, String(partiteGiocate() + 1));
     stato.scelta = scelta;
-    stato.modo = scelta === 'giornaliera' ? 'giornaliera' : 'infinita';
+    stato.modo = scelta === 'giornaliera' || scelta === 'relax' ? scelta : 'infinita';
     stato.sfida = null;
     const chiavi = Object.keys(GRANDEZZE);
     let mazzo;
@@ -1072,6 +1089,9 @@
       stato.sfida = sfidaDelGiorno(oggi());
       stato.g = stato.sfida.g;
       mazzo = stato.sfida.mazzo.map((c) => ({ ...c })); // copie: piazza() scrive l'esito sulle carte
+    } else if (stato.modo === 'relax') {
+      stato.g = chiavi[Math.floor(Math.random() * chiavi.length)];
+      mazzo = scegliCarte(stato.g, CARTE_RELAX + 1);
     } else {
       stato.g = scelta === 'casuale' ? chiavi[Math.floor(Math.random() * chiavi.length)] : scelta;
       mazzo = scegliCarte(stato.g, Infinity);
@@ -1089,6 +1109,8 @@
     stato.esiti = [];
     salvaGiornaliera(false); // da qui il tentativo di oggi è usato, anche se si esce a metà
 
+    // in relax spariscono vite, serie, punti e barra del tempo (style.css, "Modalità relax")
+    el.schermoGioco.classList.toggle('relax', stato.modo === 'relax');
     document.documentElement.style.setProperty('--accento', info.colore);
     el.nomeSfida.textContent = nomeSfida().toUpperCase();
     el.verso.textContent = info.verso;
@@ -1122,7 +1144,7 @@
     if (el.fila.scrollWidth > el.fila.clientWidth) { stato.slotAttivo = slotAlCentro(); evidenziaSlot(); }
     stato.inAttesa = true;
     SUONI.pesca();
-    avviaTimer();
+    if (stato.modo !== 'relax') avviaTimer(); // in relax c'è tutto il tempo che serve
   }
 
   // indice = posizione scelta (0..fila.length), null = tempo scaduto
@@ -1130,6 +1152,7 @@
     if (!stato.inAttesa) return;
     stato.inAttesa = false;
     const tempoRimasto = secondiRimasti();
+    const relax = stato.modo === 'relax';
     fermaTimer();
 
     const c = stato.corrente;
@@ -1159,7 +1182,7 @@
     const info = GRANDEZZE[stato.g];
     const dove = !prima ? t('piuMenoFinora', info)
       : !poi ? t('piuPiuFinora', info)
-      : t('vaTra', prima.o.nome, poi.o.nome);
+      : t('vaTra', nomeCarta(prima), nomeCarta(poi));
 
     let testoPopup = '';
     let testoTimbro;
@@ -1174,10 +1197,12 @@
         if (spazio < 0.3) { bonus = 200; testoTimbro = t('timbroPelo'); }
         else if (spazio < 1) { bonus = 100; testoTimbro = t('timbroPreciso'); }
       }
-      const m = moltiplicatore();
-      const guadagno = Math.round((PUNTI_BASE + bonus + tempoRimasto * 10) * m);
-      stato.punti += guadagno;
-      testoPopup = `+${guadagno}${m > 1 ? ` ×${m}` : ''}`;
+      if (!relax) {
+        const m = moltiplicatore();
+        const guadagno = Math.round((PUNTI_BASE + bonus + tempoRimasto * 10) * m);
+        stato.punti += guadagno;
+        testoPopup = `+${guadagno}${m > 1 ? ` ×${m}` : ''}`;
+      }
       el.messaggio.className = 'messaggio giusto';
       el.messaggio.textContent = `${t('giusto')} ${dove}`;
       // indovinata: la carta entra nella collezione (window.Collezione è in collezione.js)
@@ -1192,7 +1217,7 @@
       void el.punti.offsetWidth;
       el.punti.classList.add('pop');
     } else {
-      stato.vite--;
+      if (!relax) stato.vite--;
       stato.serie = 0;
       testoTimbro = indice === null ? t('timbroTempo') : t('timbroSbagliato');
       el.messaggio.className = 'messaggio sbagliato';
@@ -1277,9 +1302,9 @@
     const sintesi = document.createElement('p');
     sintesi.className = 'scala-sintesi';
     sintesi.innerHTML =
-      t('scalaVolte', escapeHtml(max.o.nome), fmtNum(max.v / min.v), info, escapeHtml(min.o.nome)) +
+      t('scalaVolte', escapeHtml(nomeCarta(max)), fmtNum(max.v / min.v), info, escapeHtml(nomeCarta(min))) +
       (salto && salto.r > 1.05 && f.length > 2
-        ? t('scalaSalto', escapeHtml(salto.a.o.nome), escapeHtml(salto.b.o.nome), fmtNum(salto.r))
+        ? t('scalaSalto', escapeHtml(nomeCarta(salto.a)), escapeHtml(nomeCarta(salto.b)), fmtNum(salto.r))
         : '');
 
     box.append(testa, area, sintesi);
@@ -1382,12 +1407,13 @@
   function fine(vinto) {
     fermaTimer();
     stato.inAttesa = false;
-    const bonus = vinto ? 500 * stato.vite : 0;
+    const relax = stato.modo === 'relax';
+    const bonus = vinto && !relax ? 500 * stato.vite : 0;
     stato.punti += bonus;
-    // record: uno per grandezza nella modalità infinita, nessuno per la sfida del giorno
+    // record: uno per grandezza nella modalità infinita, nessuno per la sfida del giorno e per il relax
     const giornaliera = stato.modo === 'giornaliera';
-    const record = giornaliera ? 0 : leggiRecord(stato.g);
-    const nuovo = !giornaliera && stato.punti > record;
+    const record = giornaliera || relax ? 0 : leggiRecord(stato.g);
+    const nuovo = !giornaliera && !relax && stato.punti > record;
     if (nuovo) memoria.scrivi(CHIAVE_RECORD + RECORD_INFINITA + stato.g, String(stato.punti));
     salvaGiornaliera(true);
     const info = GRANDEZZE[stato.g];
@@ -1398,12 +1424,19 @@
     el.fineTimbro.style.setProperty('--c', gr.colore);
     el.fineTimbro.classList.toggle('voto-s', gr.nome === 'S');
     el.fineTimbro.innerHTML = `<small>${t('voto')}</small><strong>${gr.nome}</strong>`;
+    // relax: niente voto né punti, solo quante carte sono andate al posto giusto
+    $('schermo-fine').classList.toggle('relax', relax);
+    if (relax) {
+      el.fineTimbro.style.setProperty('--c', 'var(--menta)');
+      el.fineTimbro.innerHTML = `<small>${t('relaxGiuste')}</small><strong>${stato.giuste}</strong>`;
+    }
     el.fineSfida.textContent = nomeSfida();
     el.fineGiuste.textContent = stato.giuste;
     el.fineSerie.textContent = stato.serieMax;
     el.fineBonus.textContent = bonus ? `+${bonus}` : '—';
     el.fineTotale.textContent = stato.punti;
-    el.fineRecord.textContent = giornaliera ? t('giornalieraFine') : nuovo ? t('nuovoRecord') : t('tuoRecord', record);
+    el.fineRecord.textContent = relax ? t('relaxFine', stato.giuste, stato.esiti.length)
+      : giornaliera ? t('giornalieraFine') : nuovo ? t('nuovoRecord') : t('tuoRecord', record);
     $('btn-rigioca').style.display = giornaliera ? 'none' : ''; // la sfida del giorno si gioca una volta
 
     document.documentElement.style.setProperty('--accento', info.colore);
@@ -1437,6 +1470,7 @@
 
   // testo da condividere alla fine di una partita
   function testoRisultato() {
+    if (stato.modo === 'relax') return t('testoRelax', GRANDEZZE[stato.g].nome, stato.giuste, stato.esiti.length, quadratini(stato.esiti), t('invitoCondivisione'));
     if (stato.modo === 'giornaliera') return testoGiornaliera(giornalieraFatta() || { ...stato, data: stato.sfida.data, tema: stato.sfida.tema.id });
     return t('testoCondivisione', nomeSfida(), grado().nome, stato.punti, quadratini(stato.esiti), t('invitoCondivisione'));
   }
@@ -1483,7 +1517,7 @@
       b.type = 'button';
       b.className = 'biglietto';
       b.style.setProperty('--c', info.colore);
-      const n = OGGETTI.filter((o) => o.misure[g] != null).length;
+      const n = contaCarte(OGGETTI, g);
       const rec = leggiRecord(g);
       b.innerHTML =
         `<span class="corpo"><canvas class="sprite"></canvas><span class="testo">${info.nome.toUpperCase()}` +
@@ -1562,6 +1596,7 @@
   $('btn-infinita').addEventListener('click', () => mostraSchermo('schermo-infinita'));
   $('btn-infinita-esci').addEventListener('click', () => mostraSchermo('schermo-titolo'));
   $('btn-sorpresa').addEventListener('click', () => nuovaPartita('casuale'));
+  $('btn-relax').addEventListener('click', () => nuovaPartita('relax'));
   $('btn-rigioca').addEventListener('click', () => nuovaPartita(stato.scelta));
   $('btn-menu').addEventListener('click', esci);
   $('btn-condividi').addEventListener('click', () => condividi(testoRisultato(), (ok) => {

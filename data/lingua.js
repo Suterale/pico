@@ -65,6 +65,8 @@
       'menu.passo3': '<b>Fai serie</b><span>Tre vite, 15 secondi a foto. Le serie moltiplicano i punti.</span>',
       'menu.giornaliera': '☀ SFIDA DEL GIORNO',
       'menu.infinita': '∞ INFINITA',
+      'menu.relax': '☾ RELAX',
+      'menu.relaxSotto': '10 carte, senza fretta',
       'menu.sorpresa': '▶ RULLINO A SORPRESA',
       'inf.modalita': 'MODALITÀ',
       'inf.titolo': '∞ INFINITA',
@@ -94,6 +96,7 @@
       'coll.ordina': 'Ordina le carte',
       'coll.perNumero': 'Per numero',
       'coll.perNome': 'Per nome (A–Z)',
+      'coll.soloSbloccate': 'Solo sbloccate',
       'coll.altre': 'MOSTRA ALTRE',
       'coll.prec': 'Carta precedente',
       'coll.succ': 'Carta successiva',
@@ -156,6 +159,9 @@
       infinitaSotto: 'album o rullino a sorpresa',
       recordInfinita: (r) => `★ record ${r}`,
       mazzoInfinito: '∞ carte nel mazzo',
+      relaxGiuste: 'GIUSTE',
+      relaxFine: (g, n) => `${g} su ${n} al posto giusto. Nessuna fretta: guarda la fila in scala qui sotto.`,
+      testoRelax: (g, giuste, n, righe, invito) => `Pico relax · ${g} · ${giuste}/${n}\n${righe}\n${invito}`,
       menoPiu: '← MENO', piuPiu: 'PIÙ →',
 
       // collezione
@@ -164,6 +170,7 @@
       ordinaMisuraNo: 'Per misura (scegli una grandezza)',
       infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'carta' : 'carte'}${nomeG ? ` con ${nomeG.toLowerCase()}` : ''}`,
       nessunaCarta: 'Nessuna carta trovata.',
+      nessunaSbloccata: 'Qui non hai ancora sbloccato carte: indovinale in partita!',
       conteggioMenu: (s, tot) => `${s} / ${tot} carte`,
       ariaCarta: (nome, num) => `${nome}, carta ${num}`,
       ariaBloccata: (num) => `Carta ${num} non ancora sbloccata`,
@@ -178,6 +185,8 @@
       'menu.passo3': '<b>Go on a streak</b><span>Three lives, 15 seconds a photo. Streaks multiply your points.</span>',
       'menu.giornaliera': '☀ DAILY CHALLENGE',
       'menu.infinita': '∞ ENDLESS',
+      'menu.relax': '☾ RELAX',
+      'menu.relaxSotto': '10 cards, no rush',
       'menu.sorpresa': '▶ SURPRISE ROLL',
       'inf.modalita': 'MODE',
       'inf.titolo': '∞ ENDLESS',
@@ -207,6 +216,7 @@
       'coll.ordina': 'Sort the cards',
       'coll.perNumero': 'By number',
       'coll.perNome': 'By name (A–Z)',
+      'coll.soloSbloccate': 'Unlocked only',
       'coll.altre': 'SHOW MORE',
       'coll.prec': 'Previous card',
       'coll.succ': 'Next card',
@@ -267,6 +277,9 @@
       infinitaSotto: 'album or surprise roll',
       recordInfinita: (r) => `★ record ${r}`,
       mazzoInfinito: '∞ cards in the deck',
+      relaxGiuste: 'RIGHT',
+      relaxFine: (g, n) => `${g} out of ${n} in the right spot. No rush: look at the line to scale below.`,
+      testoRelax: (g, giuste, n, righe, invito) => `Pico relax · ${g} · ${giuste}/${n}\n${righe}\n${invito}`,
       menoPiu: '← LESS', piuPiu: 'MORE →',
 
       tutte: 'All',
@@ -274,6 +287,7 @@
       ordinaMisuraNo: 'By measure (pick a quantity)',
       infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'card' : 'cards'}${nomeG ? ` with ${nomeG.toLowerCase()}` : ''}`,
       nessunaCarta: 'No cards found.',
+      nessunaSbloccata: "You haven't unlocked any cards here yet: guess them in a game!",
       conteggioMenu: (s, tot) => `${s} / ${tot} cards`,
       ariaCarta: (nome, num) => `${nome}, card ${num}`,
       ariaBloccata: (num) => `Card ${num}, not unlocked yet`,
@@ -312,6 +326,8 @@
     for (const o of window.OGGETTI || []) {
       if (nomi[o.id]) o.nome = nomi[o.id];
       if (o.note) for (const g in o.note) if (note[o.note[g]]) o.note[g] = note[o.note[g]];
+      // misure in più della stessa grandezza (data/unioni.js)
+      if (o.altre) for (const g in o.altre) for (const m of o.altre[g]) if (note[m.nota]) m.nota = note[m.nota];
     }
     // una frase non tradotta non si mostra (meglio nessuna frase che una in italiano)
     if (window.FRASI) for (const id in window.FRASI) {
