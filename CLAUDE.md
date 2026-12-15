@@ -5,7 +5,7 @@ globali (`window.__infila`, `window.InFila`) hanno ancora il vecchio nome. Non r
 perderebbero i record salvati dei giocatori.
 
 Gioco da browser in italiano: si mettono in ordine carte-oggetto per una grandezza
-(peso, lunghezza, tempo, volume, superficie, velocità) indovinando dove va ogni carta.
+(peso, lunghezza, tempo, volume, superficie, velocità, temperatura, prezzo, popolazione) indovinando dove va ogni carta.
 HTML + CSS + JS puro, **niente build, niente server, niente dipendenze**: si apre `index.html`.
 Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modifica il codice.
 
@@ -17,14 +17,16 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 | `style.css` | tema grafico; colori e font sono variabili in `:root` (usa quelle, non colori fissi) |
 | `game.js` | tutta la logica, in un'unica IIFE divisa in sezioni `// ------ Nome ------` |
 | `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; ha già pronto uno sblocco delle carte, per ora spento (`SBLOCCO_ATTIVO = false`, `window.Collezione.sblocca(id)`) |
-| `data/oggetti.js` | `window.GRANDEZZE` (le 6 grandezze) e `window.OGGETTI` (le misure in unità SI) |
+| `data/oggetti.js` | `window.GRANDEZZE` (le 9 grandezze) e `window.OGGETTI` (le misure in unità SI) |
+| `data/extra/*.js` | altre carte per tema; usano `window.UNITA` e `window.arricchisci` (misure in più per carte esistenti). Un file nuovo va in `index.html` e in `PRECARICA` |
+| `data/frasi.js` | `window.FRASI`: una frase per carta (per id), mostrata nella scheda della collezione |
 | `data/lingua.js` | lingua (italiano/inglese): `Lingua.t(chiave, …)` con i testi dell'interfaccia, `Lingua.applica()` (chiamata in cima a `game.js`) che traduce grandezze e carte, `Lingua.cambia(l)` che salva in `infila-lingua` e ricarica la pagina |
 | `data/en/` | traduzioni inglesi delle carte: `nomi.js` e `frasi.js` per id, `note.js` per testo italiano della nota |
 | `scripts/wikidata.py` | trova candidati per il dataset → `data/candidati_*.json`, da rivedere a mano |
 | `info.html`, `info-en.html`, `404.html`, `pagine.css` | pagine del sito fuori dal gioco (regole, privacy, crediti; non trovata). `pagine.css` va caricato dopo `style.css` e ne usa le variabili; le sue regole stanno tutte sotto `body.pagina` (nomi come `.testo` esistono anche nel gioco); contiene anche `a.chip`, `.avviso-noscript` e `.sr-solo` usati in `index.html` |
 | `strumenti/` | strumenti per chi sviluppa, non pubblicati col sito: `editor-icone.html`, `compositore.html` (compositore di musica 8-bit a 4 canali; salva in `localStorage` `pico-compositore`, esporta JSON compatto e WAV) |
 | `musica.js`, `data/musica.js` | musica di sottofondo: `data/musica.js` è `window.MUSICA` (testo esportato dal compositore), `musica.js` la suona (`window.Musica.attiva(on)`, `.schermo(id)`, chiamate da `game.js`; tace su `#schermo-fine`, parte al primo gesto). Il motore è una copia di quello del compositore: tienili uguali |
-| `sw.js` | service worker "prima la rete" con lista `PRECARICA`; registrato in fondo a `index.html` solo da http(s) |
+| `sw.js` | service worker "prima la rete" (con rete lenta, dopo `ATTESA_RETE` ms usa la copia) e lista `PRECARICA`; registrato in fondo a `index.html` solo da http(s) |
 | `manifest.webmanifest`, `icone/` | installazione come app, favicon, `anteprima.png` per Open Graph. Le icone si rigenerano con `python3 scripts/icone.py` (griglia 16×16 nel file) |
 | `fonts/` | font in locale (`fonts.css` con gli stessi nomi di font-family di Google Fonts). Non tornare a Google Fonts: la pagina privacy dice che non ci sono richieste esterne |
 
@@ -37,11 +39,12 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   `scelta = 'casuale'` sceglie una grandezza a caso. `esci()` torna al menu.
 - **Timer/ritardi**: usa sempre `dopo(ms, fn)`, non un `setTimeout` diretto, perché ignora i callback di partite vecchie.
 - **Formattazione**: `fmtMisura(g, v)` produce testo leggibile (può contenere `<sup>`); `htmlMisura` aggiunge lo span dell'unità.
-- **Sprite**: `disegnaSprite(canvas, emoji)` ricava dall'emoji un'immagine pixel art 34×34 (32 + contorno) con la palette PICO-8.
+- **Sprite**: `disegnaSprite(canvas, emoji)` ricava dall'emoji un'immagine pixel art 34×34 (32 + contorno) con la palette PICO-8 (in cache per emoji).
+- **Scena di sfondo**: il fondale usa un seme fisso (`SEME`), così a un resize colline e finestre non cambiano.
 - **Schermo finale**: `fine()` mostra il rapporto, la fila e `disegnaScala()`, la scala logaritmica in `#fine-scala`.
 - **Costanti** di gioco in cima al file (`VITE`, `SECONDI_PER_CARTA`, `TOLLERANZA`…), quelle della scala
   vicino a `disegnaScala`.
-- **localStorage**: `infila-record-<g>`, `infila-audio` (effetti sonori), `infila-musica` (musica; se manca vale `infila-audio`), `infila-partite`.
+- **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `infila-record-<g>`, `infila-audio` (effetti sonori), `infila-musica` (musica; se manca vale `infila-audio`), `infila-partite`.
 
 ## Convenzioni
 

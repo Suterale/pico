@@ -2,8 +2,11 @@
    Strategia "prima la rete": se c'è connessione si scarica sempre la versione nuova
    (così le modifiche si vedono subito) e se ne tiene una copia; offline si usa la copia.
    Funziona solo da http(s), non aprendo index.html da file://.
+   Con una rete molto lenta, dopo ATTESA_RETE ms si usa la copia (se c'è) e la versione
+   nuova si salva lo stesso per la volta dopo.
    Se cambi la lista PRECARICA, aumenta VERSIONE. */
-const VERSIONE = 'pico-v5';
+const VERSIONE = 'pico-v6';
+const ATTESA_RETE = 4000;
 
 const PRECARICA = [
   './',
@@ -40,7 +43,11 @@ const PRECARICA = [
   'fonts/saira-stencil-one-latin.woff2',
   'fonts/saira-stencil-one-latin-ext.woff2',
   'icone/favicon.svg',
+  'icone/favicon-32.png',
+  'icone/apple-touch-icon.png',
   'icone/icona-192.png',
+  'icone/icona-512.png',
+  'icone/icona-maskable-512.png',
   'manifest.webmanifest',
 ];
 
@@ -65,17 +72,33 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
+  // la copia per la cache si fa subito (prima che il browser legga la risposta) e si salva
+  // in sottofondo: waitUntil tiene vivo il service worker finché il salvataggio non finisce
+  let salvataggio = Promise.resolve();
+  const rete = fetch(req).then((risposta) => {
+    if (risposta.ok) {
+      const copia = risposta.clone();
+      salvataggio = caches.open(VERSIONE).then((cache) => cache.put(req, copia));
+    }
+    return risposta;
+  });
+  e.waitUntil(rete.then(() => salvataggio).catch(() => {}));
+
   e.respondWith((async () => {
     const cache = await caches.open(VERSIONE);
+    const copiaDi = async () => (await cache.match(req, { ignoreSearch: true })) ||
+      (req.mode === 'navigate' ? cache.match('index.html') : undefined);
+    let timer;
+    const lenta = new Promise((ok) => { timer = setTimeout(ok, ATTESA_RETE); });
     try {
-      const risposta = await fetch(req);
-      if (risposta.ok) cache.put(req, risposta.clone());
-      return risposta;
+      const vince = await Promise.race([rete, lenta.then(() => null)]);
+      if (vince) return vince;
+      // rete lenta: la copia, se c'è; altrimenti si continua ad aspettare la rete
+      return (await copiaDi()) || (await rete);
     } catch {
-      const copia = await cache.match(req, { ignoreSearch: true });
-      if (copia) return copia;
-      if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
-      return Response.error();
+      return (await copiaDi()) || Response.error();
+    } finally {
+      clearTimeout(timer);
     }
   })());
 });

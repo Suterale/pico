@@ -28,10 +28,13 @@
   const ascoltatori = [];
 
   function leggiSbloccate() {
-    try { return JSON.parse(localStorage.getItem(CHIAVE_SBLOCCATE) || '[]'); } catch { return []; }
+    try {
+      const v = JSON.parse(localStorage.getItem(CHIAVE_SBLOCCATE) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch { return []; }
   }
   function salvaSbloccate() {
-    localStorage.setItem(CHIAVE_SBLOCCATE, JSON.stringify([...sbloccate]));
+    try { localStorage.setItem(CHIAVE_SBLOCCATE, JSON.stringify([...sbloccate])); } catch { /* archiviazione bloccata */ }
   }
 
   const sbloccata = (id) => !SBLOCCO_ATTIVO || sbloccate.has(id);
@@ -78,15 +81,19 @@
   };
 
   const normalizza = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // nomi già normalizzati per la ricerca (i nomi non cambiano dopo Lingua.applica())
+  // un solo Intl.Collator: localeCompare con la lingua ne crea uno a ogni confronto
+  const confronta = new Intl.Collator(window.Lingua.corrente).compare;
+  const nomeCercabile = new Map(OGGETTI.map((o) => [o.id, normalizza(o.nome)]));
 
   function calcolaElenco() {
     const q = normalizza(vista.testo.trim());
     let elenco = OGGETTI.filter((o) =>
       (!vista.g || o.misure[vista.g] != null) &&
       // il nome di una carta bloccata resta segreto: la ricerca non la trova
-      (!q || (sbloccata(o.id) && normalizza(o.nome).includes(q))));
+      (!q || (sbloccata(o.id) && nomeCercabile.get(o.id).includes(q))));
     if (vista.ordine === 'nome') {
-      elenco = elenco.slice().sort((a, b) => a.nome.localeCompare(b.nome, window.Lingua.corrente));
+      elenco = elenco.slice().sort((a, b) => confronta(a.nome, b.nome));
     } else if (vista.ordine === 'misura' && vista.g) {
       elenco = elenco.slice().sort((a, b) => a.misure[vista.g] - b.misure[vista.g]);
     }

@@ -30,6 +30,15 @@
     { min: 16000, nome: 'S', colore: '#d4a017' },
   ];
 
+  // localStorage può mancare o lanciare errori (archiviazione bloccata, modalità privata):
+  // in quel caso il gioco funziona lo stesso, solo senza ricordare niente
+  const memoria = {
+    leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    scrivi(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* niente */ } },
+  };
+
+  const fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ---------------- Numeri e unità ----------------
   const LOCALE = t('locale');
   const fmtIt = (x, maxDec = 2) => x.toLocaleString(LOCALE, { maximumFractionDigits: maxDec });
@@ -66,9 +75,9 @@
       case 'tempo':
         if (v < 60) return fmtNum(v) + ' s';
         if (v < 3600) return fmtNum(v / 60) + ' min';
-        if (v < 86400 * 2) return fmtNum(v / 3600) === '1' ? t('unOra') : fmtNum(v / 3600) + ' ' + t('ore');
+        if (v < 86400 * 2) { const n = fmtNum(v / 3600); return n === '1' ? t('unOra') : n + ' ' + t('ore'); }
         if (v < ANNO) return fmtNum(v / 86400) + ' ' + t('giorni');
-        return fmtNum(v / ANNO) === '1' ? t('unAnno') : fmtNum(v / ANNO) + ' ' + t('anni');
+        { const n = fmtNum(v / ANNO); return n === '1' ? t('unAnno') : n + ' ' + t('anni'); }
       case 'volume':
         if (v < 1e-3) return fmtNum(v * 1e6) + ' mL';
         if (v < 1) return fmtNum(v * 1000) + ' L';
@@ -123,7 +132,11 @@
     '#be1250', '#ff6c24', '#a8e72e', '#00b543', '#065ab5', '#754665', '#ff6e59', '#ff9d81',
   ].map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
 
+  const cacheColori = new Map();
   function coloreVicino(r, g, b) {
+    const chiave = (r << 16) | (g << 8) | b;
+    const noto = cacheColori.get(chiave);
+    if (noto) return noto;
     let migliore = PALETTE[0], dMin = Infinity;
     for (const c of PALETTE) {
       const rm = (r + c[0]) / 2;
@@ -131,22 +144,35 @@
       const d = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
       if (d < dMin) { dMin = d; migliore = c; }
     }
+    if (cacheColori.size < 1e5) cacheColori.set(chiave, migliore);
     return migliore;
   }
 
   const cacheSprite = new Map();
+  // tele di lavoro, create una volta sola e riusate per ogni emoji
+  const GRANDE = 192;
+  let teleLavoro = null;
+  function tele() {
+    if (teleLavoro) return teleLavoro;
+    const big = document.createElement('canvas');
+    big.width = big.height = GRANDE;
+    const small = document.createElement('canvas');
+    small.width = small.height = SPRITE_LATO;
+    const bctx = big.getContext('2d', { willReadFrequently: true });
+    bctx.font = `112px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    bctx.textAlign = 'center';
+    bctx.textBaseline = 'middle';
+    const sctx = small.getContext('2d', { willReadFrequently: true });
+    teleLavoro = { big, bctx, sctx };
+    return teleLavoro;
+  }
 
   // Restituisce un canvas (SPRITE_LATO + 2, con contorno scuro)
   function spriteCanvas(emoji) {
     if (cacheSprite.has(emoji)) return cacheSprite.get(emoji);
     // l'emoji si disegna su una tela con ampio margine, così nessun lato viene tagliato
-    const GRANDE = 192;
-    const big = document.createElement('canvas');
-    big.width = big.height = GRANDE;
-    const bctx = big.getContext('2d', { willReadFrequently: true });
-    bctx.font = `112px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-    bctx.textAlign = 'center';
-    bctx.textBaseline = 'middle';
+    const { big, bctx, sctx } = tele();
+    bctx.clearRect(0, 0, GRANDE, GRANDE);
     bctx.fillText(emoji, GRANDE / 2, GRANDE / 2);
 
     // riquadro dei pixel visibili, da adattare (centrato) al lato dello sprite
@@ -164,9 +190,7 @@
     const bw = x1 - x0 + 1, bh = y1 - y0 + 1, lato = Math.max(bw, bh);
 
     const L = SPRITE_LATO;
-    const small = document.createElement('canvas');
-    small.width = small.height = L;
-    const sctx = small.getContext('2d', { willReadFrequently: true });
+    sctx.clearRect(0, 0, L, L);
     sctx.imageSmoothingEnabled = true;
     sctx.imageSmoothingQuality = 'high';
     const k = L / lato;
@@ -181,10 +205,10 @@
       for (let x = 0; x < L; x++) {
         const i = (y * L + x) * 4;
         if (src[i + 3] < 110) continue;
-        const [r, g, b] = coloreVicino(src[i], src[i + 1], src[i + 2]);
+        const c = coloreVicino(src[i], src[i + 1], src[i + 2]);
         const j = (y + 1) * W + (x + 1);
         pieno[j] = 1;
-        out.data.set([r, g, b, 255], j * 4);
+        out.data[j * 4] = c[0]; out.data[j * 4 + 1] = c[1]; out.data[j * 4 + 2] = c[2]; out.data[j * 4 + 3] = 255;
       }
     }
     for (let y = 0; y < W; y++) {
@@ -193,7 +217,7 @@
         if (pieno[j]) continue;
         if ((x > 0 && pieno[j - 1]) || (x < W - 1 && pieno[j + 1]) ||
             (y > 0 && pieno[j - W]) || (y < W - 1 && pieno[j + W])) {
-          out.data.set([20, 12, 10, 255], j * 4);
+          out.data[j * 4] = 20; out.data[j * 4 + 1] = 12; out.data[j * 4 + 2] = 10; out.data[j * 4 + 3] = 255;
         }
       }
     }
@@ -219,7 +243,6 @@
     const ctx = cv.getContext('2d');
     const SCALA = 3;
     const CIELO = ['#0c0817', '#100a1e', '#150e28', '#1b1233', '#22173f', '#2c1c4a', '#3a2252', '#4b2958', '#5e305b'];
-    const fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = 0, H = 0, suolo = 0;
     let fondale = null;
     let stelle = [], nuvole = [], passanti = [];
@@ -228,14 +251,30 @@
 
     const rnd = (a, b) => a + Math.random() * (b - a);
 
+    // il fondale si ridisegna a ogni resize (anche quando sul telefono compare o sparisce
+    // la barra degli indirizzi): con un seme fisso colline e finestre restano le stesse
+    const SEME = (Math.random() * 2 ** 32) >>> 0;
+    let casoFisso = Math.random;
+    function semina(seme) {
+      let a = seme;
+      casoFisso = () => {   // mulberry32
+        a = (a + 0x6d2b79f5) | 0;
+        let x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const rndFisso = (a, b) => a + casoFisso() * (b - a);
+
     function profilo(n, base, ampiezza, scale) {
-      const fasi = scale.map(() => rnd(0, Math.PI * 2));
+      const fasi = scale.map(() => rndFisso(0, Math.PI * 2));
       return Array.from({ length: n }, (_, x) =>
         Math.round(base - scale.reduce((s, k, i) => s + Math.sin(x / k + fasi[i]) * ampiezza / (i + 1), 0)));
     }
 
     function preparaFondale() {
-      fondale = document.createElement('canvas');
+      semina(SEME);
+      fondale = fondale || document.createElement('canvas');
       fondale.width = W;
       fondale.height = H;
       const f = fondale.getContext('2d');
@@ -271,8 +310,8 @@
       lontane.forEach((h, x) => f.fillRect(x, h, 1, suolo - h));
       f.fillStyle = '#ffb547';
       for (let i = 0; i < W / 40; i++) {
-        const x = Math.floor(rnd(0, W));
-        f.fillRect(x, lontane[x] + 3 + Math.floor(rnd(0, 6)), 1, 1);
+        const x = Math.floor(rndFisso(0, W));
+        f.fillRect(x, lontane[x] + 3 + Math.floor(rndFisso(0, 6)), 1, 1);
       }
       f.fillStyle = '#120c24';
       vicine.forEach((h, x) => f.fillRect(x, h, 1, suolo - h));
@@ -283,7 +322,7 @@
       f.fillStyle = '#54478a';
       f.fillRect(0, suolo, W, 1);
       f.fillStyle = '#2c2050';
-      for (let x = 0; x < W; x += 3) if (Math.random() < 0.5) f.fillRect(x, suolo - 1, 1, 1);
+      for (let x = 0; x < W; x += 3) if (casoFisso() < 0.5) f.fillRect(x, suolo - 1, 1, 1);
       f.fillStyle = '#140e26';
       f.fillRect(0, suolo + 4, W, H - suolo - 4);
       f.fillStyle = '#1d1538';
@@ -295,20 +334,25 @@
       return { x, y: Math.floor(rnd(6, suolo * 0.45)), w, vel: rnd(0.6, 1.6), alta: Math.random() < 0.5 };
     }
 
+    // stelle e nuvole hanno posizioni in frazioni dello schermo: a un resize si spostano
+    // in proporzione invece di rinascere a caso; se ne servono di più se ne aggiungono
+    let tutteStelle = [];
     function ridimensiona() {
-      W = Math.ceil(window.innerWidth / SCALA);
-      H = Math.ceil(window.innerHeight / SCALA);
+      const w = Math.ceil(window.innerWidth / SCALA);
+      const h = Math.ceil(window.innerHeight / SCALA);
+      if (w === W && h === H && fondale) return;
+      W = w; H = h;
       cv.width = W;
       cv.height = H;
       suolo = Math.floor(H * 0.86);
-      stelle = Array.from({ length: Math.floor((W * suolo) / 260) }, () => ({
-        x: Math.floor(rnd(0, W)),
-        y: Math.floor(rnd(0, suolo * 0.75)),
-        fase: rnd(0, 6.28),
-        vel: rnd(0.6, 2.2),
-        grande: Math.random() < 0.08,
-      }));
-      nuvole = Array.from({ length: Math.max(3, Math.floor(W / 110)) }, () => nuovaNuvola(rnd(-40, W)));
+      const nStelle = Math.floor((W * suolo) / 260);
+      while (tutteStelle.length < nStelle) {
+        tutteStelle.push({ fx: Math.random(), fy: Math.random() * 0.75, fase: rnd(0, 6.28), vel: rnd(0.6, 2.2), grande: Math.random() < 0.08 });
+      }
+      stelle = tutteStelle.slice(0, nStelle).map((st) => ({ ...st, x: Math.floor(st.fx * W), y: Math.floor(st.fy * suolo) }));
+      const nNuvole = Math.max(3, Math.floor(W / 110));
+      nuvole = nuvole.slice(0, nNuvole).map((n) => ({ ...n, y: Math.min(n.y, Math.floor(suolo * 0.45)) }));
+      while (nuvole.length < nNuvole) nuvole.push(nuovaNuvola(rnd(-40, W)));
       passanti = passanti.filter((p) => p.x < W);
       preparaFondale();
       disegna(performance.now());
@@ -470,7 +514,13 @@
 
     function avvia() {
       ridimensiona();
-      window.addEventListener('resize', ridimensiona);
+      // più eventi resize nello stesso fotogramma valgono uno solo
+      let inCoda = false;
+      window.addEventListener('resize', () => {
+        if (inCoda) return;
+        inCoda = true;
+        requestAnimationFrame(() => { inCoda = false; ridimensiona(); });
+      });
       for (let i = 0; i < 3; i++) {
         aggiungiPassante();
         passanti[passanti.length - 1].x = rnd(W * 0.1, W * 0.9);
@@ -484,14 +534,15 @@
 
   // ---------------- Audio 8-bit ----------------
   let audioCtx = null;
-  let audioAttivo = localStorage.getItem(CHIAVE_AUDIO) !== 'off';
+  let audioAttivo = memoria.leggi(CHIAVE_AUDIO) !== 'off';
   // chi aveva spento tutto il suono prima che esistesse il tasto della musica la trova spenta
-  let musicaAttiva = (localStorage.getItem(CHIAVE_MUSICA) || localStorage.getItem(CHIAVE_AUDIO)) !== 'off';
+  let musicaAttiva = (memoria.leggi(CHIAVE_MUSICA) || memoria.leggi(CHIAVE_AUDIO)) !== 'off';
 
   function bip(freq, inizio = 0, durata = 0.08, tipo = 'square', vol = 0.05) {
     if (!audioAttivo) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
       const t = audioCtx.currentTime + inizio;
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
@@ -543,8 +594,8 @@
     if (window.Musica) window.Musica.schermo(id); // musica di sottofondo (musica.js)
   }
 
-  const leggiRecord = (g) => Number(localStorage.getItem(CHIAVE_RECORD + g) || 0);
-  const partiteGiocate = () => Number(localStorage.getItem(CHIAVE_PARTITE) || 0);
+  const leggiRecord = (g) => Number(memoria.leggi(CHIAVE_RECORD + g) || 0);
+  const partiteGiocate = () => Number(memoria.leggi(CHIAVE_PARTITE) || 0);
 
   // ---------------- Stato ----------------
   const stato = {
@@ -587,14 +638,14 @@
 
   function cambiaAudio() {
     audioAttivo = !audioAttivo;
-    localStorage.setItem(CHIAVE_AUDIO, audioAttivo ? 'on' : 'off');
+    memoria.scrivi(CHIAVE_AUDIO, audioAttivo ? 'on' : 'off');
     aggiornaAudioBtn();
     SUONI.sposta();
   }
 
   function cambiaMusica() {
     musicaAttiva = !musicaAttiva;
-    localStorage.setItem(CHIAVE_MUSICA, musicaAttiva ? 'on' : 'off');
+    memoria.scrivi(CHIAVE_MUSICA, musicaAttiva ? 'on' : 'off');
     aggiornaAudioBtn();
     if (window.Musica) window.Musica.attiva(musicaAttiva);
   }
@@ -653,6 +704,7 @@
       slot.setAttribute('aria-label', descriviSlot(i));
       slot.addEventListener('click', () => piazza(i));
       slot.addEventListener('mouseenter', () => { stato.slotAttivo = i; evidenziaSlot(); });
+      slot.addEventListener('focus', () => { stato.slotAttivo = i; evidenziaSlot(); });
       el.fila.append(slot);
       if (i < stato.fila.length) {
         const c = stato.fila[i];
@@ -728,7 +780,7 @@
 
   function nuovaPartita(scelta) {
     stato.partita++;
-    localStorage.setItem(CHIAVE_PARTITE, String(partiteGiocate() + 1));
+    memoria.scrivi(CHIAVE_PARTITE, String(partiteGiocate() + 1));
     stato.scelta = scelta;
     const chiavi = Object.keys(GRANDEZZE);
     stato.g = scelta === 'casuale' ? chiavi[Math.floor(Math.random() * chiavi.length)] : scelta;
@@ -849,7 +901,7 @@
     disegnaFila({ carta: c, ok: giusto, testo: testoTimbro });
     const nuova = el.fila.querySelector('.etichetta.nuova');
     if (nuova) {
-      nuova.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      nuova.scrollIntoView({ block: 'nearest', behavior: fermo ? 'auto' : 'smooth' });
       if (testoPopup) mostraPopup(nuova, testoPopup);
     }
 
@@ -882,12 +934,12 @@
   const ETICHETTA_SPAZIO = 16; // px liberi minimi tra due etichette
 
   // "1 g", "10 km", "0,01 mm", "1 mln km/h", "1×10<sup>20</sup> t"
+  // separatore delle migliaia e dei decimali dipendono dalla lingua (1.000 / 0,01 oppure 1,000 / 0.01)
+  const SEP_MIGLIAIA = fmtIt(1000).replace(/\d/g, '');
+  const SEP_DECIMALE = fmtIt(0.5).replace(/\d/g, '');
   function etichettaTonda(testo) {
     const n = testo.split(' ')[0];
-    // separatore delle migliaia e dei decimali dipendono dalla lingua (1.000 / 0,01 oppure 1,000 / 0.01)
-    const migliaia = fmtIt(1000).replace(/\d/g, '');
-    const decimale = fmtIt(0.5).replace(/\d/g, '');
-    const n0 = n.split(migliaia).join('').replace(decimale, '.');
+    const n0 = (SEP_MIGLIAIA ? n.split(SEP_MIGLIAIA).join('') : n).replace(SEP_DECIMALE, '.');
     return /^10*$/.test(n0) || /^0\.0*1$/.test(n0) || /^1×10</.test(n);
   }
 
@@ -927,6 +979,7 @@
 
     box.append(testa, area, sintesi);
     const larg = area.clientWidth;
+    scalaLarg = box.clientWidth;
     // sprite a 34px, la loro misura vera: rimpiccioliti perderebbero righe del contorno
     const PIN_PASSO = 36;                   // px tra una corsia e l'altra
     const PIN_DISTANZA = larg < 500 ? 24 : 30; // px minimi tra due sprite sulla stessa corsia
@@ -946,10 +999,8 @@
         const val = fat * 10 ** k;
         const l = Math.log10(val);
         if (l < a || l > b) continue;
-        const lab = fmtMisura(g, val)
-          .replace(new RegExp(`^1 ${t('ore')}$`), t('unOra'))
-          .replace(new RegExp(`^24 ${t('ore')}$`), t('unGiorno'))
-          .replace(new RegExp(`^1 ${t('anni')}$`), t('unAnno'));
+        let lab = fmtMisura(g, val);
+        if (lab === `24 ${t('ore')}`) lab = t('unGiorno');
         if (etichettaTonda(lab)) tacche.push({ px: x(l), lab });
       }
     }
@@ -1030,7 +1081,7 @@
     stato.punti += bonus;
     const record = leggiRecord(stato.g);
     const nuovo = stato.punti > record;
-    if (nuovo) localStorage.setItem(CHIAVE_RECORD + stato.g, String(stato.punti));
+    if (nuovo) memoria.scrivi(CHIAVE_RECORD + stato.g, String(stato.punti));
     const info = GRANDEZZE[stato.g];
 
     el.fineTitolo.textContent = vinto ? t('filaCompleta') : t('viteFinite');
@@ -1103,16 +1154,26 @@
       stato.slotAttivo = Math.max(0, Math.min(max, stato.slotAttivo + (e.key === 'ArrowLeft' ? -1 : 1)));
       evidenziaSlot();
       const s = el.fila.querySelector('.slot.attivo');
-      if (s) s.scrollIntoView({ block: 'nearest' });
+      if (s) { s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'nearest' }); }
       SUONI.sposta();
     } else if (e.key === 'Enter' || e.key === ' ') {
+      // INVIO su un altro bottone (menu, musica…) deve premere quel bottone, non appendere la foto
+      const su = e.target.closest && e.target.closest('button, a, input, select');
+      if (su && !su.classList.contains('slot') && su.offsetParent !== null) return;
       e.preventDefault();
       piazza(stato.slotAttivo);
     }
   });
 
+  // la scala si ridisegna una volta per fotogramma, e solo se è cambiata la larghezza
+  let scalaInCoda = false, scalaLarg = 0;
   window.addEventListener('resize', () => {
-    if ($('schermo-fine').classList.contains('attivo')) disegnaScala(false);
+    if (scalaInCoda || !$('schermo-fine').classList.contains('attivo')) return;
+    scalaInCoda = true;
+    requestAnimationFrame(() => {
+      scalaInCoda = false;
+      if (el.fineScala.clientWidth !== scalaLarg) disegnaScala(false);
+    });
   });
 
   // le foto oscillano quando ci passa sopra il mouse, e finiscono l'oscillazione anche se il mouse esce
