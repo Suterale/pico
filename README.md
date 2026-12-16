@@ -19,6 +19,7 @@ I font sono nella cartella `fonts/`, quindi funziona anche senza connessione.
 | `data/oggetti.js` | il dataset principale (oggetti con misure in unità SI) e le funzioni per caricare gli altri file |
 | `data/frasi.js` | una frase simpatica per ogni carta (per id), mostrata nella scheda della collezione |
 | `data/extra/*.js` | altri oggetti divisi per tema (animali, spazio, geografia, quotidiano, veicoli e sport, tempo e natura, volumi/velocità/aree, temperatura/prezzo/popolazione, altre carte, date) |
+| `data/rarita.js` | rarità di ogni misura, generata da `scripts/rarita.py` (vedi "Rarità") |
 | `scripts/wikidata.py` | estrae candidati da Wikidata da rivedere a mano |
 | `scripts/date.py`, `scripts/date_wikitrivia.py` | candidati per la grandezza "data": da Wikidata o dalle query già scaricate di Wikitrivia → `data/candidati_data.json` |
 | `info.html` | pagina con regole, punteggio, fonti dei dati, privacy e crediti |
@@ -50,19 +51,30 @@ I font sono nella cartella `fonts/`, quindi funziona anche senza connessione.
 
 ## Collezione
 
-Dal menu, **Collezione** apre l'album con tutte le carte: si filtra per grandezza, si cerca
-per nome, si ordina per numero, nome o misura, e cliccando una carta si apre la scheda
-con tutte le sue misure (← → per sfogliare, Esc per chiudere).
+Dal menu, **Collezione** apre l'album, diviso in **set** come un gioco di carte collezionabili:
+un set per grandezza, e ogni misura è una carta (Giove nel set Peso e Giove nel set Tempo sono due carte),
+numerata dentro il set dalla misura più piccola (`001/103`). Si filtra per set, si cerca per nome,
+si ordina per numero, nome o rarità, e cliccando una carta si apre la scheda (← → per sfogliare, Esc per chiudere).
 
-All'inizio le carte sono sagome con nome `???`: una carta si sblocca quando la piazzi
-giusta in una partita (in qualunque modalità) e resta nella collezione, salvata in `localStorage`.
+All'inizio le carte sono sagome con nome `???` (numero e rarità si vedono): una carta si sblocca quando
+la piazzi giusta in una partita, tranne in relax, e resta nella collezione, salvata in `localStorage` (`pico-collezione`).
 
-- `window.Collezione.sblocca(id)` (chiamata da `piazza()` in `game.js`) restituisce `true` se la carta è nuova;
-- `Collezione.alSblocco(fn)` avvisa a ogni nuova carta, `Collezione.conteggio()` dà `{ sbloccate, totale }`;
+- `window.Collezione.sblocca(id, g, i)` (chiamata da `piazza()` in `game.js`) restituisce `true` se la carta è nuova;
+- `Collezione.alSblocco(fn)` avvisa a ogni nuova carta, `Collezione.conteggio(g)` dà `{ sbloccate, totale }` di un set o di tutto;
 - con `SBLOCCO_ATTIVO = false` in `collezione.js` tutte le carte tornano visibili.
 
-Le carte si identificano con l'`id` dell'oggetto: non cambiare gli id esistenti,
-o le carte già sbloccate andrebbero perse.
+Le carte si identificano con `id:grandezza` (`id:grandezza:i` per il secondo valore della stessa grandezza):
+non cambiare gli id esistenti, o le carte già sbloccate andrebbero perse.
+
+### Rarità
+
+Ogni carta ha una rarità (comune, non comune, rara, epica, leggendaria) che dice quanto è difficile piazzarla.
+Si calcola una volta per tutte: `scripts/rarita_voti.txt` ha un voto di difficoltà da 1 a 9 per ogni misura,
+`python3 scripts/rarita.py` li ordina dentro ogni set e assegna le quote (3% leggendarie, 8% epiche, 14% rare,
+25% non comuni) scrivendo `data/rarita.js`. A parità di voto decide la fama (`scripts/fama.py` →
+`data/fama_wikidata.json`, quante Wikipedia parlano della cosa). Per cambiare una rarità si cambia il voto e si rilancia.
+Nella partita infinita la rarità delle carte pescate sale con le carte indovinate e le rare valgono più punti.
+In partita la rarità di una carta non ancora sbloccata è nascosta: si svela, con un'animazione che cresce con la rarità, quando la carta è piazzata giusta (mai in relax).
 
 ## Aggiungere oggetti
 

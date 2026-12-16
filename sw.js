@@ -5,7 +5,7 @@
    Con una rete molto lenta, dopo ATTESA_RETE ms si usa la copia (se c'è) e la versione
    nuova si salva lo stesso per la volta dopo.
    Se cambi la lista PRECARICA, aumenta VERSIONE. */
-const VERSIONE = 'pico-v12';
+const VERSIONE = 'pico-v13';
 const ATTESA_RETE = 4000;
 
 const PRECARICA = [
@@ -39,6 +39,7 @@ const PRECARICA = [
   'data/extra/altre-carte.js',
   'data/extra/date.js',
   'data/unioni.js',
+  'data/rarita.js',
   'data/temi.js',
   'fonts/fonts.css',
   'fonts/press-start-2p-latin.woff2',

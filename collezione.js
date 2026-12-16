@@ -1,69 +1,104 @@
 'use strict';
 
 // =====================================================================
-// COLLEZIONE: tutte le carte del gioco, consultabili in un album.
+// COLLEZIONE: l'album delle carte, diviso in set come un gioco di carte collezionabili.
+//
+// Ogni MISURA è una carta: "Giove" nel set Peso e "Giove" nel set Tempo sono due carte
+// diverse, ognuna col suo numero e la sua rarità (data/rarita.js). C'è un set per grandezza
+// e dentro il set le carte sono numerate per misura (001 = la più piccola).
 //
 // Il file ha due parti separate:
 //  1. lo STATO DI SBLOCCO (quali carte il giocatore ha già ottenuto);
 //  2. lo SCHERMO della collezione, che chiede solo "questa carta è sbloccata?".
 //
-// Una carta si sblocca quando il giocatore la piazza giusta (game.js, piazza(), chiama
-// window.Collezione.sblocca(id), che restituisce true se la carta è nuova).
+// Nell'album la rarità si vede anche sulle carte bloccate; in partita invece si conosce solo
+// per le carte già sbloccate (Collezione.conosciuta, usata da game.js).
+// Una carta si sblocca quando il giocatore la piazza giusta, tranne in relax (game.js, piazza(),
+// chiama window.Collezione.sblocca(id, g, i), che restituisce true se la carta è nuova).
 // Con SBLOCCO_ATTIVO = false tutte le carte tornano visibili.
-// Le carte si identificano con l'id dell'oggetto (stabile), non con il numero N°
-// (che dipende dall'ordine dei file di dati).
+// Una carta si identifica con "id:grandezza" ("id:grandezza:i" per il valore i > 0 della stessa
+// grandezza, nell'ordine di window.valoriDi), non con il suo numero, che cambia se si aggiungono carte.
 // =====================================================================
 (function () {
-  const { GRANDEZZE, OGGETTI, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI } = window.InFila;
+  const { GRANDEZZE, OGGETTI, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI,
+    raritaDi, decoraRarita, SIMBOLI_RARITA } = window.InFila;
   const { t } = window.Lingua;
-  const perId = new Map(OGGETTI.map((o) => [o.id, o]));
+  const ordineGrandezze = Object.keys(GRANDEZZE);
+  const confronta = new Intl.Collator(window.Lingua.corrente).compare;
+
+  // ---------------- 0. Le carte, divise in set ----------------
+  const chiaveCarta = (id, g, i = 0) => `${id}:${g}${i ? ':' + i : ''}`;
+  const SET = {};         // grandezza -> carte del set, in ordine di numero
+  const tutte = [];       // tutte le carte, set dopo set
+  const perChiave = new Map();
+  const perOggetto = new Map(); // id -> tutte le carte di quell'oggetto
+  for (const g of ordineGrandezze) {
+    const carte = [];
+    for (const o of OGGETTI) {
+      window.valoriDi(o, g).forEach(({ v, nota }, i) => {
+        carte.push({ chiave: chiaveCarta(o.id, g, i), o, g, i, v, nota, r: raritaDi(o.id, g, i) });
+      });
+    }
+    carte.sort((a, b) => a.v - b.v || confronta(a.o.id, b.o.id) || a.i - b.i);
+    carte.forEach((c, k) => { c.num = k + 1; c.totale = carte.length; });
+    SET[g] = carte;
+    for (const c of carte) {
+      tutte.push(c);
+      perChiave.set(c.chiave, c);
+      if (!perOggetto.has(c.o.id)) perOggetto.set(c.o.id, []);
+      perOggetto.get(c.o.id).push(c);
+    }
+  }
+  const numeroCarta = (c) => `${String(c.num).padStart(3, '0')}/${String(c.totale).padStart(3, '0')}`;
 
   // ---------------- 1. Stato di sblocco ----------------
   const SBLOCCO_ATTIVO = true;
-  const CHIAVE_SBLOCCATE = 'pico-sbloccate';
+  const CHIAVE_SBLOCCATE = 'pico-collezione';
+  // con l'arrivo dei set e della rarità la collezione è ripartita da zero: la vecchia chiave
+  // (un id per oggetto) si cancella
+  const CHIAVE_VECCHIA = 'pico-sbloccate';
 
   const sbloccate = new Set(leggiSbloccate());
   const ascoltatori = [];
 
   function leggiSbloccate() {
+    try { localStorage.removeItem(CHIAVE_VECCHIA); } catch { /* archiviazione bloccata */ }
     try {
       const v = JSON.parse(localStorage.getItem(CHIAVE_SBLOCCATE) || '[]');
-      if (!Array.isArray(v)) return [];
-      // carte unite in un'altra (data/unioni.js): chi le aveva sbloccate ottiene la carta madre
-      const unite = window.CARTE_UNITE || {};
-      if (!v.some((id) => unite[id])) return v;
-      const nuove = [...new Set(v.map((id) => unite[id] || id))];
-      try { localStorage.setItem(CHIAVE_SBLOCCATE, JSON.stringify(nuove)); } catch { /* archiviazione bloccata */ }
-      return nuove;
+      return Array.isArray(v) ? v : [];
     } catch { return []; }
   }
   function salvaSbloccate() {
     try { localStorage.setItem(CHIAVE_SBLOCCATE, JSON.stringify([...sbloccate])); } catch { /* archiviazione bloccata */ }
   }
 
-  const sbloccata = (id) => !SBLOCCO_ATTIVO || sbloccate.has(id);
+  const sbloccata = (chiave) => !SBLOCCO_ATTIVO || sbloccate.has(chiave);
 
-  // aggiunge la carta alla collezione; true se prima non c'era
-  function sblocca(id) {
-    if (sbloccate.has(id) || !perId.has(id)) return false;
-    sbloccate.add(id);
+  // aggiunge alla collezione la carta del valore i della grandezza g dell'oggetto id; true se è nuova
+  function sblocca(id, g, i = 0) {
+    const chiave = chiaveCarta(id, g, i);
+    if (sbloccate.has(chiave) || !perChiave.has(chiave)) return false;
+    sbloccate.add(chiave);
     salvaSbloccate();
-    ascoltatori.forEach((fn) => fn(id));
+    ascoltatori.forEach((fn) => fn(perChiave.get(chiave)));
     return true;
   }
 
-  // fn(id) viene chiamata a ogni nuova carta sbloccata (es. per mostrare un avviso)
+  // fn(carta) viene chiamata a ogni nuova carta sbloccata (es. per mostrare un avviso)
   const alSblocco = (fn) => ascoltatori.push(fn);
 
-  function conteggio() {
-    const totale = OGGETTI.length;
-    return { sbloccate: SBLOCCO_ATTIVO ? OGGETTI.filter((o) => sbloccate.has(o.id)).length : totale, totale };
+  // carte sbloccate e totali, di un set (g) o di tutta la collezione
+  function conteggio(g = null) {
+    const carte = g ? SET[g] : tutte;
+    return { sbloccate: carte.filter((c) => sbloccata(c.chiave)).length, totale: carte.length };
   }
 
   // ---------------- 2. Schermo della collezione ----------------
+  // Per i test: con index.html?tutte-le-carte l'album mostra tutte le carte come sbloccate.
+  // Cambia solo la vista: non salva niente e non tocca la partita (le rarità da svelare restano da svelare).
+  const MOSTRA_TUTTE = new URLSearchParams(location.search).has('tutte-le-carte');
+  const visibile = (chiave) => MOSTRA_TUTTE || sbloccata(chiave);
   const BLOCCO_CARTE = 60; // carte disegnate per volta (gli sprite costano)
-  const numero = new Map(OGGETTI.map((o, i) => [o.id, String(i + 1).padStart(3, '0')]));
-  const ordineGrandezze = Object.keys(GRANDEZZE);
 
   const $ = (id) => document.getElementById(id);
   const el = {
@@ -77,37 +112,35 @@
   };
 
   const vista = {
-    g: null,          // grandezza filtrata (null = tutte)
+    g: null,          // set mostrato (null = tutti)
     testo: '',
     soloSbloccate: false, // interruttore "solo sbloccate" (non si salva: vale finché la pagina è aperta)
-    ordine: 'numero', // numero · nome · misura
-    elenco: [],       // oggetti dopo filtri e ordinamento
+    ordine: 'numero', // numero · nome · rarita
+    elenco: [],       // carte dopo filtri e ordinamento
     mostrate: 0,
     aperta: -1,       // indice in elenco della carta aperta nella scheda
   };
 
   const normalizza = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   // nomi già normalizzati per la ricerca (i nomi non cambiano dopo Lingua.applica())
-  // un solo Intl.Collator: localeCompare con la lingua ne crea uno a ogni confronto
-  const confronta = new Intl.Collator(window.Lingua.corrente).compare;
   const nomeCercabile = new Map(OGGETTI.map((o) => [o.id, normalizza(o.nome)]));
+  const nomeRarita = (r) => t(`rarita${r}`);
 
   function calcolaElenco() {
     const q = normalizza(vista.testo.trim());
-    let elenco = OGGETTI.filter((o) =>
-      (!vista.g || o.misure[vista.g] != null) &&
-      (!vista.soloSbloccate || sbloccata(o.id)) &&
+    let elenco = (vista.g ? SET[vista.g] : tutte).filter((c) =>
+      (!vista.soloSbloccate || visibile(c.chiave)) &&
       // il nome di una carta bloccata resta segreto: la ricerca non la trova
-      (!q || (sbloccata(o.id) && nomeCercabile.get(o.id).includes(q))));
+      (!q || (visibile(c.chiave) && nomeCercabile.get(c.o.id).includes(q))));
     if (vista.ordine === 'nome') {
-      elenco = elenco.slice().sort((a, b) => confronta(a.nome, b.nome));
-    } else if (vista.ordine === 'misura' && vista.g) {
-      elenco = elenco.slice().sort((a, b) => a.misure[vista.g] - b.misure[vista.g]);
+      elenco = elenco.slice().sort((a, b) => confronta(a.o.nome, b.o.nome));
+    } else if (vista.ordine === 'rarita') {
+      elenco = elenco.slice().sort((a, b) => b.r - a.r); // sort è stabile: dentro una rarità resta l'ordine dei set
     }
     vista.elenco = elenco;
   }
 
-  // --- Filtri ---
+  // --- Filtri: un bottone per set, col conteggio ---
   function disegnaFiltri() {
     el.filtri.innerHTML = '';
     const voci = [[null, { nome: t('tutte'), colore: 'var(--lilla)', icona: '📒' }], ...Object.entries(GRANDEZZE)];
@@ -120,67 +153,88 @@
       const cv = document.createElement('canvas');
       cv.className = 'sprite';
       disegnaSprite(cv, info.icona);
-      b.append(cv, document.createTextNode(info.nome));
+      const { sbloccate: s, totale } = conteggio(g);
+      const conta = document.createElement('small');
+      conta.className = 'conta-set';
+      conta.textContent = `${s}/${totale}`;
+      b.append(cv, document.createTextNode(info.nome), conta);
       b.addEventListener('click', () => {
         vista.g = g;
-        if (!g && vista.ordine === 'misura') vista.ordine = 'numero';
         SUONI.sposta();
         aggiorna();
       });
       el.filtri.append(b);
     }
-    // ordinare per misura ha senso solo dentro una grandezza
-    const opzMisura = el.ordina.querySelector('option[value="misura"]');
-    opzMisura.disabled = !vista.g;
-    opzMisura.textContent = vista.g ? t('ordinaMisura', GRANDEZZE[vista.g].nome) : t('ordinaMisuraNo');
     el.ordina.value = vista.ordine;
   }
 
   // --- Carte ---
-  function elementoCarta(o, indice) {
+  // la foto: sprite più gli strati degli effetti (olografia e riflesso, sezione "Rarità" di style.css)
+  function fotoCarta(c) {
+    const box = document.createElement('div');
+    box.className = 'foto-box';
+    const cv = document.createElement('canvas');
+    cv.className = 'sprite';
+    disegnaSprite(cv, c.o.emoji);
+    box.append(cv);
+    for (const classe of ['olo', 'riflesso']) {
+      const e = document.createElement('i');
+      e.className = classe;
+      e.setAttribute('aria-hidden', 'true');
+      box.append(e);
+    }
+    return box;
+  }
+
+  // gemma della rarità (si vede anche sulle carte bloccate: nell'album sai cosa ti manca)
+  function gemmaRarita(c) {
+    const gemma = document.createElement('span');
+    gemma.className = `gemma-piede rarita-${c.r}`;
+    gemma.textContent = SIMBOLI_RARITA[c.r];
+    gemma.title = nomeRarita(c.r);
+    return gemma;
+  }
+
+  // piede da carta collezionabile: simbolo del set · numero nel set · gemma della rarità
+  function piedeCarta(c) {
+    const piede = document.createElement('div');
+    piede.className = 'piede-set';
+    const icona = document.createElement('canvas');
+    icona.className = 'sprite';
+    disegnaSprite(icona, GRANDEZZE[c.g].icona);
+    const num = document.createElement('span');
+    num.textContent = numeroCarta(c);
+    piede.append(icona, num, gemmaRarita(c));
+    return piede;
+  }
+
+  function elementoCarta(c, indice) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'etichetta carta-collezione';
-    b.style.setProperty('--rot', rotazione(o.id));
-    b.style.setProperty('--c', vista.g ? GRANDEZZE[vista.g].colore : 'var(--lilla)');
-    const aperta = sbloccata(o.id);
+    b.style.setProperty('--rot', rotazione(c.chiave));
+    b.style.setProperty('--c', GRANDEZZE[c.g].colore);
+    const aperta = visibile(c.chiave);
     b.classList.toggle('bloccata', !aperta);
 
-    const cv = document.createElement('canvas');
-    cv.className = 'sprite';
-    disegnaSprite(cv, o.emoji);
-    const num = document.createElement('div');
-    num.className = 'numero-carta';
-    num.textContent = `N° ${numero.get(o.id)}`;
     const nome = document.createElement('div');
     nome.className = 'nome';
-    nome.textContent = aperta ? o.nome : '???';
-    b.append(cv, num, nome);
-
-    const piede = document.createElement('div');
-    piede.className = 'valore';
-    if (aperta && vista.g) {
-      // filtrando per grandezza si vede subito la misura
-      const t = document.createElement('span');
-      t.className = 'timbro-valore';
-      t.innerHTML = htmlMisura(vista.g, o.misure[vista.g]);
-      piede.append(t);
-      adattaMisura(t);
-    } else {
-      // altrimenti, un pallino per ogni grandezza che la carta possiede
-      const pallini = document.createElement('span');
-      pallini.className = 'pallini';
-      for (const g of ordineGrandezze) {
-        if (o.misure[g] == null) continue;
-        const p = document.createElement('i');
-        p.style.background = GRANDEZZE[g].colore;
-        p.title = GRANDEZZE[g].nome;
-        pallini.append(p);
-      }
-      piede.append(pallini);
+    nome.textContent = aperta ? c.o.nome : '???';
+    const valore = document.createElement('div');
+    valore.className = 'valore';
+    b.append(fotoCarta(c), nome, valore, piedeCarta(c));
+    if (aperta) {
+      if (c.nota && window.valoriDi(c.o, c.g).length > 1) b.title = c.nota;
+      const timbro = document.createElement('span');
+      timbro.className = 'timbro-valore';
+      timbro.innerHTML = htmlMisura(c.g, c.v);
+      valore.append(timbro);
+      adattaMisura(timbro);
     }
-    b.append(piede);
-    b.setAttribute('aria-label', aperta ? t('ariaCarta', o.nome, numero.get(o.id)) : t('ariaBloccata', numero.get(o.id)));
+    decoraRarita(b, c.r, false); // la gemma qui sta nel piede
+    b.setAttribute('aria-label', aperta
+      ? t('ariaCarta', c.o.nome, numeroCarta(c), GRANDEZZE[c.g].nome, nomeRarita(c.r))
+      : t('ariaBloccata', numeroCarta(c), GRANDEZZE[c.g].nome, nomeRarita(c.r)));
     b.addEventListener('click', () => apriScheda(indice));
     return b;
   }
@@ -209,12 +263,13 @@
   }
 
   function aggiornaConteggi() {
-    const { sbloccate: s, totale } = conteggio();
+    const { sbloccate: s, totale } = conteggio(vista.g);
     el.conteggio.textContent = `${s} / ${totale}`;
-    el.conteggioMenu.textContent = t('conteggioMenu', s, totale);
+    const tot = conteggio();
+    el.conteggioMenu.textContent = t('conteggioMenu', tot.sbloccate, tot.totale);
   }
 
-  // le carte successive si disegnano quando il bottone "mostra altre" entra nello schermo
+  // le carte successive si disegnano da sole quando ci si avvicina al fondo
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((voci) => {
       if (voci.some((v) => v.isIntersecting) && !el.altre.hidden) mostraAltre();
@@ -222,23 +277,52 @@
   }
 
   // --- Scheda di dettaglio ---
+  function rigaMisura(c, mostraValore) {
+    const info = GRANDEZZE[c.g];
+    const riga = document.createElement('div');
+    riga.style.setProperty('--c', info.colore);
+    const dt = document.createElement('dt');
+    const icona = document.createElement('canvas');
+    icona.className = 'sprite';
+    disegnaSprite(icona, info.icona);
+    dt.append(icona, document.createTextNode(info.nome), gemmaRarita(c));
+    const dd = document.createElement('dd');
+    const timbro = document.createElement('span');
+    timbro.className = 'timbro-valore' + (mostraValore ? '' : ' nascosto');
+    timbro.innerHTML = mostraValore ? htmlMisura(c.g, c.v) : '???';
+    dd.append(timbro);
+    if (c.nota && mostraValore) {
+      const s = document.createElement('small');
+      s.textContent = c.nota;
+      dd.append(s);
+    }
+    riga.append(dt, dd);
+    return riga;
+  }
+
   function apriScheda(indice) {
     vista.aperta = indice;
-    const o = vista.elenco[indice];
-    const aperta = sbloccata(o.id);
+    const c = vista.elenco[indice];
+    const aperta = visibile(c.chiave);
     el.schedaCorpo.innerHTML = '';
     el.schedaCorpo.scrollTop = 0;
 
     const cv = document.createElement('canvas');
     cv.className = 'sprite scheda-sprite' + (aperta ? '' : ' bloccata');
-    disegnaSprite(cv, o.emoji);
+    cv.style.setProperty('--c', GRANDEZZE[c.g].colore);
+    disegnaSprite(cv, c.o.emoji);
     const testa = document.createElement('div');
     testa.className = 'scheda-testa';
-    testa.innerHTML = `<span class="numero-carta">N° ${numero.get(o.id)}</span>`;
+    const num = document.createElement('span');
+    num.className = 'numero-carta';
+    num.textContent = `${GRANDEZZE[c.g].nome} · ${numeroCarta(c)}`;
     const h = document.createElement('h2');
     h.id = 'scheda-titolo';
-    h.textContent = aperta ? o.nome : '???';
-    testa.append(h);
+    h.textContent = aperta ? c.o.nome : '???';
+    const targa = document.createElement('span');
+    targa.className = `targa-rarita rarita-${c.r}`;
+    targa.textContent = `${SIMBOLI_RARITA[c.r]} ${nomeRarita(c.r).toUpperCase()}`;
+    testa.append(num, h, targa);
     el.schedaCorpo.append(cv, testa);
 
     if (!aperta) {
@@ -247,7 +331,7 @@
       p.textContent = t('cartaBloccata');
       el.schedaCorpo.append(p);
     } else {
-      const frase = window.FRASI && window.FRASI[o.id];
+      const frase = window.FRASI && window.FRASI[c.o.id];
       if (frase) {
         const p = document.createElement('p');
         p.className = 'scheda-frase';
@@ -256,32 +340,15 @@
       }
       const lista = document.createElement('dl');
       lista.className = 'scheda-misure';
-      for (const g of ordineGrandezze) {
-        const valori = window.valoriDi(o, g);
-        if (!valori.length) continue;
-        const info = GRANDEZZE[g];
-        const riga = document.createElement('div');
-        riga.style.setProperty('--c', info.colore);
-        const dt = document.createElement('dt');
-        const icona = document.createElement('canvas');
-        icona.className = 'sprite';
-        disegnaSprite(icona, info.icona);
-        dt.append(icona, document.createTextNode(info.nome));
-        const dd = document.createElement('dd');
-        // più valori della stessa grandezza (es. i due tempi di Giove): uno sotto l'altro, ognuno con la sua nota
-        for (const { v, nota } of valori) {
-          const timbro = document.createElement('span');
-          timbro.className = 'timbro-valore';
-          timbro.innerHTML = htmlMisura(g, v);
-          dd.append(timbro);
-          if (nota) {
-            const s = document.createElement('small');
-            s.textContent = nota;
-            dd.append(s);
-          }
-        }
-        riga.append(dt, dd);
-        lista.append(riga);
+      lista.append(rigaMisura(c, true));
+      // le altre carte della stessa cosa, negli altri set: il valore si vede solo se sbloccate
+      const altre = perOggetto.get(c.o.id).filter((x) => x !== c);
+      if (altre.length) {
+        const titolo = document.createElement('p');
+        titolo.className = 'scheda-altre';
+        titolo.textContent = t('altreCarte');
+        lista.append(titolo);
+        for (const x of altre) lista.append(rigaMisura(x, visibile(x.chiave)));
       }
       el.schedaCorpo.append(lista);
     }
@@ -343,5 +410,8 @@
   alSblocco(aggiornaConteggi);
   aggiornaConteggi();
 
-  window.Collezione = { sblocca, sbloccata, conteggio, alSblocco, apri, SBLOCCO_ATTIVO };
+  // la carta (valore i della grandezza g dell'oggetto id) è già nella collezione?
+  const conosciuta = (id, g, i = 0) => sbloccata(chiaveCarta(id, g, i));
+
+  window.Collezione = { sblocca, sbloccata, conosciuta, conteggio, alSblocco, apri, SBLOCCO_ATTIVO };
 })();

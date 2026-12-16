@@ -1,0 +1,7578 @@
+{
+ "formica": {
+  "nome": "Formica",
+  "titolo": "Formicidae",
+  "qid": "Q7386",
+  "disambigua": false,
+  "sitelinks": 238
+ },
+ "riso": {
+  "nome": "Chicco di riso",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ape": {
+  "nome": "Ape",
+  "titolo": "Apis",
+  "qid": "Q102857",
+  "disambigua": false,
+  "sitelinks": 104
+ },
+ "farfalla": {
+  "nome": "Farfalla",
+  "titolo": "Farfalla",
+  "qid": "Q11946202",
+  "disambigua": false,
+  "sitelinks": 160
+ },
+ "graffetta": {
+  "nome": "Graffetta",
+  "titolo": "Graffetta",
+  "qid": "Q8353",
+  "disambigua": false,
+  "sitelinks": 52
+ },
+ "moneta": {
+  "nome": "Moneta da 1 €",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "matita": {
+  "nome": "Matita",
+  "titolo": "Matita",
+  "qid": "Q14674",
+  "disambigua": false,
+  "sitelinks": 153
+ },
+ "francobollo": {
+  "nome": "Francobollo",
+  "titolo": "Francobollo",
+  "qid": "Q37930",
+  "disambigua": false,
+  "sitelinks": 111
+ },
+ "carta-credito": {
+  "nome": "Carta di credito",
+  "titolo": "Carta di credito",
+  "qid": "Q161380",
+  "disambigua": false,
+  "sitelinks": 97
+ },
+ "a4": {
+  "nome": "Foglio A4",
+  "titolo": "Formato carta",
+  "qid": "Q205299",
+  "disambigua": false,
+  "sitelinks": 49
+ },
+ "smartphone": {
+  "nome": "Smartphone",
+  "titolo": "Smartphone",
+  "qid": "Q22645",
+  "disambigua": false,
+  "sitelinks": 133
+ },
+ "goccia": {
+  "nome": "Goccia d'acqua",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cucchiaino": {
+  "nome": "Cucchiaino",
+  "titolo": "Cucchiaio",
+  "qid": "Q81895",
+  "disambigua": false,
+  "sitelinks": 152
+ },
+ "espresso": {
+  "nome": "Tazzina di espresso",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lattina": {
+  "nome": "Lattina",
+  "titolo": "Lattina",
+  "qid": "Q2846150",
+  "disambigua": false,
+  "sitelinks": 49
+ },
+ "bottiglia": {
+  "nome": "Bottiglia d'acqua",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "virus": {
+  "nome": "Coronavirus",
+  "titolo": "Orthocoronavirinae",
+  "qid": "Q57751738",
+  "disambigua": false,
+  "sitelinks": 131
+ },
+ "batterio": {
+  "nome": "Batterio (E. coli)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sabbia": {
+  "nome": "Granello di sabbia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "zanzara": {
+  "nome": "Zanzara",
+  "titolo": "Culicidae",
+  "qid": "Q7367",
+  "disambigua": false,
+  "sitelinks": 199
+ },
+ "dado": {
+  "nome": "Dado da gioco",
+  "titolo": "Dado (gioco)",
+  "qid": "Q45089",
+  "disambigua": false,
+  "sitelinks": 95
+ },
+ "chiave": {
+  "nome": "Chiave di casa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "penna": {
+  "nome": "Penna a sfera",
+  "titolo": "Penna a sfera",
+  "qid": "Q160137",
+  "disambigua": false,
+  "sitelinks": 84
+ },
+ "banconota": {
+  "nome": "Banconota da 10 €",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "libro": {
+  "nome": "Libro",
+  "titolo": "Libro",
+  "qid": "Q571",
+  "disambigua": false,
+  "sitelinks": 283
+ },
+ "bicchiere": {
+  "nome": "Bicchiere",
+  "titolo": "Bicchiere",
+  "qid": "Q21167379",
+  "disambigua": false,
+  "sitelinks": 54
+ },
+ "vino": {
+  "nome": "Bottiglia di vino",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "zaino": {
+  "nome": "Zaino da scuola",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tv": {
+  "nome": "Televisore da 55\"",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "banana": {
+  "nome": "Banana",
+  "titolo": "Banana",
+  "qid": "Q503",
+  "disambigua": false,
+  "sitelinks": 229
+ },
+ "mela": {
+  "nome": "Mela",
+  "titolo": "Mela",
+  "qid": "Q89",
+  "disambigua": false,
+  "sitelinks": 242
+ },
+ "uovo": {
+  "nome": "Uovo",
+  "titolo": "Uovo",
+  "qid": "Q232663",
+  "disambigua": true,
+  "sitelinks": 23
+ },
+ "anguria": {
+  "nome": "Anguria",
+  "titolo": "Citrullus lanatus",
+  "qid": "Q17507129",
+  "disambigua": false,
+  "sitelinks": 179
+ },
+ "pizza": {
+  "nome": "Pizza",
+  "titolo": "Pizza",
+  "qid": "Q177",
+  "disambigua": false,
+  "sitelinks": 168
+ },
+ "pasta": {
+  "nome": "Pasta",
+  "titolo": "Pasta",
+  "qid": "Q178",
+  "disambigua": false,
+  "sitelinks": 110
+ },
+ "ciliegia": {
+  "nome": "Ciliegia",
+  "titolo": "Ciliegia",
+  "qid": "Q196",
+  "disambigua": false,
+  "sitelinks": 101
+ },
+ "fragola": {
+  "nome": "Fragola",
+  "titolo": "Fragola",
+  "qid": "Q14458220",
+  "disambigua": false,
+  "sitelinks": 18
+ },
+ "carota": {
+  "nome": "Carota",
+  "titolo": "Daucus carota",
+  "qid": "Q30056",
+  "disambigua": false,
+  "sitelinks": 90
+ },
+ "baguette": {
+  "nome": "Baguette",
+  "titolo": "Baguette",
+  "qid": "Q208172",
+  "disambigua": false,
+  "sitelinks": 65
+ },
+ "ananas": {
+  "nome": "Ananas",
+  "titolo": "Ananas",
+  "qid": "Q147316",
+  "disambigua": false,
+  "sitelinks": 61
+ },
+ "parmigiano": {
+  "nome": "Forma di Parmigiano",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "zucca": {
+  "nome": "Zucca da record",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "persona": {
+  "nome": "Persona",
+  "titolo": "Persona",
+  "qid": "Q249140",
+  "disambigua": true,
+  "sitelinks": 24
+ },
+ "polmoni": {
+  "nome": "Polmoni",
+  "titolo": "Polmone",
+  "qid": "Q7886",
+  "disambigua": false,
+  "sitelinks": 188
+ },
+ "capelli": {
+  "nome": "Capello",
+  "titolo": "Capelli",
+  "qid": "Q336128",
+  "disambigua": false,
+  "sitelinks": 50
+ },
+ "unghie": {
+  "nome": "Unghie",
+  "titolo": "Unghia",
+  "qid": "Q36864",
+  "disambigua": false,
+  "sitelinks": 140
+ },
+ "ciglia": {
+  "nome": "Battito di ciglia",
+  "titolo": "Battito di ciglia",
+  "qid": "Q21186500",
+  "disambigua": false,
+  "sitelinks": 3
+ },
+ "cuore": {
+  "nome": "Battito del cuore",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "gestazione": {
+  "nome": "Gravidanza",
+  "titolo": "Gravidanza",
+  "qid": "Q11995",
+  "disambigua": false,
+  "sitelinks": 191
+ },
+ "bolt": {
+  "nome": "Usain Bolt",
+  "titolo": "Usain Bolt",
+  "qid": "Q1189",
+  "disambigua": false,
+  "sitelinks": 137
+ },
+ "maratona": {
+  "nome": "Maratona",
+  "titolo": "Maratona",
+  "qid": "Q3845304",
+  "disambigua": true,
+  "sitelinks": 1
+ },
+ "neonato": {
+  "nome": "Neonato",
+  "titolo": "Neonato",
+  "qid": "Q576104",
+  "disambigua": false,
+  "sitelinks": 45
+ },
+ "cervello": {
+  "nome": "Cervello",
+  "titolo": "Cervello",
+  "qid": "Q1073",
+  "disambigua": false,
+  "sitelinks": 227
+ },
+ "sangue": {
+  "nome": "Sangue",
+  "titolo": "Sangue",
+  "qid": "Q7873",
+  "disambigua": false,
+  "sitelinks": 243
+ },
+ "dna": {
+  "nome": "DNA di una cellula",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sbadiglio": {
+  "nome": "Sbadiglio",
+  "titolo": "Sbadiglio",
+  "qid": "Q182180",
+  "disambigua": false,
+  "sitelinks": 90
+ },
+ "doccia": {
+  "nome": "Doccia",
+  "titolo": "Doccia",
+  "qid": "Q7863",
+  "disambigua": false,
+  "sitelinks": 64
+ },
+ "sonno": {
+  "nome": "Notte di sonno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "laurea": {
+  "nome": "Laurea triennale",
+  "titolo": "Laurea",
+  "qid": "Q1054679",
+  "disambigua": false,
+  "sitelinks": 6
+ },
+ "lumaca": {
+  "nome": "Lumaca",
+  "titolo": "Lumaca",
+  "qid": "Q1953597",
+  "disambigua": false,
+  "sitelinks": 72
+ },
+ "tartaruga": {
+  "nome": "Tartaruga gigante",
+  "titolo": "Tartaruga gigante",
+  "qid": "Q124799792",
+  "disambigua": true,
+  "sitelinks": 1
+ },
+ "gatto": {
+  "nome": "Gatto",
+  "titolo": "Felis silvestris catus",
+  "qid": "Q146",
+  "disambigua": false,
+  "sitelinks": 321
+ },
+ "falco": {
+  "nome": "Falco pellegrino",
+  "titolo": "Falco peregrinus",
+  "qid": "Q30535",
+  "disambigua": false,
+  "sitelinks": 109
+ },
+ "ghepardo": {
+  "nome": "Ghepardo",
+  "titolo": "Acinonyx jubatus",
+  "qid": "Q23907",
+  "disambigua": false,
+  "sitelinks": 151
+ },
+ "cavallo": {
+  "nome": "Cavallo",
+  "titolo": "Equus ferus caballus",
+  "qid": "Q726",
+  "disambigua": false,
+  "sitelinks": 285
+ },
+ "mucca": {
+  "nome": "Mucca",
+  "titolo": "Bos taurus",
+  "qid": "Q830",
+  "disambigua": false,
+  "sitelinks": 260
+ },
+ "giraffa": {
+  "nome": "Giraffa",
+  "titolo": "Giraffa",
+  "qid": "Q862089",
+  "disambigua": false,
+  "sitelinks": 122
+ },
+ "elefante": {
+  "nome": "Elefante africano",
+  "titolo": "Loxodonta",
+  "qid": "Q185038",
+  "disambigua": false,
+  "sitelinks": 77
+ },
+ "trex": {
+  "nome": "Tirannosauro",
+  "titolo": "Tyrannosaurus",
+  "qid": "Q14332",
+  "disambigua": false,
+  "sitelinks": 108
+ },
+ "balena": {
+  "nome": "Balena blu",
+  "titolo": "Balaenoptera musculus",
+  "qid": "Q42196",
+  "disambigua": false,
+  "sitelinks": 111
+ },
+ "mosca": {
+  "nome": "Mosca",
+  "titolo": "Mosca",
+  "qid": "Q454617",
+  "disambigua": true,
+  "sitelinks": 12
+ },
+ "topo": {
+  "nome": "Topo",
+  "titolo": "Mus musculus",
+  "qid": "Q83310",
+  "disambigua": false,
+  "sitelinks": 121
+ },
+ "passero": {
+  "nome": "Passero",
+  "titolo": "Passer domesticus",
+  "qid": "Q14683",
+  "disambigua": false,
+  "sitelinks": 142
+ },
+ "bradipo": {
+  "nome": "Bradipo",
+  "titolo": "Bradypus",
+  "qid": "Q185167",
+  "disambigua": false,
+  "sitelinks": 36
+ },
+ "koala": {
+  "nome": "Koala",
+  "titolo": "Phascolarctos cinereus",
+  "qid": "Q36101",
+  "disambigua": false,
+  "sitelinks": 129
+ },
+ "pinguino": {
+  "nome": "Pinguino imperatore",
+  "titolo": "Aptenodytes forsteri",
+  "qid": "Q161829",
+  "disambigua": false,
+  "sitelinks": 82
+ },
+ "lepre": {
+  "nome": "Lepre",
+  "titolo": "Lepus",
+  "qid": "Q46076",
+  "disambigua": false,
+  "sitelinks": 142
+ },
+ "cane": {
+  "nome": "Labrador",
+  "titolo": "Labrador",
+  "qid": "Q230640",
+  "disambigua": true,
+  "sitelinks": 41
+ },
+ "leone": {
+  "nome": "Leone",
+  "titolo": "Panthera leo",
+  "qid": "Q140",
+  "disambigua": false,
+  "sitelinks": 274
+ },
+ "gorilla": {
+  "nome": "Gorilla",
+  "titolo": "Gorilla",
+  "qid": "Q36611",
+  "disambigua": false,
+  "sitelinks": 134
+ },
+ "delfino": {
+  "nome": "Delfino",
+  "titolo": "Delfino",
+  "qid": "Q7369",
+  "disambigua": false,
+  "sitelinks": 131
+ },
+ "orso-polare": {
+  "nome": "Orso polare",
+  "titolo": "Ursus maritimus",
+  "qid": "Q33609",
+  "disambigua": false,
+  "sitelinks": 159
+ },
+ "squalo": {
+  "nome": "Squalo bianco",
+  "titolo": "Carcharodon carcharias",
+  "qid": "Q129026",
+  "disambigua": false,
+  "sitelinks": 107
+ },
+ "ippopotamo": {
+  "nome": "Ippopotamo",
+  "titolo": "Hippopotamus amphibius",
+  "qid": "Q34505",
+  "disambigua": false,
+  "sitelinks": 150
+ },
+ "coccodrillo": {
+  "nome": "Coccodrillo marino",
+  "titolo": "Crocodylus porosus",
+  "qid": "Q182599",
+  "disambigua": false,
+  "sitelinks": 83
+ },
+ "pitone": {
+  "nome": "Pitone reticolato",
+  "titolo": "Malayopython reticulatus",
+  "qid": "Q216136",
+  "disambigua": false,
+  "sitelinks": 60
+ },
+ "argentinosauro": {
+  "nome": "Argentinosauro",
+  "titolo": "Argentinosaurus huinculensis",
+  "qid": "Q130859",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "mammut": {
+  "nome": "Mammut",
+  "titolo": "Mammuthus",
+  "qid": "Q36715",
+  "disambigua": false,
+  "sitelinks": 123
+ },
+ "mattone": {
+  "nome": "Mattone",
+  "titolo": "Mattone",
+  "qid": "Q40089",
+  "disambigua": false,
+  "sitelinks": 137
+ },
+ "pallone": {
+  "nome": "Pallone da calcio",
+  "titolo": "Pallone da calcio",
+  "qid": "Q12252328",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "secchio": {
+  "nome": "Secchio",
+  "titolo": "Secchio",
+  "qid": "Q47107",
+  "disambigua": false,
+  "sitelinks": 117
+ },
+ "vasca": {
+  "nome": "Vasca da bagno",
+  "titolo": "Vasca da bagno",
+  "qid": "Q152095",
+  "disambigua": false,
+  "sitelinks": 77
+ },
+ "letto": {
+  "nome": "Letto matrimoniale",
+  "titolo": "Letto matrimoniale",
+  "qid": "Q3831182",
+  "disambigua": false,
+  "sitelinks": 10
+ },
+ "pianoforte": {
+  "nome": "Pianoforte a coda",
+  "titolo": "Pianoforte",
+  "qid": "Q5994",
+  "disambigua": false,
+  "sitelinks": 173
+ },
+ "bicicletta": {
+  "nome": "Bicicletta",
+  "titolo": "Bicicletta",
+  "qid": "Q11442",
+  "disambigua": false,
+  "sitelinks": 209
+ },
+ "auto": {
+  "nome": "Automobile",
+  "titolo": "Autovettura",
+  "qid": "Q1420",
+  "disambigua": false,
+  "sitelinks": 247
+ },
+ "autobus": {
+  "nome": "Autobus",
+  "titolo": "Autobus",
+  "qid": "Q5638",
+  "disambigua": false,
+  "sitelinks": 158
+ },
+ "container": {
+  "nome": "Container",
+  "titolo": "Container",
+  "qid": "Q187956",
+  "disambigua": false,
+  "sitelinks": 62
+ },
+ "mongolfiera": {
+  "nome": "Mongolfiera",
+  "titolo": "Mongolfiera",
+  "qid": "Q1551574",
+  "disambigua": false,
+  "sitelinks": 58
+ },
+ "frecciarossa": {
+  "nome": "Frecciarossa",
+  "titolo": "Frecciarossa",
+  "qid": "Q3086760",
+  "disambigua": false,
+  "sitelinks": 15
+ },
+ "boeing": {
+  "nome": "Boeing 747",
+  "titolo": "Boeing 747",
+  "qid": "Q179",
+  "disambigua": false,
+  "sitelinks": 89
+ },
+ "volo-ny": {
+  "nome": "Volo Roma–New York",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "titanic": {
+  "nome": "Titanic",
+  "titolo": "RMS Titanic",
+  "qid": "Q25173",
+  "disambigua": false,
+  "sitelinks": 160
+ },
+ "iss": {
+  "nome": "Stazione Spaziale",
+  "titolo": "Stazione spaziale",
+  "qid": "Q25956",
+  "disambigua": false,
+  "sitelinks": 92
+ },
+ "skateboard": {
+  "nome": "Skateboard",
+  "titolo": "Skateboard",
+  "qid": "Q105525907",
+  "disambigua": true,
+  "sitelinks": 3
+ },
+ "barile": {
+  "nome": "Barile di petrolio",
+  "titolo": "Barile equivalente di petrolio",
+  "qid": "Q2337405",
+  "disambigua": false,
+  "sitelinks": 15
+ },
+ "stanza": {
+  "nome": "Camera da letto",
+  "titolo": "Camera da letto",
+  "qid": "Q193837",
+  "disambigua": false,
+  "sitelinks": 77
+ },
+ "parcheggio": {
+  "nome": "Posto auto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "moto": {
+  "nome": "Moto",
+  "titolo": "Moto",
+  "qid": "Q527891",
+  "disambigua": true,
+  "sitelinks": 15
+ },
+ "f1": {
+  "nome": "Formula 1",
+  "titolo": "Formula 1",
+  "qid": "Q1968",
+  "disambigua": false,
+  "sitelinks": 146
+ },
+ "camion": {
+  "nome": "Camion",
+  "titolo": "Autocarro",
+  "qid": "Q43193",
+  "disambigua": false,
+  "sitelinks": 115
+ },
+ "elicottero": {
+  "nome": "Elicottero",
+  "titolo": "Elicottero",
+  "qid": "Q34486",
+  "disambigua": false,
+  "sitelinks": 142
+ },
+ "paracadutista": {
+  "nome": "Paracadutista",
+  "titolo": "Paracadutista",
+  "qid": "Q6060450",
+  "disambigua": false,
+  "sitelinks": 5
+ },
+ "nave-crociera": {
+  "nome": "Nave da crociera",
+  "titolo": "Nave da crociera",
+  "qid": "Q39804",
+  "disambigua": false,
+  "sitelinks": 63
+ },
+ "voyager": {
+  "nome": "Sonda Voyager 1",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "campo-calcio": {
+  "nome": "Campo da calcio",
+  "titolo": "Campo da calcio",
+  "qid": "Q8524",
+  "disambigua": false,
+  "sitelinks": 54
+ },
+ "partita": {
+  "nome": "Partita di calcio",
+  "titolo": "Calcio (sport)",
+  "qid": "Q2736",
+  "disambigua": false,
+  "sitelinks": 296
+ },
+ "tennis": {
+  "nome": "Campo da tennis",
+  "titolo": "Campo da tennis",
+  "qid": "Q741118",
+  "disambigua": false,
+  "sitelinks": 45
+ },
+ "piscina": {
+  "nome": "Piscina olimpica",
+  "titolo": "Piscina olimpica",
+  "qid": "Q2084454",
+  "disambigua": false,
+  "sitelinks": 23
+ },
+ "canzone": {
+  "nome": "Canzone pop",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "film": {
+  "nome": "Film",
+  "titolo": "Film",
+  "qid": "Q11424",
+  "disambigua": false,
+  "sitelinks": 243
+ },
+ "pingpong": {
+  "nome": "Pallina da ping pong",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "golf": {
+  "nome": "Pallina da golf",
+  "titolo": "Palla da golf",
+  "qid": "Q919777",
+  "disambigua": false,
+  "sitelinks": 32
+ },
+ "baseball": {
+  "nome": "Palla da baseball",
+  "titolo": "Palla da baseball",
+  "qid": "Q791187",
+  "disambigua": false,
+  "sitelinks": 28
+ },
+ "bowling": {
+  "nome": "Palla da bowling",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "boxe": {
+  "nome": "Round di boxe",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pallavolo": {
+  "nome": "Rete da pallavolo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "basket": {
+  "nome": "Campo da basket",
+  "titolo": "Pallacanestro",
+  "qid": "Q5372",
+  "disambigua": false,
+  "sitelinks": 219
+ },
+ "olimpiadi": {
+  "nome": "Olimpiadi",
+  "titolo": "Giochi olimpici",
+  "qid": "Q5389",
+  "disambigua": false,
+  "sitelinks": 205
+ },
+ "appartamento": {
+  "nome": "Appartamento",
+  "titolo": "Appartamento",
+  "qid": "Q188507",
+  "disambigua": false,
+  "sitelinks": 81
+ },
+ "statua-liberta": {
+  "nome": "Statua della Libertà",
+  "titolo": "Statua della Libertà",
+  "qid": "Q9202",
+  "disambigua": false,
+  "sitelinks": 159
+ },
+ "colosseo": {
+  "nome": "Colosseo",
+  "titolo": "Colosseo",
+  "qid": "Q10285",
+  "disambigua": false,
+  "sitelinks": 148
+ },
+ "eiffel": {
+  "nome": "Torre Eiffel",
+  "titolo": "Torre Eiffel",
+  "qid": "Q243",
+  "disambigua": false,
+  "sitelinks": 193
+ },
+ "piramide": {
+  "nome": "Piramide di Cheope",
+  "titolo": "Piramide di Cheope",
+  "qid": "Q37200",
+  "disambigua": false,
+  "sitelinks": 127
+ },
+ "burj": {
+  "nome": "Burj Khalifa",
+  "titolo": "Burj Khalifa",
+  "qid": "Q12495",
+  "disambigua": false,
+  "sitelinks": 141
+ },
+ "everest": {
+  "nome": "Monte Everest",
+  "titolo": "Everest",
+  "qid": "Q513",
+  "disambigua": false,
+  "sitelinks": 238
+ },
+ "vaticano": {
+  "nome": "Città del Vaticano",
+  "titolo": "Città del Vaticano",
+  "qid": "Q237",
+  "disambigua": false,
+  "sitelinks": 345
+ },
+ "monaco": {
+  "nome": "Principato di Monaco",
+  "titolo": "Principato di Monaco",
+  "qid": "Q235",
+  "disambigua": false,
+  "sitelinks": 321
+ },
+ "central-park": {
+  "nome": "Central Park",
+  "titolo": "Central Park",
+  "qid": "Q160409",
+  "disambigua": false,
+  "sitelinks": 88
+ },
+ "roma": {
+  "nome": "Comune di Roma",
+  "titolo": "Storia di Roma",
+  "qid": "Q646206",
+  "disambigua": false,
+  "sitelinks": 38
+ },
+ "garda": {
+  "nome": "Lago di Garda",
+  "titolo": "Lago di Garda",
+  "qid": "Q6414",
+  "disambigua": false,
+  "sitelinks": 88
+ },
+ "sicilia": {
+  "nome": "Sicilia",
+  "titolo": "Sicilia",
+  "qid": "Q1460",
+  "disambigua": false,
+  "sitelinks": 195
+ },
+ "italia": {
+  "nome": "Italia",
+  "titolo": "Italia",
+  "qid": "Q38",
+  "disambigua": false,
+  "sitelinks": 408
+ },
+ "russia": {
+  "nome": "Russia",
+  "titolo": "Russia",
+  "qid": "Q159",
+  "disambigua": false,
+  "sitelinks": 421
+ },
+ "oceani": {
+  "nome": "Oceani",
+  "titolo": "Oceano",
+  "qid": "Q9430",
+  "disambigua": false,
+  "sitelinks": 263
+ },
+ "empire": {
+  "nome": "Empire State Building",
+  "titolo": "Empire State Building",
+  "qid": "Q9188",
+  "disambigua": false,
+  "sitelinks": 125
+ },
+ "golden-gate": {
+  "nome": "Golden Gate",
+  "titolo": "Golden Gate",
+  "qid": "Q220032",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "monte-bianco": {
+  "nome": "Monte Bianco",
+  "titolo": "Monte Bianco",
+  "qid": "Q583",
+  "disambigua": false,
+  "sitelinks": 128
+ },
+ "marianne": {
+  "nome": "Fossa delle Marianne",
+  "titolo": "Fossa delle Marianne",
+  "qid": "Q510",
+  "disambigua": false,
+  "sitelinks": 104
+ },
+ "po": {
+  "nome": "Fiume Po",
+  "titolo": "Po",
+  "qid": "Q643",
+  "disambigua": false,
+  "sitelinks": 109
+ },
+ "nilo": {
+  "nome": "Fiume Nilo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "muraglia": {
+  "nome": "Grande Muraglia",
+  "titolo": "Grande muraglia cinese",
+  "qid": "Q12501",
+  "disambigua": false,
+  "sitelinks": 197
+ },
+ "san-marino": {
+  "nome": "San Marino",
+  "titolo": "San Marino",
+  "qid": "Q238",
+  "disambigua": false,
+  "sitelinks": 313
+ },
+ "sardegna": {
+  "nome": "Sardegna",
+  "titolo": "Sardegna",
+  "qid": "Q1462",
+  "disambigua": false,
+  "sitelinks": 189
+ },
+ "baikal": {
+  "nome": "Lago Bajkal",
+  "titolo": "Lago Bajkal",
+  "qid": "Q5513",
+  "disambigua": false,
+  "sitelinks": 187
+ },
+ "mediterraneo": {
+  "nome": "Mar Mediterraneo",
+  "titolo": "Mar Mediterraneo",
+  "qid": "Q4918",
+  "disambigua": false,
+  "sitelinks": 276
+ },
+ "groenlandia": {
+  "nome": "Groenlandia",
+  "titolo": "Groenlandia",
+  "qid": "Q223",
+  "disambigua": false,
+  "sitelinks": 260
+ },
+ "amazzonia": {
+  "nome": "Foresta amazzonica",
+  "titolo": "Amazzonia",
+  "qid": "Q2841453",
+  "disambigua": false,
+  "sitelinks": 20
+ },
+ "australia": {
+  "nome": "Australia",
+  "titolo": "Australia",
+  "qid": "Q408",
+  "disambigua": false,
+  "sitelinks": 401
+ },
+ "sahara": {
+  "nome": "Deserto del Sahara",
+  "titolo": "Deserto del Sahara",
+  "qid": "Q6583",
+  "disambigua": false,
+  "sitelinks": 226
+ },
+ "antartide": {
+  "nome": "Antartide",
+  "titolo": "Antartide",
+  "qid": "Q51",
+  "disambigua": false,
+  "sitelinks": 318
+ },
+ "terra": {
+  "nome": "Terra",
+  "titolo": "Terra",
+  "qid": "Q2",
+  "disambigua": false,
+  "sitelinks": 370
+ },
+ "luna": {
+  "nome": "Luna",
+  "titolo": "Luna",
+  "qid": "Q405",
+  "disambigua": false,
+  "sitelinks": 360
+ },
+ "sole": {
+  "nome": "Sole",
+  "titolo": "Sole",
+  "qid": "Q525",
+  "disambigua": false,
+  "sitelinks": 363
+ },
+ "terra-luna": {
+  "nome": "Distanza Terra–Luna",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "luce": {
+  "nome": "Luce",
+  "titolo": "Luce",
+  "qid": "Q9128",
+  "disambigua": false,
+  "sitelinks": 230
+ },
+ "suono": {
+  "nome": "Suono",
+  "titolo": "Suono",
+  "qid": "Q11461",
+  "disambigua": false,
+  "sitelinks": 186
+ },
+ "deriva": {
+  "nome": "Deriva dei continenti",
+  "titolo": "Deriva dei continenti",
+  "qid": "Q178605",
+  "disambigua": false,
+  "sitelinks": 66
+ },
+ "universo": {
+  "nome": "Universo",
+  "titolo": "Universo",
+  "qid": "Q1",
+  "disambigua": false,
+  "sitelinks": 241
+ },
+ "dinosauri": {
+  "nome": "Estinzione dei dinosauri",
+  "titolo": "Estinzione di massa del Cretaceo-Paleogene",
+  "qid": "Q55811",
+  "disambigua": false,
+  "sitelinks": 66
+ },
+ "bambu": {
+  "nome": "Bambù",
+  "titolo": "Bambuseae",
+  "qid": "Q35922",
+  "disambigua": false,
+  "sitelinks": 90
+ },
+ "neve": {
+  "nome": "Fiocco di neve",
+  "titolo": "Fiocco di neve",
+  "qid": "Q550147",
+  "disambigua": false,
+  "sitelinks": 57
+ },
+ "pioggia": {
+  "nome": "Goccia di pioggia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tornado": {
+  "nome": "Tornado",
+  "titolo": "Tromba d'aria",
+  "qid": "Q8081",
+  "disambigua": false,
+  "sitelinks": 172
+ },
+ "nuvola": {
+  "nome": "Nuvola",
+  "titolo": "Nuvola",
+  "qid": "Q8074",
+  "disambigua": false,
+  "sitelinks": 235
+ },
+ "sequoia": {
+  "nome": "Sequoia più alta",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "carbonio14": {
+  "nome": "Carbonio-14",
+  "titolo": "Carbonio-14",
+  "qid": "Q840660",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "marte": {
+  "nome": "Marte",
+  "titolo": "Marte",
+  "qid": "Q295517",
+  "disambigua": true,
+  "sitelinks": 23
+ },
+ "giove": {
+  "nome": "Giove",
+  "titolo": "Giove",
+  "qid": "Q1256342",
+  "disambigua": true,
+  "sitelinks": 11
+ },
+ "saturno": {
+  "nome": "Saturno",
+  "titolo": "Saturno",
+  "qid": "Q372220",
+  "disambigua": true,
+  "sitelinks": 19
+ },
+ "halley": {
+  "nome": "Cometa di Halley",
+  "titolo": "Cometa di Halley",
+  "qid": "Q23054",
+  "disambigua": false,
+  "sitelinks": 104
+ },
+ "anno-luce": {
+  "nome": "Anno luce",
+  "titolo": "Anno luce",
+  "qid": "Q531",
+  "disambigua": false,
+  "sitelinks": 155
+ },
+ "proxima": {
+  "nome": "Proxima Centauri",
+  "titolo": "Proxima Centauri",
+  "qid": "Q14266",
+  "disambigua": false,
+  "sitelinks": 91
+ },
+ "via-lattea": {
+  "nome": "Via Lattea",
+  "titolo": "Via Lattea",
+  "qid": "Q321",
+  "disambigua": false,
+  "sitelinks": 212
+ },
+ "giorno": {
+  "nome": "Un giorno",
+  "titolo": "Un giorno",
+  "qid": "Q4003835",
+  "disambigua": true,
+  "sitelinks": 1
+ },
+ "anno": {
+  "nome": "Un anno",
+  "titolo": "Un anno",
+  "qid": "Q4003665",
+  "disambigua": false,
+  "sitelinks": 1
+ },
+ "impero": {
+  "nome": "Impero romano d'Occidente",
+  "titolo": "Impero romano d'Occidente",
+  "qid": "Q42834",
+  "disambigua": false,
+  "sitelinks": 98
+ },
+ "ora": {
+  "nome": "Un'ora",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "settimana": {
+  "nome": "Una settimana",
+  "titolo": "Una settimana",
+  "qid": "Q966597",
+  "disambigua": false,
+  "sitelinks": 24
+ },
+ "apollo11": {
+  "nome": "Missione Apollo 11",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "colombo": {
+  "nome": "Primo viaggio di Colombo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "seconda-guerra": {
+  "nome": "Seconda guerra mondiale",
+  "titolo": "Seconda guerra mondiale",
+  "qid": "Q362",
+  "disambigua": false,
+  "sitelinks": 292
+ },
+ "presidente": {
+  "nome": "Mandato del Presidente della Repubblica",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cent-anni": {
+  "nome": "Guerra dei cent'anni",
+  "titolo": "Guerra dei cent'anni",
+  "qid": "Q12551",
+  "disambigua": false,
+  "sitelinks": 128
+ },
+ "sapiens": {
+  "nome": "Homo sapiens",
+  "titolo": "Homo sapiens",
+  "qid": "Q15978631",
+  "disambigua": false,
+  "sitelinks": 80
+ },
+ "acaro": {
+  "nome": "Acaro della polvere",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tardigrado": {
+  "nome": "Tardigrado",
+  "titolo": "Tardigrada",
+  "qid": "Q5194",
+  "disambigua": false,
+  "sitelinks": 98
+ },
+ "paramecio": {
+  "nome": "Paramecio",
+  "titolo": "Paramecium",
+  "qid": "Q199456",
+  "disambigua": false,
+  "sitelinks": 61
+ },
+ "coccinella": {
+  "nome": "Coccinella",
+  "titolo": "Coccinellidae",
+  "qid": "Q25327",
+  "disambigua": false,
+  "sitelinks": 119
+ },
+ "grillo": {
+  "nome": "Grillo",
+  "titolo": "Grillo",
+  "qid": "Q242089",
+  "disambigua": true,
+  "sitelinks": 13
+ },
+ "scarafaggio": {
+  "nome": "Scarafaggio",
+  "titolo": "Blattodea",
+  "qid": "Q25309",
+  "disambigua": false,
+  "sitelinks": 106
+ },
+ "ragno": {
+  "nome": "Ragno domestico",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "scorpione": {
+  "nome": "Scorpione",
+  "titolo": "Scorpiones",
+  "qid": "Q19125",
+  "disambigua": false,
+  "sitelinks": 151
+ },
+ "lombrico": {
+  "nome": "Lombrico",
+  "titolo": "Lumbricidae",
+  "qid": "Q2925555",
+  "disambigua": false,
+  "sitelinks": 39
+ },
+ "scarabeo-golia": {
+  "nome": "Scarabeo Golia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ape-regina": {
+  "nome": "Ape regina",
+  "titolo": "Ape regina",
+  "qid": "Q816345",
+  "disambigua": false,
+  "sitelinks": 50
+ },
+ "formica-regina": {
+  "nome": "Formica regina",
+  "titolo": "Formica regina",
+  "qid": "Q1209437",
+  "disambigua": false,
+  "sitelinks": 22
+ },
+ "cicala": {
+  "nome": "Cicala periodica",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "gambero": {
+  "nome": "Gambero",
+  "titolo": "Gambero",
+  "qid": "Q1058410",
+  "disambigua": false,
+  "sitelinks": 20
+ },
+ "aragosta": {
+  "nome": "Aragosta",
+  "titolo": "Palinuridae",
+  "qid": "Q916760",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "granchio-giapponese": {
+  "nome": "Granchio gigante giapponese",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "polpo": {
+  "nome": "Polpo",
+  "titolo": "Octopus vulgaris",
+  "qid": "Q651361",
+  "disambigua": false,
+  "sitelinks": 51
+ },
+ "calamaro-gigante": {
+  "nome": "Calamaro gigante",
+  "titolo": "Architeuthis dux",
+  "qid": "Q13537131",
+  "disambigua": false,
+  "sitelinks": 34
+ },
+ "medusa-criniera": {
+  "nome": "Medusa criniera di leone",
+  "titolo": "Cyanea capillata",
+  "qid": "Q522939",
+  "disambigua": false,
+  "sitelinks": 45
+ },
+ "pesce-rosso": {
+  "nome": "Pesce rosso",
+  "titolo": "Carassius auratus",
+  "qid": "Q123141",
+  "disambigua": false,
+  "sitelinks": 110
+ },
+ "cavalluccio": {
+  "nome": "Cavalluccio marino",
+  "titolo": "Hippocampus",
+  "qid": "Q74363",
+  "disambigua": false,
+  "sitelinks": 103
+ },
+ "tonno": {
+  "nome": "Tonno rosso",
+  "titolo": "Thunnus thynnus",
+  "qid": "Q214415",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "pesce-luna": {
+  "nome": "Pesce luna",
+  "titolo": "Mola mola",
+  "qid": "Q192285",
+  "disambigua": false,
+  "sitelinks": 70
+ },
+ "squalo-balena": {
+  "nome": "Squalo balena",
+  "titolo": "Rhincodon typus",
+  "qid": "Q80378",
+  "disambigua": false,
+  "sitelinks": 95
+ },
+ "squalo-groenlandia": {
+  "nome": "Squalo della Groenlandia",
+  "titolo": "Somniosus microcephalus",
+  "qid": "Q370444",
+  "disambigua": false,
+  "sitelinks": 56
+ },
+ "vongola-ming": {
+  "nome": "Vongola artica \"Ming\"",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "orca": {
+  "nome": "Orca",
+  "titolo": "Orcinus orca",
+  "qid": "Q26843",
+  "disambigua": false,
+  "sitelinks": 116
+ },
+ "capodoglio": {
+  "nome": "Capodoglio",
+  "titolo": "Physeter macrocephalus",
+  "qid": "Q81214",
+  "disambigua": false,
+  "sitelinks": 97
+ },
+ "megattera": {
+  "nome": "Megattera",
+  "titolo": "Megaptera novaeangliae",
+  "qid": "Q132905",
+  "disambigua": false,
+  "sitelinks": 86
+ },
+ "foca": {
+  "nome": "Foca comune",
+  "titolo": "Phoca vitulina",
+  "qid": "Q26913",
+  "disambigua": false,
+  "sitelinks": 73
+ },
+ "tricheco": {
+  "nome": "Tricheco",
+  "titolo": "Odobenus rosmarus",
+  "qid": "Q40994",
+  "disambigua": false,
+  "sitelinks": 118
+ },
+ "tartaruga-marina": {
+  "nome": "Tartaruga marina",
+  "titolo": "Chelonioidea",
+  "qid": "Q219329",
+  "disambigua": false,
+  "sitelinks": 76
+ },
+ "lontra": {
+  "nome": "Lontra",
+  "titolo": "Lutrinae",
+  "qid": "Q200184",
+  "disambigua": false,
+  "sitelinks": 102
+ },
+ "castoro": {
+  "nome": "Castoro",
+  "titolo": "Castor (zoologia)",
+  "qid": "Q47542",
+  "disambigua": false,
+  "sitelinks": 119
+ },
+ "pipistrello": {
+  "nome": "Pipistrello nano",
+  "titolo": "Pipistrellus pipistrellus",
+  "qid": "Q176901",
+  "disambigua": false,
+  "sitelinks": 55
+ },
+ "criceto": {
+  "nome": "Criceto",
+  "titolo": "Cricetinae",
+  "qid": "Q6573",
+  "disambigua": false,
+  "sitelinks": 93
+ },
+ "ratto": {
+  "nome": "Ratto",
+  "titolo": "Rattus",
+  "qid": "Q36396",
+  "disambigua": false,
+  "sitelinks": 142
+ },
+ "scoiattolo": {
+  "nome": "Scoiattolo",
+  "titolo": "Scoiattolo",
+  "qid": "Q858243",
+  "disambigua": false,
+  "sitelinks": 25
+ },
+ "riccio": {
+  "nome": "Riccio",
+  "titolo": "Riccio",
+  "qid": "Q1907197",
+  "disambigua": true,
+  "sitelinks": 10
+ },
+ "coniglio": {
+  "nome": "Coniglio",
+  "titolo": "Coniglio",
+  "qid": "Q9394",
+  "disambigua": false,
+  "sitelinks": 146
+ },
+ "procione": {
+  "nome": "Procione",
+  "titolo": "Procione",
+  "qid": "Q403907",
+  "disambigua": true,
+  "sitelinks": 12
+ },
+ "volpe": {
+  "nome": "Volpe",
+  "titolo": "Vulpini",
+  "qid": "Q8331",
+  "disambigua": false,
+  "sitelinks": 139
+ },
+ "tasso": {
+  "nome": "Tasso",
+  "titolo": "Tasso",
+  "qid": "Q351170",
+  "disambigua": true,
+  "sitelinks": 21
+ },
+ "chihuahua": {
+  "nome": "Chihuahua",
+  "titolo": "Chihuahua",
+  "qid": "Q860671",
+  "disambigua": true,
+  "sitelinks": 58
+ },
+ "alano": {
+  "nome": "Alano",
+  "titolo": "Alano",
+  "qid": "Q5414",
+  "disambigua": false,
+  "sitelinks": 61
+ },
+ "lupo": {
+  "nome": "Lupo",
+  "titolo": "Canis lupus",
+  "qid": "Q18498",
+  "disambigua": false,
+  "sitelinks": 226
+ },
+ "orso-bruno": {
+  "nome": "Orso bruno",
+  "titolo": "Ursus arctos",
+  "qid": "Q36341",
+  "disambigua": false,
+  "sitelinks": 138
+ },
+ "panda": {
+  "nome": "Panda gigante",
+  "titolo": "Ailuropoda melanoleuca",
+  "qid": "Q33602",
+  "disambigua": false,
+  "sitelinks": 147
+ },
+ "cinghiale": {
+  "nome": "Cinghiale",
+  "titolo": "Sus scrofa",
+  "qid": "Q58697",
+  "disambigua": false,
+  "sitelinks": 163
+ },
+ "cervo": {
+  "nome": "Cervo",
+  "titolo": "Cervidae",
+  "qid": "Q23390",
+  "disambigua": false,
+  "sitelinks": 170
+ },
+ "alce": {
+  "nome": "Alce",
+  "titolo": "Alces alces",
+  "qid": "Q35517",
+  "disambigua": false,
+  "sitelinks": 131
+ },
+ "bisonte": {
+  "nome": "Bisonte",
+  "titolo": "Bison",
+  "qid": "Q18099",
+  "disambigua": false,
+  "sitelinks": 99
+ },
+ "bufalo": {
+  "nome": "Bufalo d'acqua",
+  "titolo": "Bubalus bubalis",
+  "qid": "Q42710",
+  "disambigua": false,
+  "sitelinks": 132
+ },
+ "capra": {
+  "nome": "Capra",
+  "titolo": "Capra hircus",
+  "qid": "Q2934",
+  "disambigua": false,
+  "sitelinks": 219
+ },
+ "pecora": {
+  "nome": "Pecora",
+  "titolo": "Ovis aries",
+  "qid": "Q7368",
+  "disambigua": false,
+  "sitelinks": 235
+ },
+ "maiale": {
+  "nome": "Maiale",
+  "titolo": "Sus scrofa domesticus",
+  "qid": "Q787",
+  "disambigua": false,
+  "sitelinks": 226
+ },
+ "asino": {
+  "nome": "Asino",
+  "titolo": "Equus africanus asinus",
+  "qid": "Q19707",
+  "disambigua": false,
+  "sitelinks": 185
+ },
+ "cammello": {
+  "nome": "Cammello",
+  "titolo": "Camelus bactrianus",
+  "qid": "Q132922",
+  "disambigua": false,
+  "sitelinks": 99
+ },
+ "lama": {
+  "nome": "Lama",
+  "titolo": "Lama",
+  "qid": "Q3205925",
+  "disambigua": true,
+  "sitelinks": 53
+ },
+ "zebra": {
+  "nome": "Zebra",
+  "titolo": "Zebra",
+  "qid": "Q32789",
+  "disambigua": false,
+  "sitelinks": 161
+ },
+ "rinoceronte": {
+  "nome": "Rinoceronte bianco",
+  "titolo": "Ceratotherium simum",
+  "qid": "Q159918",
+  "disambigua": false,
+  "sitelinks": 86
+ },
+ "scimpanze": {
+  "nome": "Scimpanzé",
+  "titolo": "Pan (zoologia)",
+  "qid": "Q80174",
+  "disambigua": false,
+  "sitelinks": 111
+ },
+ "orango": {
+  "nome": "Orango",
+  "titolo": "Pongo (zoologia)",
+  "qid": "Q41050",
+  "disambigua": false,
+  "sitelinks": 126
+ },
+ "canguro": {
+  "nome": "Canguro rosso",
+  "titolo": "Osphranter rufus",
+  "qid": "Q104831614",
+  "disambigua": false,
+  "sitelinks": 23
+ },
+ "tigre": {
+  "nome": "Tigre",
+  "titolo": "Panthera tigris",
+  "qid": "Q19939",
+  "disambigua": false,
+  "sitelinks": 237
+ },
+ "leopardo": {
+  "nome": "Leopardo",
+  "titolo": "Panthera pardus",
+  "qid": "Q34706",
+  "disambigua": false,
+  "sitelinks": 191
+ },
+ "antilocapra": {
+  "nome": "Antilocapra",
+  "titolo": "Antilocapra americana",
+  "qid": "Q187943",
+  "disambigua": false,
+  "sitelinks": 65
+ },
+ "colibri": {
+  "nome": "Colibrì ape",
+  "titolo": "Mellisuga helenae",
+  "qid": "Q213036",
+  "disambigua": false,
+  "sitelinks": 58
+ },
+ "rondine": {
+  "nome": "Rondine",
+  "titolo": "Hirundinidae",
+  "qid": "Q39861",
+  "disambigua": false,
+  "sitelinks": 139
+ },
+ "rondone": {
+  "nome": "Rondone",
+  "titolo": "Apus apus",
+  "qid": "Q25377",
+  "disambigua": false,
+  "sitelinks": 92
+ },
+ "piccione": {
+  "nome": "Piccione viaggiatore",
+  "titolo": "Piccione viaggiatore",
+  "qid": "Q138756",
+  "disambigua": false,
+  "sitelinks": 42
+ },
+ "gallina": {
+  "nome": "Gallina",
+  "titolo": "Gallus gallus domesticus",
+  "qid": "Q780",
+  "disambigua": false,
+  "sitelinks": 247
+ },
+ "pulcino": {
+  "nome": "Pulcino",
+  "titolo": "Pulcino",
+  "qid": "Q1642639",
+  "disambigua": false,
+  "sitelinks": 36
+ },
+ "tacchino": {
+  "nome": "Tacchino",
+  "titolo": "Meleagris",
+  "qid": "Q43794",
+  "disambigua": false,
+  "sitelinks": 130
+ },
+ "anatra": {
+  "nome": "Germano reale",
+  "titolo": "Anas platyrhynchos",
+  "qid": "Q25348",
+  "disambigua": false,
+  "sitelinks": 134
+ },
+ "cigno": {
+  "nome": "Cigno reale",
+  "titolo": "Cygnus olor",
+  "qid": "Q25402",
+  "disambigua": false,
+  "sitelinks": 98
+ },
+ "ara": {
+  "nome": "Pappagallo ara",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "gufo": {
+  "nome": "Gufo reale",
+  "titolo": "Bubo bubo",
+  "qid": "Q130933",
+  "disambigua": false,
+  "sitelinks": 108
+ },
+ "fenicottero": {
+  "nome": "Fenicottero",
+  "titolo": "Phoenicopteridae",
+  "qid": "Q3901583",
+  "disambigua": false,
+  "sitelinks": 54
+ },
+ "pavone": {
+  "nome": "Pavone",
+  "titolo": "Pavo cristatus",
+  "qid": "Q61865",
+  "disambigua": false,
+  "sitelinks": 102
+ },
+ "aquila": {
+  "nome": "Aquila reale",
+  "titolo": "Aquila chrysaetos",
+  "qid": "Q41181",
+  "disambigua": false,
+  "sitelinks": 110
+ },
+ "albatro": {
+  "nome": "Albatro urlatore",
+  "titolo": "Diomedea exulans",
+  "qid": "Q208682",
+  "disambigua": false,
+  "sitelinks": 52
+ },
+ "rana": {
+  "nome": "Rana verde",
+  "titolo": "Pelophylax esculentus",
+  "qid": "Q31694",
+  "disambigua": false,
+  "sitelinks": 47
+ },
+ "iguana": {
+  "nome": "Iguana",
+  "titolo": "Iguana",
+  "qid": "Q205531",
+  "disambigua": false,
+  "sitelinks": 66
+ },
+ "camaleonte": {
+  "nome": "Camaleonte",
+  "titolo": "Chamaeleonidae",
+  "qid": "Q37686",
+  "disambigua": false,
+  "sitelinks": 125
+ },
+ "komodo": {
+  "nome": "Drago di Komodo",
+  "titolo": "Varanus komodoensis",
+  "qid": "Q4504",
+  "disambigua": false,
+  "sitelinks": 103
+ },
+ "cobra": {
+  "nome": "Cobra reale",
+  "titolo": "Ophiophagus hannah",
+  "qid": "Q48186",
+  "disambigua": false,
+  "sitelinks": 83
+ },
+ "anaconda": {
+  "nome": "Anaconda verde",
+  "titolo": "Eunectes murinus",
+  "qid": "Q207347",
+  "disambigua": false,
+  "sitelinks": 68
+ },
+ "jonathan": {
+  "nome": "Tartaruga Jonathan",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mercurio": {
+  "nome": "Mercurio",
+  "titolo": "Mercurio",
+  "qid": "Q200655",
+  "disambigua": true,
+  "sitelinks": 14
+ },
+ "venere": {
+  "nome": "Venere",
+  "titolo": "Venere",
+  "qid": "Q4009556",
+  "disambigua": true,
+  "sitelinks": 11
+ },
+ "urano": {
+  "nome": "Urano",
+  "titolo": "Urano",
+  "qid": "Q2500062",
+  "disambigua": true,
+  "sitelinks": 9
+ },
+ "nettuno": {
+  "nome": "Nettuno",
+  "titolo": "Nettuno",
+  "qid": "Q15614704",
+  "disambigua": true,
+  "sitelinks": 4
+ },
+ "plutone": {
+  "nome": "Plutone",
+  "titolo": "Plutone",
+  "qid": "Q15614690",
+  "disambigua": true,
+  "sitelinks": 2
+ },
+ "cerere": {
+  "nome": "Cerere",
+  "titolo": "Cerere",
+  "qid": "Q32102",
+  "disambigua": false,
+  "sitelinks": 75
+ },
+ "io": {
+  "nome": "Io (luna di Giove)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "europa": {
+  "nome": "Europa (luna di Giove)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ganimede": {
+  "nome": "Ganimede",
+  "titolo": "Ganimede",
+  "qid": "Q108754",
+  "disambigua": true,
+  "sitelinks": 41
+ },
+ "callisto": {
+  "nome": "Callisto",
+  "titolo": "Callisto",
+  "qid": "Q203673",
+  "disambigua": false,
+  "sitelinks": 48
+ },
+ "titano": {
+  "nome": "Titano (luna di Saturno)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "encelado": {
+  "nome": "Encelado",
+  "titolo": "Encelado",
+  "qid": "Q16238325",
+  "disambigua": true,
+  "sitelinks": 6
+ },
+ "tritone": {
+  "nome": "Tritone (luna di Nettuno)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "fobos": {
+  "nome": "Fobos (luna di Marte)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "deimos": {
+  "nome": "Deimos (luna di Marte)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sirio": {
+  "nome": "Sirio",
+  "titolo": "Sirio",
+  "qid": "Q3409",
+  "disambigua": false,
+  "sitelinks": 106
+ },
+ "betelgeuse": {
+  "nome": "Betelgeuse",
+  "titolo": "Betelgeuse",
+  "qid": "Q12124",
+  "disambigua": false,
+  "sitelinks": 93
+ },
+ "nana-bianca": {
+  "nome": "Sirio B (nana bianca)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stella-neutroni": {
+  "nome": "Stella di neutroni",
+  "titolo": "Stella di neutroni",
+  "qid": "Q4202",
+  "disambigua": false,
+  "sitelinks": 96
+ },
+ "pulsar": {
+  "nome": "Pulsar del Granchio",
+  "titolo": "Pulsar del Granchio",
+  "qid": "Q1044623",
+  "disambigua": false,
+  "sitelinks": 30
+ },
+ "sgr-a": {
+  "nome": "Buco nero della Via Lattea",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "m87": {
+  "nome": "Buco nero M87*",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "andromeda": {
+  "nome": "Galassia di Andromeda",
+  "titolo": "Galassia di Andromeda",
+  "qid": "Q2469",
+  "disambigua": false,
+  "sitelinks": 114
+ },
+ "dist-andromeda": {
+  "nome": "Distanza da Andromeda",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ua": {
+  "nome": "Distanza Terra–Sole",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "terra-marte": {
+  "nome": "Distanza Terra–Marte",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sole-plutone": {
+  "nome": "Distanza Sole–Plutone",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "dist-sirio": {
+  "nome": "Distanza da Sirio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "orbita-iss": {
+  "nome": "Altezza della ISS",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "geostazionario": {
+  "nome": "Satellite geostazionario",
+  "titolo": "Orbita geostazionaria",
+  "qid": "Q192316",
+  "disambigua": false,
+  "sitelinks": 68
+ },
+ "gps": {
+  "nome": "Satellite GPS",
+  "titolo": "Satellite GPS",
+  "qid": "Q1069313",
+  "disambigua": false,
+  "sitelinks": 8
+ },
+ "ciclo-solare": {
+  "nome": "Ciclo delle macchie solari",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "luce-luna": {
+  "nome": "Luce dalla Luna alla Terra",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "luce-proxima": {
+  "nome": "Luce da Proxima Centauri",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "luce-andromeda": {
+  "nome": "Luce da Andromeda",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "radio-marte": {
+  "nome": "Messaggio radio Terra–Marte",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "radio-voyager": {
+  "nome": "Segnale dalla Voyager 1",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "viaggio-luna": {
+  "nome": "Viaggio verso la Luna",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "viaggio-marte": {
+  "nome": "Viaggio verso Marte",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "eclissi": {
+  "nome": "Eclissi totale di Sole",
+  "titolo": "Eclissi solare",
+  "qid": "Q3887",
+  "disambigua": false,
+  "sitelinks": 158
+ },
+ "precessione": {
+  "nome": "Precessione degli equinozi",
+  "titolo": "Precessione degli equinozi",
+  "qid": "Q83094",
+  "disambigua": false,
+  "sitelinks": 42
+ },
+ "mese-lunare": {
+  "nome": "Mese lunare",
+  "titolo": "Mese sinodico",
+  "qid": "Q27609543",
+  "disambigua": false,
+  "sitelinks": 5
+ },
+ "parker": {
+  "nome": "Sonda Parker",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "new-horizons": {
+  "nome": "Sonda New Horizons",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "vento-solare": {
+  "nome": "Vento solare",
+  "titolo": "Vento solare",
+  "qid": "Q79833",
+  "disambigua": false,
+  "sitelinks": 87
+ },
+ "atmosfera": {
+  "nome": "Atmosfera terrestre",
+  "titolo": "Atmosfera terrestre",
+  "qid": "Q3230",
+  "disambigua": false,
+  "sitelinks": 142
+ },
+ "hoba": {
+  "nome": "Meteorite di Hoba",
+  "titolo": "Hoba",
+  "qid": "Q216876",
+  "disambigua": false,
+  "sitelinks": 44
+ },
+ "canada": {
+  "nome": "Canada",
+  "titolo": "Canada",
+  "qid": "Q16",
+  "disambigua": false,
+  "sitelinks": 398
+ },
+ "usa": {
+  "nome": "Stati Uniti",
+  "titolo": "Stati Uniti d'America",
+  "qid": "Q30",
+  "disambigua": false,
+  "sitelinks": 427
+ },
+ "cina": {
+  "nome": "Cina",
+  "titolo": "Cina",
+  "qid": "Q148",
+  "disambigua": false,
+  "sitelinks": 402
+ },
+ "brasile": {
+  "nome": "Brasile",
+  "titolo": "Brasile",
+  "qid": "Q155",
+  "disambigua": false,
+  "sitelinks": 387
+ },
+ "india": {
+  "nome": "India",
+  "titolo": "India",
+  "qid": "Q668",
+  "disambigua": false,
+  "sitelinks": 404
+ },
+ "argentina": {
+  "nome": "Argentina",
+  "titolo": "Argentina",
+  "qid": "Q414",
+  "disambigua": false,
+  "sitelinks": 372
+ },
+ "kazakistan": {
+  "nome": "Kazakistan",
+  "titolo": "Kazakistan",
+  "qid": "Q232",
+  "disambigua": false,
+  "sitelinks": 350
+ },
+ "algeria": {
+  "nome": "Algeria",
+  "titolo": "Algeria",
+  "qid": "Q262",
+  "disambigua": false,
+  "sitelinks": 374
+ },
+ "congo": {
+  "nome": "Rep. Dem. del Congo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "arabia": {
+  "nome": "Arabia Saudita",
+  "titolo": "Arabia Saudita",
+  "qid": "Q851",
+  "disambigua": false,
+  "sitelinks": 351
+ },
+ "messico": {
+  "nome": "Messico",
+  "titolo": "Messico",
+  "qid": "Q96",
+  "disambigua": false,
+  "sitelinks": 402
+ },
+ "indonesia": {
+  "nome": "Indonesia",
+  "titolo": "Indonesia",
+  "qid": "Q252",
+  "disambigua": false,
+  "sitelinks": 366
+ },
+ "mongolia": {
+  "nome": "Mongolia",
+  "titolo": "Mongolia",
+  "qid": "Q711",
+  "disambigua": false,
+  "sitelinks": 323
+ },
+ "peru": {
+  "nome": "Perù",
+  "titolo": "Perù",
+  "qid": "Q419",
+  "disambigua": false,
+  "sitelinks": 333
+ },
+ "sudafrica": {
+  "nome": "Sudafrica",
+  "titolo": "Sudafrica",
+  "qid": "Q258",
+  "disambigua": false,
+  "sitelinks": 368
+ },
+ "egitto": {
+  "nome": "Egitto",
+  "titolo": "Egitto",
+  "qid": "Q79",
+  "disambigua": false,
+  "sitelinks": 393
+ },
+ "nigeria": {
+  "nome": "Nigeria",
+  "titolo": "Nigeria",
+  "qid": "Q1033",
+  "disambigua": false,
+  "sitelinks": 350
+ },
+ "turchia": {
+  "nome": "Turchia",
+  "titolo": "Turchia",
+  "qid": "Q43",
+  "disambigua": false,
+  "sitelinks": 434
+ },
+ "cile": {
+  "nome": "Cile",
+  "titolo": "Cile",
+  "qid": "Q298",
+  "disambigua": false,
+  "sitelinks": 384
+ },
+ "ucraina": {
+  "nome": "Ucraina",
+  "titolo": "Ucraina",
+  "qid": "Q212",
+  "disambigua": false,
+  "sitelinks": 389
+ },
+ "madagascar": {
+  "nome": "Madagascar",
+  "titolo": "Madagascar",
+  "qid": "Q1019",
+  "disambigua": false,
+  "sitelinks": 321
+ },
+ "francia": {
+  "nome": "Francia",
+  "titolo": "Francia",
+  "qid": "Q142",
+  "disambigua": false,
+  "sitelinks": 428
+ },
+ "spagna": {
+  "nome": "Spagna",
+  "titolo": "Spagna",
+  "qid": "Q29",
+  "disambigua": false,
+  "sitelinks": 396
+ },
+ "svezia": {
+  "nome": "Svezia",
+  "titolo": "Svezia",
+  "qid": "Q34",
+  "disambigua": false,
+  "sitelinks": 369
+ },
+ "norvegia": {
+  "nome": "Norvegia",
+  "titolo": "Norvegia",
+  "qid": "Q20",
+  "disambigua": false,
+  "sitelinks": 394
+ },
+ "giappone": {
+  "nome": "Giappone",
+  "titolo": "Giappone",
+  "qid": "Q17",
+  "disambigua": false,
+  "sitelinks": 419
+ },
+ "germania": {
+  "nome": "Germania",
+  "titolo": "Germania",
+  "qid": "Q183",
+  "disambigua": false,
+  "sitelinks": 404
+ },
+ "finlandia": {
+  "nome": "Finlandia",
+  "titolo": "Finlandia",
+  "qid": "Q33",
+  "disambigua": false,
+  "sitelinks": 402
+ },
+ "polonia": {
+  "nome": "Polonia",
+  "titolo": "Polonia",
+  "qid": "Q36",
+  "disambigua": false,
+  "sitelinks": 391
+ },
+ "nuova-zelanda": {
+  "nome": "Nuova Zelanda",
+  "titolo": "Nuova Zelanda",
+  "qid": "Q664",
+  "disambigua": false,
+  "sitelinks": 354
+ },
+ "regno-unito": {
+  "nome": "Regno Unito",
+  "titolo": "Regno Unito",
+  "qid": "Q145",
+  "disambigua": false,
+  "sitelinks": 397
+ },
+ "romania": {
+  "nome": "Romania",
+  "titolo": "Romania",
+  "qid": "Q218",
+  "disambigua": false,
+  "sitelinks": 348
+ },
+ "grecia": {
+  "nome": "Grecia",
+  "titolo": "Grecia",
+  "qid": "Q41",
+  "disambigua": false,
+  "sitelinks": 377
+ },
+ "cuba": {
+  "nome": "Cuba",
+  "titolo": "Cuba",
+  "qid": "Q241",
+  "disambigua": false,
+  "sitelinks": 312
+ },
+ "islanda": {
+  "nome": "Islanda",
+  "titolo": "Islanda",
+  "qid": "Q189",
+  "disambigua": false,
+  "sitelinks": 356
+ },
+ "corea": {
+  "nome": "Corea del Sud",
+  "titolo": "Corea del Sud",
+  "qid": "Q884",
+  "disambigua": false,
+  "sitelinks": 356
+ },
+ "portogallo": {
+  "nome": "Portogallo",
+  "titolo": "Portogallo",
+  "qid": "Q45",
+  "disambigua": false,
+  "sitelinks": 372
+ },
+ "austria": {
+  "nome": "Austria",
+  "titolo": "Austria",
+  "qid": "Q40",
+  "disambigua": false,
+  "sitelinks": 372
+ },
+ "irlanda": {
+  "nome": "Irlanda",
+  "titolo": "Irlanda",
+  "qid": "Q27",
+  "disambigua": false,
+  "sitelinks": 344
+ },
+ "croazia": {
+  "nome": "Croazia",
+  "titolo": "Croazia",
+  "qid": "Q224",
+  "disambigua": false,
+  "sitelinks": 358
+ },
+ "paesi-bassi": {
+  "nome": "Paesi Bassi",
+  "titolo": "Paesi Bassi",
+  "qid": "Q55",
+  "disambigua": false,
+  "sitelinks": 375
+ },
+ "svizzera": {
+  "nome": "Svizzera",
+  "titolo": "Svizzera",
+  "qid": "Q39",
+  "disambigua": false,
+  "sitelinks": 386
+ },
+ "belgio": {
+  "nome": "Belgio",
+  "titolo": "Belgio",
+  "qid": "Q31",
+  "disambigua": false,
+  "sitelinks": 385
+ },
+ "albania": {
+  "nome": "Albania",
+  "titolo": "Albania",
+  "qid": "Q222",
+  "disambigua": false,
+  "sitelinks": 388
+ },
+ "israele": {
+  "nome": "Israele",
+  "titolo": "Israele",
+  "qid": "Q801",
+  "disambigua": false,
+  "sitelinks": 380
+ },
+ "slovenia": {
+  "nome": "Slovenia",
+  "titolo": "Slovenia",
+  "qid": "Q215",
+  "disambigua": false,
+  "sitelinks": 331
+ },
+ "cipro": {
+  "nome": "Cipro",
+  "titolo": "Cipro",
+  "qid": "Q229",
+  "disambigua": false,
+  "sitelinks": 327
+ },
+ "lussemburgo": {
+  "nome": "Lussemburgo",
+  "titolo": "Lussemburgo",
+  "qid": "Q32",
+  "disambigua": false,
+  "sitelinks": 334
+ },
+ "singapore": {
+  "nome": "Singapore",
+  "titolo": "Singapore",
+  "qid": "Q334",
+  "disambigua": false,
+  "sitelinks": 333
+ },
+ "andorra": {
+  "nome": "Andorra",
+  "titolo": "Andorra",
+  "qid": "Q228",
+  "disambigua": false,
+  "sitelinks": 333
+ },
+ "malta": {
+  "nome": "Malta",
+  "titolo": "Malta",
+  "qid": "Q233",
+  "disambigua": false,
+  "sitelinks": 326
+ },
+ "liechtenstein": {
+  "nome": "Liechtenstein",
+  "titolo": "Liechtenstein",
+  "qid": "Q347",
+  "disambigua": false,
+  "sitelinks": 315
+ },
+ "tuvalu": {
+  "nome": "Tuvalu",
+  "titolo": "Tuvalu",
+  "qid": "Q672",
+  "disambigua": false,
+  "sitelinks": 255
+ },
+ "nauru": {
+  "nome": "Nauru",
+  "titolo": "Nauru",
+  "qid": "Q697",
+  "disambigua": false,
+  "sitelinks": 266
+ },
+ "piemonte": {
+  "nome": "Piemonte",
+  "titolo": "Piemonte",
+  "qid": "Q1216",
+  "disambigua": false,
+  "sitelinks": 156
+ },
+ "lombardia": {
+  "nome": "Lombardia",
+  "titolo": "Lombardia",
+  "qid": "Q1210",
+  "disambigua": false,
+  "sitelinks": 161
+ },
+ "toscana": {
+  "nome": "Toscana",
+  "titolo": "Toscana",
+  "qid": "Q1273",
+  "disambigua": false,
+  "sitelinks": 167
+ },
+ "emilia": {
+  "nome": "Emilia-Romagna",
+  "titolo": "Emilia-Romagna",
+  "qid": "Q1263",
+  "disambigua": false,
+  "sitelinks": 148
+ },
+ "puglia": {
+  "nome": "Puglia",
+  "titolo": "Puglia",
+  "qid": "Q1447",
+  "disambigua": false,
+  "sitelinks": 155
+ },
+ "veneto": {
+  "nome": "Veneto",
+  "titolo": "Veneto",
+  "qid": "Q1243",
+  "disambigua": false,
+  "sitelinks": 153
+ },
+ "lazio": {
+  "nome": "Lazio",
+  "titolo": "Lazio",
+  "qid": "Q1282",
+  "disambigua": false,
+  "sitelinks": 157
+ },
+ "calabria": {
+  "nome": "Calabria",
+  "titolo": "Calabria",
+  "qid": "Q1458",
+  "disambigua": false,
+  "sitelinks": 154
+ },
+ "campania": {
+  "nome": "Campania",
+  "titolo": "Campania",
+  "qid": "Q1438",
+  "disambigua": false,
+  "sitelinks": 146
+ },
+ "trentino": {
+  "nome": "Trentino-Alto Adige",
+  "titolo": "Trentino-Alto Adige",
+  "qid": "Q1237",
+  "disambigua": false,
+  "sitelinks": 134
+ },
+ "abruzzo": {
+  "nome": "Abruzzo",
+  "titolo": "Abruzzo",
+  "qid": "Q1284",
+  "disambigua": false,
+  "sitelinks": 149
+ },
+ "basilicata": {
+  "nome": "Basilicata",
+  "titolo": "Basilicata",
+  "qid": "Q1452",
+  "disambigua": false,
+  "sitelinks": 139
+ },
+ "marche": {
+  "nome": "Marche",
+  "titolo": "Marche",
+  "qid": "Q1279",
+  "disambigua": false,
+  "sitelinks": 135
+ },
+ "umbria": {
+  "nome": "Umbria",
+  "titolo": "Umbria",
+  "qid": "Q1280",
+  "disambigua": false,
+  "sitelinks": 138
+ },
+ "friuli": {
+  "nome": "Friuli-Venezia Giulia",
+  "titolo": "Friuli-Venezia Giulia",
+  "qid": "Q1250",
+  "disambigua": false,
+  "sitelinks": 133
+ },
+ "liguria": {
+  "nome": "Liguria",
+  "titolo": "Liguria",
+  "qid": "Q1256",
+  "disambigua": false,
+  "sitelinks": 144
+ },
+ "molise": {
+  "nome": "Molise",
+  "titolo": "Molise",
+  "qid": "Q1443",
+  "disambigua": false,
+  "sitelinks": 133
+ },
+ "valle-aosta": {
+  "nome": "Valle d'Aosta",
+  "titolo": "Valle d'Aosta",
+  "qid": "Q1222",
+  "disambigua": false,
+  "sitelinks": 139
+ },
+ "corsica": {
+  "nome": "Corsica",
+  "titolo": "Corsica",
+  "qid": "Q14112",
+  "disambigua": false,
+  "sitelinks": 186
+ },
+ "elba": {
+  "nome": "Isola d'Elba",
+  "titolo": "Isola d'Elba",
+  "qid": "Q45328",
+  "disambigua": false,
+  "sitelinks": 100
+ },
+ "ischia": {
+  "nome": "Ischia",
+  "titolo": "Ischia",
+  "qid": "Q285385",
+  "disambigua": true,
+  "sitelinks": 20
+ },
+ "lampedusa": {
+  "nome": "Lampedusa",
+  "titolo": "Isola di Lampedusa",
+  "qid": "Q107338",
+  "disambigua": false,
+  "sitelinks": 76
+ },
+ "capri": {
+  "nome": "Capri",
+  "titolo": "Capri",
+  "qid": "Q858285",
+  "disambigua": true,
+  "sitelinks": 26
+ },
+ "pasqua": {
+  "nome": "Isola di Pasqua",
+  "titolo": "Isola di Pasqua",
+  "qid": "Q14452",
+  "disambigua": false,
+  "sitelinks": 164
+ },
+ "gran-bretagna": {
+  "nome": "Isola di Gran Bretagna",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "borneo": {
+  "nome": "Borneo",
+  "titolo": "Borneo",
+  "qid": "Q36117",
+  "disambigua": false,
+  "sitelinks": 148
+ },
+ "milano": {
+  "nome": "Comune di Milano",
+  "titolo": "Comune di Milano",
+  "qid": "Q3685390",
+  "disambigua": true,
+  "sitelinks": 1
+ },
+ "napoli": {
+  "nome": "Comune di Napoli",
+  "titolo": "Napoli",
+  "qid": "Q2634",
+  "disambigua": false,
+  "sitelinks": 207
+ },
+ "venezia": {
+  "nome": "Comune di Venezia",
+  "titolo": "Venezia",
+  "qid": "Q641",
+  "disambigua": false,
+  "sitelinks": 232
+ },
+ "venezia-centro": {
+  "nome": "Centro storico di Venezia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "manhattan": {
+  "nome": "Manhattan",
+  "titolo": "Manhattan",
+  "qid": "Q11299",
+  "disambigua": false,
+  "sitelinks": 139
+ },
+ "londra": {
+  "nome": "Londra",
+  "titolo": "Londra",
+  "qid": "Q84",
+  "disambigua": false,
+  "sitelinks": 357
+ },
+ "tokyo": {
+  "nome": "Tokyo",
+  "titolo": "Tokyo",
+  "qid": "Q1490",
+  "disambigua": false,
+  "sitelinks": 305
+ },
+ "citta-proibita": {
+  "nome": "Città Proibita",
+  "titolo": "Città Proibita",
+  "qid": "Q80290",
+  "disambigua": false,
+  "sitelinks": 108
+ },
+ "piazza-san-marco": {
+  "nome": "Piazza San Marco",
+  "titolo": "Piazza San Marco",
+  "qid": "Q217527",
+  "disambigua": false,
+  "sitelinks": 54
+ },
+ "yellowstone": {
+  "nome": "Parco di Yellowstone",
+  "titolo": "Parco nazionale di Yellowstone",
+  "qid": "Q351",
+  "disambigua": false,
+  "sitelinks": 117
+ },
+ "gran-paradiso": {
+  "nome": "Parco del Gran Paradiso",
+  "titolo": "Parco nazionale del Gran Paradiso",
+  "qid": "Q847690",
+  "disambigua": false,
+  "sitelinks": 41
+ },
+ "pianura-padana": {
+  "nome": "Pianura Padana",
+  "titolo": "Pianura Padana",
+  "qid": "Q202207",
+  "disambigua": false,
+  "sitelinks": 68
+ },
+ "barriera": {
+  "nome": "Grande Barriera Corallina",
+  "titolo": "Grande barriera corallina",
+  "qid": "Q7343",
+  "disambigua": false,
+  "sitelinks": 158
+ },
+ "gobi": {
+  "nome": "Deserto del Gobi",
+  "titolo": "Deserto del Gobi",
+  "qid": "Q42070",
+  "disambigua": false,
+  "sitelinks": 118
+ },
+ "fungo-armillaria": {
+  "nome": "Fungo più grande del mondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "trasimeno": {
+  "nome": "Lago Trasimeno",
+  "titolo": "Lago Trasimeno",
+  "qid": "Q188487",
+  "disambigua": false,
+  "sitelinks": 59
+ },
+ "bolsena": {
+  "nome": "Lago di Bolsena",
+  "titolo": "Lago di Bolsena",
+  "qid": "Q208180",
+  "disambigua": false,
+  "sitelinks": 49
+ },
+ "como": {
+  "nome": "Lago di Como",
+  "titolo": "Lago di Como",
+  "qid": "Q15523",
+  "disambigua": false,
+  "sitelinks": 87
+ },
+ "maggiore": {
+  "nome": "Lago Maggiore",
+  "titolo": "Lago Maggiore",
+  "qid": "Q14379",
+  "disambigua": false,
+  "sitelinks": 81
+ },
+ "iseo": {
+  "nome": "Lago d'Iseo",
+  "titolo": "Lago d'Iseo",
+  "qid": "Q15648",
+  "disambigua": false,
+  "sitelinks": 51
+ },
+ "ginevra": {
+  "nome": "Lago di Ginevra",
+  "titolo": "Lago Lemano",
+  "qid": "Q6403",
+  "disambigua": false,
+  "sitelinks": 101
+ },
+ "loch-ness": {
+  "nome": "Loch Ness",
+  "titolo": "Loch Ness",
+  "qid": "Q49650",
+  "disambigua": false,
+  "sitelinks": 80
+ },
+ "titicaca": {
+  "nome": "Lago Titicaca",
+  "titolo": "Titicaca",
+  "qid": "Q35342",
+  "disambigua": false,
+  "sitelinks": 133
+ },
+ "mar-morto": {
+  "nome": "Mar Morto",
+  "titolo": "Mar Morto",
+  "qid": "Q23883",
+  "disambigua": false,
+  "sitelinks": 163
+ },
+ "ontario": {
+  "nome": "Lago Ontario",
+  "titolo": "Lago Ontario",
+  "qid": "Q1062",
+  "disambigua": false,
+  "sitelinks": 109
+ },
+ "michigan": {
+  "nome": "Lago Michigan",
+  "titolo": "Lago Michigan",
+  "qid": "Q1169",
+  "disambigua": false,
+  "sitelinks": 107
+ },
+ "vittoria": {
+  "nome": "Lago Vittoria",
+  "titolo": "Lago Vittoria",
+  "qid": "Q5505",
+  "disambigua": false,
+  "sitelinks": 164
+ },
+ "superiore": {
+  "nome": "Lago Superiore",
+  "titolo": "Lago Superiore",
+  "qid": "Q1066",
+  "disambigua": false,
+  "sitelinks": 113
+ },
+ "tanganica": {
+  "nome": "Lago Tanganica",
+  "titolo": "Lago Tanganica",
+  "qid": "Q5511",
+  "disambigua": false,
+  "sitelinks": 151
+ },
+ "caspio": {
+  "nome": "Mar Caspio",
+  "titolo": "Mar Caspio",
+  "qid": "Q5484",
+  "disambigua": false,
+  "sitelinks": 207
+ },
+ "adriatico": {
+  "nome": "Mar Adriatico",
+  "titolo": "Mare Adriatico",
+  "qid": "Q13924",
+  "disambigua": false,
+  "sitelinks": 156
+ },
+ "baltico": {
+  "nome": "Mar Baltico",
+  "titolo": "Mar Baltico",
+  "qid": "Q545",
+  "disambigua": false,
+  "sitelinks": 206
+ },
+ "mar-nero": {
+  "nome": "Mar Nero",
+  "titolo": "Mar Nero",
+  "qid": "Q166",
+  "disambigua": false,
+  "sitelinks": 241
+ },
+ "mar-rosso": {
+  "nome": "Mar Rosso",
+  "titolo": "Mar Rosso",
+  "qid": "Q23406",
+  "disambigua": false,
+  "sitelinks": 192
+ },
+ "golfo-messico": {
+  "nome": "Golfo del Messico",
+  "titolo": "Golfo del Messico",
+  "qid": "Q12630",
+  "disambigua": false,
+  "sitelinks": 136
+ },
+ "caraibi": {
+  "nome": "Mar dei Caraibi",
+  "titolo": "Mare Caraibico",
+  "qid": "Q1247",
+  "disambigua": false,
+  "sitelinks": 184
+ },
+ "pacifico": {
+  "nome": "Oceano Pacifico",
+  "titolo": "Oceano Pacifico",
+  "qid": "Q98",
+  "disambigua": false,
+  "sitelinks": 266
+ },
+ "atlantico": {
+  "nome": "Oceano Atlantico",
+  "titolo": "Oceano Atlantico",
+  "qid": "Q97",
+  "disambigua": false,
+  "sitelinks": 275
+ },
+ "indiano": {
+  "nome": "Oceano Indiano",
+  "titolo": "Oceano Indiano",
+  "qid": "Q1239",
+  "disambigua": false,
+  "sitelinks": 251
+ },
+ "artico": {
+  "nome": "Mar Glaciale Artico",
+  "titolo": "Mar Glaciale Artico",
+  "qid": "Q788",
+  "disambigua": false,
+  "sitelinks": 230
+ },
+ "grand-canyon": {
+  "nome": "Grand Canyon",
+  "titolo": "Grand Canyon",
+  "qid": "Q118841",
+  "disambigua": false,
+  "sitelinks": 116
+ },
+ "amazzoni": {
+  "nome": "Rio delle Amazzoni",
+  "titolo": "Rio delle Amazzoni",
+  "qid": "Q3783",
+  "disambigua": false,
+  "sitelinks": 218
+ },
+ "yangtze": {
+  "nome": "Fiume Azzurro",
+  "titolo": "Fiume Azzurro",
+  "qid": "Q5413",
+  "disambigua": false,
+  "sitelinks": 168
+ },
+ "mississippi": {
+  "nome": "Mississippi",
+  "titolo": "Mississippi",
+  "qid": "Q1177955",
+  "disambigua": true,
+  "sitelinks": 72
+ },
+ "volga": {
+  "nome": "Volga",
+  "titolo": "Volga",
+  "qid": "Q626",
+  "disambigua": false,
+  "sitelinks": 190
+ },
+ "danubio": {
+  "nome": "Danubio",
+  "titolo": "Danubio",
+  "qid": "Q1653",
+  "disambigua": false,
+  "sitelinks": 201
+ },
+ "gange": {
+  "nome": "Gange",
+  "titolo": "Gange",
+  "qid": "Q5089",
+  "disambigua": false,
+  "sitelinks": 182
+ },
+ "reno": {
+  "nome": "Reno",
+  "titolo": "Reno",
+  "qid": "Q584",
+  "disambigua": false,
+  "sitelinks": 190
+ },
+ "senna": {
+  "nome": "Senna",
+  "titolo": "Senna",
+  "qid": "Q1471",
+  "disambigua": false,
+  "sitelinks": 131
+ },
+ "tevere": {
+  "nome": "Tevere",
+  "titolo": "Tevere",
+  "qid": "Q13712",
+  "disambigua": false,
+  "sitelinks": 104
+ },
+ "tamigi": {
+  "nome": "Tamigi",
+  "titolo": "Tamigi",
+  "qid": "Q19686",
+  "disambigua": false,
+  "sitelinks": 131
+ },
+ "arno": {
+  "nome": "Arno",
+  "titolo": "Arno",
+  "qid": "Q115457",
+  "disambigua": false,
+  "sitelinks": 73
+ },
+ "k2": {
+  "nome": "K2",
+  "titolo": "K2",
+  "qid": "Q43512",
+  "disambigua": false,
+  "sitelinks": 111
+ },
+ "aconcagua": {
+  "nome": "Aconcagua",
+  "titolo": "Aconcagua",
+  "qid": "Q39739",
+  "disambigua": false,
+  "sitelinks": 113
+ },
+ "denali": {
+  "nome": "Denali",
+  "titolo": "Monte McKinley",
+  "qid": "Q130018",
+  "disambigua": false,
+  "sitelinks": 100
+ },
+ "kilimangiaro": {
+  "nome": "Kilimangiaro",
+  "titolo": "Kilimangiaro",
+  "qid": "Q7296",
+  "disambigua": false,
+  "sitelinks": 188
+ },
+ "cervino": {
+  "nome": "Cervino",
+  "titolo": "Cervino",
+  "qid": "Q1374",
+  "disambigua": false,
+  "sitelinks": 93
+ },
+ "fuji": {
+  "nome": "Monte Fuji",
+  "titolo": "Fuji (monte)",
+  "qid": "Q39231",
+  "disambigua": false,
+  "sitelinks": 147
+ },
+ "etna": {
+  "nome": "Etna",
+  "titolo": "Etna",
+  "qid": "Q16990",
+  "disambigua": false,
+  "sitelinks": 125
+ },
+ "gran-sasso": {
+  "nome": "Gran Sasso",
+  "titolo": "Gran Sasso",
+  "qid": "Q216869",
+  "disambigua": false,
+  "sitelinks": 46
+ },
+ "vesuvio": {
+  "nome": "Vesuvio",
+  "titolo": "Vesuvio",
+  "qid": "Q524",
+  "disambigua": false,
+  "sitelinks": 136
+ },
+ "stromboli": {
+  "nome": "Stromboli",
+  "titolo": "Isola di Stromboli",
+  "qid": "Q131148",
+  "disambigua": false,
+  "sitelinks": 85
+ },
+ "olympus-mons": {
+  "nome": "Olympus Mons (Marte)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mauna-kea": {
+  "nome": "Mauna Kea",
+  "titolo": "Mauna Kea",
+  "qid": "Q131230",
+  "disambigua": false,
+  "sitelinks": 87
+ },
+ "milano-roma": {
+  "nome": "Distanza Milano–Roma",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "roma-ny": {
+  "nome": "Distanza Roma–New York",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "equatore": {
+  "nome": "Equatore",
+  "titolo": "Equatore",
+  "qid": "Q23538",
+  "disambigua": false,
+  "sitelinks": 164
+ },
+ "gibilterra": {
+  "nome": "Stretto di Gibilterra",
+  "titolo": "Stretto di Gibilterra",
+  "qid": "Q36124",
+  "disambigua": false,
+  "sitelinks": 126
+ },
+ "messina": {
+  "nome": "Stretto di Messina",
+  "titolo": "Stretto di Messina",
+  "qid": "Q134705",
+  "disambigua": false,
+  "sitelinks": 71
+ },
+ "manica": {
+  "nome": "Canale della Manica",
+  "titolo": "La Manica",
+  "qid": "Q34640",
+  "disambigua": false,
+  "sitelinks": 130
+ },
+ "suez": {
+  "nome": "Canale di Suez",
+  "titolo": "Canale di Suez",
+  "qid": "Q899",
+  "disambigua": false,
+  "sitelinks": 177
+ },
+ "panama": {
+  "nome": "Canale di Panama",
+  "titolo": "Canale di Panama",
+  "qid": "Q7350",
+  "disambigua": false,
+  "sitelinks": 162
+ },
+ "gottardo": {
+  "nome": "Galleria del Gottardo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "transiberiana": {
+  "nome": "Ferrovia Transiberiana",
+  "titolo": "Ferrovia Transiberiana",
+  "qid": "Q58767",
+  "disambigua": false,
+  "sitelinks": 95
+ },
+ "route66": {
+  "nome": "Route 66",
+  "titolo": "U.S. Route 66",
+  "qid": "Q79934",
+  "disambigua": false,
+  "sitelinks": 57
+ },
+ "muro-berlino": {
+  "nome": "Muro di Berlino",
+  "titolo": "Muro di Berlino",
+  "qid": "Q5086",
+  "disambigua": false,
+  "sitelinks": 140
+ },
+ "vallo-adriano": {
+  "nome": "Vallo di Adriano",
+  "titolo": "Vallo di Adriano",
+  "qid": "Q57357",
+  "disambigua": false,
+  "sitelinks": 83
+ },
+ "via-appia": {
+  "nome": "Via Appia",
+  "titolo": "Via Appia",
+  "qid": "Q189417",
+  "disambigua": false,
+  "sitelinks": 63
+ },
+ "pista-malpensa": {
+  "nome": "Pista di Malpensa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "protone": {
+  "nome": "Protone",
+  "titolo": "Protone",
+  "qid": "Q2294",
+  "disambigua": false,
+  "sitelinks": 162
+ },
+ "atomo": {
+  "nome": "Atomo di idrogeno",
+  "titolo": "Atomo di idrogeno",
+  "qid": "Q6643508",
+  "disambigua": false,
+  "sitelinks": 43
+ },
+ "molecola-acqua": {
+  "nome": "Molecola d'acqua",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "dna-spessore": {
+  "nome": "Filamento di DNA",
+  "titolo": "DNA",
+  "qid": "Q7430",
+  "disambigua": false,
+  "sitelinks": 189
+ },
+ "luce-verde": {
+  "nome": "Onda di luce verde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "globulo-rosso": {
+  "nome": "Globulo rosso",
+  "titolo": "Eritrocita",
+  "qid": "Q37187",
+  "disambigua": false,
+  "sitelinks": 112
+ },
+ "cellula": {
+  "nome": "Cellula umana",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "polline": {
+  "nome": "Granello di polline",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pixel": {
+  "nome": "Pixel di uno smartphone",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "foglio-spessore": {
+  "nome": "Spessore di un foglio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sale": {
+  "nome": "Granello di sale",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "wifi": {
+  "nome": "Onda del Wi-Fi",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "onda-fm": {
+  "nome": "Onda radio FM",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "caffe-chicco": {
+  "nome": "Chicco di caffè",
+  "titolo": "Chicco di caffè",
+  "qid": "Q153697",
+  "disambigua": false,
+  "sitelinks": 38
+ },
+ "grano": {
+  "nome": "Chicco di grano",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "moneta-cent": {
+  "nome": "Moneta da 1 centesimo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "moneta-2": {
+  "nome": "Moneta da 2 €",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "batteria": {
+  "nome": "Pila stilo AA",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mouse": {
+  "nome": "Mouse",
+  "titolo": "Mouse",
+  "qid": "Q7987",
+  "disambigua": false,
+  "sitelinks": 143
+ },
+ "tastiera": {
+  "nome": "Tastiera",
+  "titolo": "Tastiera",
+  "qid": "Q21941943",
+  "disambigua": true,
+  "sitelinks": 3
+ },
+ "laptop": {
+  "nome": "Laptop",
+  "titolo": "Computer portatile",
+  "qid": "Q3962",
+  "disambigua": false,
+  "sitelinks": 114
+ },
+ "cuffie": {
+  "nome": "Cuffie",
+  "titolo": "Auricolari",
+  "qid": "Q186819",
+  "disambigua": false,
+  "sitelinks": 70
+ },
+ "occhiali": {
+  "nome": "Occhiali",
+  "titolo": "Occhiale",
+  "qid": "Q37501",
+  "disambigua": false,
+  "sitelinks": 146
+ },
+ "scarpa": {
+  "nome": "Scarpa",
+  "titolo": "Scarpa",
+  "qid": "Q22676",
+  "disambigua": false,
+  "sitelinks": 162
+ },
+ "jeans": {
+  "nome": "Jeans",
+  "titolo": "Jeans",
+  "qid": "Q83363",
+  "disambigua": false,
+  "sitelinks": 88
+ },
+ "maglietta": {
+  "nome": "Maglietta",
+  "titolo": "Maglietta",
+  "qid": "Q131151",
+  "disambigua": false,
+  "sitelinks": 87
+ },
+ "forbici": {
+  "nome": "Forbici",
+  "titolo": "Forbici",
+  "qid": "Q40847",
+  "disambigua": false,
+  "sitelinks": 136
+ },
+ "martello": {
+  "nome": "Martello",
+  "titolo": "Martello",
+  "qid": "Q25294",
+  "disambigua": false,
+  "sitelinks": 144
+ },
+ "ombrello": {
+  "nome": "Ombrello",
+  "titolo": "Ombrello",
+  "qid": "Q41607",
+  "disambigua": false,
+  "sitelinks": 128
+ },
+ "righello": {
+  "nome": "Righello",
+  "titolo": "Riga (strumento)",
+  "qid": "Q104555",
+  "disambigua": false,
+  "sitelinks": 84
+ },
+ "sedia": {
+  "nome": "Sedia",
+  "titolo": "Sedia",
+  "qid": "Q15026",
+  "disambigua": false,
+  "sitelinks": 160
+ },
+ "divano": {
+  "nome": "Divano",
+  "titolo": "Divano",
+  "qid": "Q131514",
+  "disambigua": false,
+  "sitelinks": 78
+ },
+ "porta": {
+  "nome": "Porta di casa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "chitarra": {
+  "nome": "Chitarra",
+  "titolo": "Chitarra",
+  "qid": "Q6607",
+  "disambigua": false,
+  "sitelinks": 212
+ },
+ "violino": {
+  "nome": "Violino",
+  "titolo": "Violino",
+  "qid": "Q8355",
+  "disambigua": false,
+  "sitelinks": 170
+ },
+ "palloncino": {
+  "nome": "Palloncino",
+  "titolo": "Palloncino",
+  "qid": "Q643435",
+  "disambigua": false,
+  "sitelinks": 33
+ },
+ "carta-gioco": {
+  "nome": "Carta da gioco",
+  "titolo": "Carte da gioco",
+  "qid": "Q47883",
+  "disambigua": false,
+  "sitelinks": 99
+ },
+ "post-it": {
+  "nome": "Post-it",
+  "titolo": "Post-it",
+  "qid": "Q181331",
+  "disambigua": false,
+  "sitelinks": 38
+ },
+ "cd": {
+  "nome": "CD",
+  "titolo": "Compact disc",
+  "qid": "Q34467",
+  "disambigua": false,
+  "sitelinks": 112
+ },
+ "unghia-area": {
+  "nome": "Unghia del pollice",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mattonella": {
+  "nome": "Mattonella",
+  "titolo": "Piastrella",
+  "qid": "Q468402",
+  "disambigua": false,
+  "sitelinks": 67
+ },
+ "scacchiera": {
+  "nome": "Scacchiera",
+  "titolo": "Scacchiera",
+  "qid": "Q110079",
+  "disambigua": false,
+  "sitelinks": 55
+ },
+ "pannello-solare": {
+  "nome": "Pannello solare",
+  "titolo": "Pannello solare",
+  "qid": "Q3893344",
+  "disambigua": true,
+  "sitelinks": 2
+ },
+ "cartellone": {
+  "nome": "Cartellone pubblicitario",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "monolocale": {
+  "nome": "Monolocale",
+  "titolo": "Monolocale",
+  "qid": "Q1335996",
+  "disambigua": false,
+  "sitelinks": 28
+ },
+ "ettaro": {
+  "nome": "Un ettaro",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cucchiaio": {
+  "nome": "Cucchiaio",
+  "titolo": "Cucchiaio",
+  "qid": "Q81895",
+  "disambigua": false,
+  "sitelinks": 152
+ },
+ "tazza-te": {
+  "nome": "Tazza di tè",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "birra": {
+  "nome": "Birra media",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cartone-latte": {
+  "nome": "Cartone di latte",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pentola": {
+  "nome": "Pentola",
+  "titolo": "Pentola",
+  "qid": "Q2366864",
+  "disambigua": false,
+  "sitelinks": 23
+ },
+ "serbatoio": {
+  "nome": "Serbatoio di un'auto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "acquario": {
+  "nome": "Acquario",
+  "titolo": "Acquario",
+  "qid": "Q3733395",
+  "disambigua": true,
+  "sitelinks": 1
+ },
+ "acqua-giorno": {
+  "nome": "Acqua usata in casa in un giorno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "autobotte": {
+  "nome": "Autobotte",
+  "titolo": "Autocarro",
+  "qid": "Q43193",
+  "disambigua": false,
+  "sitelinks": 115
+ },
+ "hindenburg": {
+  "nome": "Dirigibile Hindenburg",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "petroliera": {
+  "nome": "Petroliera gigante",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "vab": {
+  "nome": "Hangar dei razzi NASA",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cilindrata-125": {
+  "nome": "Motore di uno scooter 125",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cilindrata-panda": {
+  "nome": "Motore di una Panda",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cilindrata-v12": {
+  "nome": "Motore V12 di una Ferrari",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sequoia-sherman": {
+  "nome": "Sequoia General Sherman",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mirtillo": {
+  "nome": "Mirtillo",
+  "titolo": "Mirtillo",
+  "qid": "Q60708120",
+  "disambigua": false,
+  "sitelinks": 15
+ },
+ "spicchio-aglio": {
+  "nome": "Spicchio d'aglio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "zolletta": {
+  "nome": "Zolletta di zucchero",
+  "titolo": "Zolletta di zucchero",
+  "qid": "Q1042920",
+  "disambigua": false,
+  "sitelinks": 28
+ },
+ "castagna": {
+  "nome": "Castagna",
+  "titolo": "Castagna",
+  "qid": "Q773987",
+  "disambigua": false,
+  "sitelinks": 22
+ },
+ "cioccolata": {
+  "nome": "Tavoletta di cioccolato",
+  "titolo": "Tavoletta di cioccolato",
+  "qid": "Q1361086",
+  "disambigua": false,
+  "sitelinks": 31
+ },
+ "pomodoro": {
+  "nome": "Pomodoro",
+  "titolo": "Solanum lycopersicum",
+  "qid": "Q23501",
+  "disambigua": false,
+  "sitelinks": 209
+ },
+ "kiwi": {
+  "nome": "Kiwi",
+  "titolo": "Kiwi",
+  "qid": "Q5574340",
+  "disambigua": true,
+  "sitelinks": 39
+ },
+ "arancia": {
+  "nome": "Arancia",
+  "titolo": "Citrus × sinensis",
+  "qid": "Q3355098",
+  "disambigua": false,
+  "sitelinks": 99
+ },
+ "patata": {
+  "nome": "Patata",
+  "titolo": "Solanum tuberosum",
+  "qid": "Q10998",
+  "disambigua": false,
+  "sitelinks": 202
+ },
+ "pannocchia": {
+  "nome": "Pannocchia",
+  "titolo": "Pannocchia",
+  "qid": "Q148600",
+  "disambigua": false,
+  "sitelinks": 42
+ },
+ "hamburger": {
+  "nome": "Hamburger",
+  "titolo": "Hamburger",
+  "qid": "Q3200265",
+  "disambigua": false,
+  "sitelinks": 17
+ },
+ "panettone": {
+  "nome": "Panettone",
+  "titolo": "Panettone",
+  "qid": "Q854342",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "melone": {
+  "nome": "Melone",
+  "titolo": "Cucumis melo",
+  "qid": "Q81602",
+  "disambigua": false,
+  "sitelinks": 119
+ },
+ "cocco": {
+  "nome": "Noce di cocco",
+  "titolo": "Cocos nucifera",
+  "qid": "Q13187",
+  "disambigua": false,
+  "sitelinks": 156
+ },
+ "uovo-struzzo": {
+  "nome": "Uovo di struzzo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "prosciutto": {
+  "nome": "Coscia di prosciutto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "spaghetto": {
+  "nome": "Spaghetto",
+  "titolo": "Spaghetti",
+  "qid": "Q20026",
+  "disambigua": false,
+  "sitelinks": 94
+ },
+ "occhio": {
+  "nome": "Occhio umano",
+  "titolo": "Occhio",
+  "qid": "Q7364",
+  "disambigua": false,
+  "sitelinks": 262
+ },
+ "cuore-umano": {
+  "nome": "Cuore umano",
+  "titolo": "Cuore umano",
+  "qid": "Q2419844",
+  "disambigua": false,
+  "sitelinks": 29
+ },
+ "fegato": {
+  "nome": "Fegato",
+  "titolo": "Fegato",
+  "qid": "Q9368",
+  "disambigua": false,
+  "sitelinks": 194
+ },
+ "scheletro": {
+  "nome": "Scheletro",
+  "titolo": "Scheletro",
+  "qid": "Q15141604",
+  "disambigua": true,
+  "sitelinks": 2
+ },
+ "stomaco": {
+  "nome": "Stomaco pieno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "vescica": {
+  "nome": "Vescica",
+  "titolo": "Vescica urinaria",
+  "qid": "Q9382",
+  "disambigua": false,
+  "sitelinks": 105
+ },
+ "aria-giorno": {
+  "nome": "Aria respirata in un giorno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "intestino": {
+  "nome": "Intestino",
+  "titolo": "Intestino",
+  "qid": "Q9639",
+  "disambigua": false,
+  "sitelinks": 105
+ },
+ "vasi": {
+  "nome": "Vasi sanguigni di un corpo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "wadlow": {
+  "nome": "Uomo più alto della storia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cervello-elefante": {
+  "nome": "Cervello di elefante",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "scala-mobile": {
+  "nome": "Scala mobile",
+  "titolo": "Scala mobile",
+  "qid": "Q15003",
+  "disambigua": false,
+  "sitelinks": 81
+ },
+ "ascensore-burj": {
+  "nome": "Ascensore del Burj Khalifa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "trattore": {
+  "nome": "Trattore",
+  "titolo": "Trattore agricolo",
+  "qid": "Q39495",
+  "disambigua": false,
+  "sitelinks": 127
+ },
+ "auto-citta": {
+  "nome": "Auto in città",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "scooter": {
+  "nome": "Scooter 50",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tram": {
+  "nome": "Tram",
+  "titolo": "Tram",
+  "qid": "Q3407658",
+  "disambigua": false,
+  "sitelinks": 126
+ },
+ "treno-merci": {
+  "nome": "Treno merci",
+  "titolo": "Treno merci",
+  "qid": "Q954927",
+  "disambigua": false,
+  "sitelinks": 39
+ },
+ "locomotiva": {
+  "nome": "Locomotiva",
+  "titolo": "Locomotiva",
+  "qid": "Q93301",
+  "disambigua": false,
+  "sitelinks": 99
+ },
+ "shinkansen": {
+  "nome": "Shinkansen",
+  "titolo": "Shinkansen",
+  "qid": "Q164338",
+  "disambigua": false,
+  "sitelinks": 77
+ },
+ "maglev-shanghai": {
+  "nome": "Maglev di Shanghai",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "maglev-record": {
+  "nome": "Treno a levitazione (record)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "suv": {
+  "nome": "SUV",
+  "titolo": "Sport utility vehicle",
+  "qid": "Q192152",
+  "disambigua": false,
+  "sitelinks": 61
+ },
+ "fiat500": {
+  "nome": "Utilitaria",
+  "titolo": "Utilitaria",
+  "qid": "Q815423",
+  "disambigua": false,
+  "sitelinks": 23
+ },
+ "ambulanza": {
+  "nome": "Ambulanza",
+  "titolo": "Ambulanza",
+  "qid": "Q180481",
+  "disambigua": false,
+  "sitelinks": 84
+ },
+ "pompieri": {
+  "nome": "Camion dei pompieri",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "moto-gp": {
+  "nome": "Moto da MotoGP",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "bugatti": {
+  "nome": "Hypercar da record",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "thrust": {
+  "nome": "Auto a reazione Thrust SSC",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "motoscafo-record": {
+  "nome": "Motoscafo da record",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "portaerei": {
+  "nome": "Portaerei",
+  "titolo": "Portaerei",
+  "qid": "Q17205",
+  "disambigua": false,
+  "sitelinks": 97
+ },
+ "portacontainer": {
+  "nome": "Nave portacontainer",
+  "titolo": "Nave portacontainer",
+  "qid": "Q17210",
+  "disambigua": false,
+  "sitelinks": 56
+ },
+ "cessna": {
+  "nome": "Aereo da turismo",
+  "titolo": "Aviazione generale",
+  "qid": "Q1571929",
+  "disambigua": false,
+  "sitelinks": 33
+ },
+ "a320": {
+  "nome": "Airbus A320",
+  "titolo": "Famiglia Airbus A320",
+  "qid": "Q6475",
+  "disambigua": false,
+  "sitelinks": 71
+ },
+ "a380": {
+  "nome": "Airbus A380",
+  "titolo": "Airbus A380",
+  "qid": "Q5830",
+  "disambigua": false,
+  "sitelinks": 102
+ },
+ "ala-747": {
+  "nome": "Ala di un Boeing 747",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "concorde": {
+  "nome": "Concorde",
+  "titolo": "Concorde",
+  "qid": "Q6505",
+  "disambigua": false,
+  "sitelinks": 87
+ },
+ "sr71": {
+  "nome": "Aereo spia SR-71",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "x15": {
+  "nome": "Aereo-razzo X-15",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "baumgartner": {
+  "nome": "Salto di Baumgartner",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "paracadute-aperto": {
+  "nome": "Paracadute aperto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "saturn-v": {
+  "nome": "Razzo Saturn V",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "falcon9": {
+  "nome": "Razzo Falcon 9",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "hubble": {
+  "nome": "Telescopio Hubble",
+  "titolo": "Telescopio spaziale Hubble",
+  "qid": "Q2513",
+  "disambigua": false,
+  "sitelinks": 115
+ },
+ "curiosity": {
+  "nome": "Rover Curiosity",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sputnik": {
+  "nome": "Sputnik 1",
+  "titolo": "Sputnik 1",
+  "qid": "Q80811",
+  "disambigua": false,
+  "sitelinks": 94
+ },
+ "pannelli-iss": {
+  "nome": "Pannelli solari della ISS",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tennis-pallina": {
+  "nome": "Pallina da tennis",
+  "titolo": "Tennis",
+  "qid": "Q847",
+  "disambigua": false,
+  "sitelinks": 212
+ },
+ "servizio-tennis": {
+  "nome": "Servizio di tennis (record)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "volano": {
+  "nome": "Volano da badminton",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "racchetta-badminton": {
+  "nome": "Racchetta da badminton",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pallone-basket": {
+  "nome": "Pallone da basket",
+  "titolo": "Pallone da pallacanestro",
+  "qid": "Q810345",
+  "disambigua": false,
+  "sitelinks": 34
+ },
+ "pallone-volley": {
+  "nome": "Pallone da pallavolo",
+  "titolo": "Pallone da pallavolo",
+  "qid": "Q927924",
+  "disambigua": false,
+  "sitelinks": 28
+ },
+ "palla-rugby": {
+  "nome": "Palla da rugby",
+  "titolo": "Pallone da rugby",
+  "qid": "Q2881344",
+  "disambigua": false,
+  "sitelinks": 14
+ },
+ "bersaglio": {
+  "nome": "Bersaglio per freccette",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "freccia": {
+  "nome": "Freccia (arco olimpico)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "bilanciere": {
+  "nome": "Bilanciere olimpico",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "giavellotto": {
+  "nome": "Giavellotto",
+  "titolo": "Giavellotto",
+  "qid": "Q3757641",
+  "disambigua": false,
+  "sitelinks": 42
+ },
+ "sci": {
+  "nome": "Sci",
+  "titolo": "Sci",
+  "qid": "Q130949",
+  "disambigua": false,
+  "sitelinks": 106
+ },
+ "snowboard": {
+  "nome": "Snowboard",
+  "titolo": "Snowboard",
+  "qid": "Q178131",
+  "disambigua": false,
+  "sitelinks": 74
+ },
+ "surf": {
+  "nome": "Tavola da surf",
+  "titolo": "Tavola da surf",
+  "qid": "Q457689",
+  "disambigua": false,
+  "sitelinks": 31
+ },
+ "pista-atletica": {
+  "nome": "Pista di atletica",
+  "titolo": "Pista di atletica leggera",
+  "qid": "Q1004435",
+  "disambigua": false,
+  "sitelinks": 17
+ },
+ "mezza-maratona": {
+  "nome": "Mezza maratona",
+  "titolo": "Mezza maratona",
+  "qid": "Q215677",
+  "disambigua": false,
+  "sitelinks": 44
+ },
+ "campo-golf": {
+  "nome": "Campo da golf",
+  "titolo": "Campo da golf",
+  "qid": "Q1048525",
+  "disambigua": false,
+  "sitelinks": 36
+ },
+ "pista-hockey": {
+  "nome": "Pista da hockey",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ring": {
+  "nome": "Ring da boxe",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tavolo-pingpong": {
+  "nome": "Tavolo da ping pong",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "biliardo": {
+  "nome": "Tavolo da biliardo",
+  "titolo": "Biliardo",
+  "qid": "Q3341285",
+  "disambigua": false,
+  "sitelinks": 94
+ },
+ "campo-padel": {
+  "nome": "Campo da padel",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "jogging": {
+  "nome": "Corsa leggera",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "nuotatore": {
+  "nome": "Nuotatore olimpico",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pattinatore": {
+  "nome": "Pattinatore di velocità",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "bob": {
+  "nome": "Bob",
+  "titolo": "Bob",
+  "qid": "Q177275",
+  "disambigua": false,
+  "sitelinks": 78
+ },
+ "bici-record": {
+  "nome": "Bicicletta più veloce (record)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pit-stop": {
+  "nome": "Pit stop di Formula 1",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "partita-basket": {
+  "nome": "Partita di basket",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "partita-rugby": {
+  "nome": "Partita di rugby",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "partita-tennis-lunga": {
+  "nome": "Partita di tennis più lunga",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tour": {
+  "nome": "Tour de France",
+  "titolo": "Tour de France",
+  "qid": "Q33881",
+  "disambigua": false,
+  "sitelinks": 115
+ },
+ "vendee": {
+  "nome": "Giro del mondo in barca a vela (record)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "apnea": {
+  "nome": "Apnea più lunga",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "secondo": {
+  "nome": "Un secondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "minuto": {
+  "nome": "Un minuto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mese": {
+  "nome": "Un mese",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stagione": {
+  "nome": "Una stagione",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "decennio": {
+  "nome": "Un decennio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "secolo": {
+  "nome": "Un secolo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "millennio": {
+  "nome": "Un millennio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cpu": {
+  "nome": "Ciclo di un processore",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "muone": {
+  "nome": "Vita di un muone",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "fulmine": {
+  "nome": "Scarica di un fulmine",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "polonio": {
+  "nome": "Emivita del Polonio-214",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "scatto-foto": {
+  "nome": "Scatto fotografico",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ali-colibri": {
+  "nome": "Battito d'ali di un colibrì",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ping": {
+  "nome": "Ping su internet",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "fotogramma": {
+  "nome": "Fotogramma di un film",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "reazione": {
+  "nome": "Tempo di reazione",
+  "titolo": "Riflesso nervoso",
+  "qid": "Q16596583",
+  "disambigua": false,
+  "sitelinks": 1
+ },
+ "respiro": {
+  "nome": "Un respiro",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "spot": {
+  "nome": "Spot pubblicitario",
+  "titolo": "Pubblicità televisiva",
+  "qid": "Q854995",
+  "disambigua": false,
+  "sitelinks": 46
+ },
+ "denti": {
+  "nome": "Lavarsi i denti",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "risotto": {
+  "nome": "Risotto",
+  "titolo": "Risotto",
+  "qid": "Q208105",
+  "disambigua": false,
+  "sitelinks": 66
+ },
+ "pane-forno": {
+  "nome": "Pane in forno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "episodio": {
+  "nome": "Episodio di una serie TV",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ciclo-sonno": {
+  "nome": "Ciclo del sonno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ragu": {
+  "nome": "Ragù",
+  "titolo": "Ragù",
+  "qid": "Q5571808",
+  "disambigua": false,
+  "sitelinks": 26
+ },
+ "ricarica": {
+  "nome": "Ricarica di uno smartphone",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "roma-milano-treno": {
+  "nome": "Roma–Milano in Frecciarossa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "volo-lungo": {
+  "nome": "Volo più lungo del mondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lievitazione": {
+  "nome": "Lievitazione della pizza",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "senza-acqua": {
+  "nome": "Sopravvivere senza bere",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "rinnovo-pelle": {
+  "nome": "Rinnovo della pelle",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "crescita": {
+  "nome": "Diventare adulti",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "legislatura": {
+  "nome": "Legislatura italiana",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "duomo-milano": {
+  "nome": "Costruzione del Duomo di Milano",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sagrada": {
+  "nome": "Costruzione della Sagrada Família",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "prima-guerra": {
+  "nome": "Prima guerra mondiale",
+  "titolo": "Prima guerra mondiale",
+  "qid": "Q361",
+  "disambigua": false,
+  "sitelinks": 267
+ },
+ "peste": {
+  "nome": "Peste nera",
+  "titolo": "Peste nera",
+  "qid": "Q42005",
+  "disambigua": false,
+  "sitelinks": 130
+ },
+ "marco-polo": {
+  "nome": "Viaggio di Marco Polo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "guerra-fredda": {
+  "nome": "Guerra fredda",
+  "titolo": "Guerra fredda",
+  "qid": "Q8683",
+  "disambigua": false,
+  "sitelinks": 209
+ },
+ "elisabetta": {
+  "nome": "Regno di Elisabetta II",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pio-ix": {
+  "nome": "Pontificato di Pio IX",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "regno-italia": {
+  "nome": "Regno d'Italia",
+  "titolo": "Regno d'Italia",
+  "qid": "Q2643575",
+  "disambigua": false,
+  "sitelinks": 6
+ },
+ "bizantino": {
+  "nome": "Impero bizantino",
+  "titolo": "Impero bizantino",
+  "qid": "Q12544",
+  "disambigua": false,
+  "sitelinks": 192
+ },
+ "medioevo": {
+  "nome": "Medioevo",
+  "titolo": "Medioevo",
+  "qid": "Q12554",
+  "disambigua": false,
+  "sitelinks": 205
+ },
+ "scrittura": {
+  "nome": "Invenzione della scrittura",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "agricoltura": {
+  "nome": "Nascita dell'agricoltura",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lascaux": {
+  "nome": "Pitture di Lascaux",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lucy": {
+  "nome": "Lucy, l'australopiteco",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "primi-dinosauri": {
+  "nome": "Primi dinosauri",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "prime-piante": {
+  "nome": "Prime piante sulla terraferma",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "prima-vita": {
+  "nome": "Prime forme di vita",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "radon": {
+  "nome": "Emivita del Radon-222",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "iodio": {
+  "nome": "Emivita dello Iodio-131",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "neutrone": {
+  "nome": "Vita di un neutrone libero",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "plutonio": {
+  "nome": "Emivita del Plutonio-239",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "uranio": {
+  "nome": "Emivita dell'Uranio-238",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stella-massiccia": {
+  "nome": "Vita di una stella gigante",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "bambu-fiore": {
+  "nome": "Fioritura del bambù",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sequoia-eta": {
+  "nome": "Vita di una sequoia gigante",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "matusalemme": {
+  "nome": "Pino \"Matusalemme\"",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stalattite": {
+  "nome": "Crescita di una stalattite",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "himalaya": {
+  "nome": "Crescita dell'Himalaya",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "crescita-bambino": {
+  "nome": "Crescita di un bambino",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "erba": {
+  "nome": "Crescita dell'erba",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "kudzu": {
+  "nome": "Kudzu (pianta rampicante)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "jakobshavn": {
+  "nome": "Ghiacciaio più veloce",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stella-marina": {
+  "nome": "Stella marina",
+  "titolo": "Asteroidea",
+  "qid": "Q25349",
+  "disambigua": false,
+  "sitelinks": 105
+ },
+ "impulso-nervoso": {
+  "nome": "Impulso nervoso",
+  "titolo": "Segnale bioelettrico",
+  "qid": "Q3954269",
+  "disambigua": false,
+  "sitelinks": 1
+ },
+ "corrente-golfo": {
+  "nome": "Corrente del Golfo",
+  "titolo": "Corrente del Golfo",
+  "qid": "Q130905",
+  "disambigua": false,
+  "sitelinks": 84
+ },
+ "uragano": {
+  "nome": "Uragano di categoria 5",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tsunami": {
+  "nome": "Tsunami",
+  "titolo": "Maremoto",
+  "qid": "Q8070",
+  "disambigua": false,
+  "sitelinks": 185
+ },
+ "onda-sismica": {
+  "nome": "Onda sismica P",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "shot": {
+  "nome": "Bicchierino",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "yogurt": {
+  "nome": "Vasetto di yogurt",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cappuccino": {
+  "nome": "Cappuccino",
+  "titolo": "Cappuccino",
+  "qid": "Q1034884",
+  "disambigua": true,
+  "sitelinks": 6
+ },
+ "valigia": {
+  "nome": "Valigia da cabina",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tanica": {
+  "nome": "Tanica",
+  "titolo": "Tanica",
+  "qid": "Q168838",
+  "disambigua": false,
+  "sitelinks": 19
+ },
+ "fusto-birra": {
+  "nome": "Fusto di birra",
+  "titolo": "Fusto di birra",
+  "qid": "Q947211",
+  "disambigua": false,
+  "sitelinks": 24
+ },
+ "damigiana": {
+  "nome": "Damigiana",
+  "titolo": "Damigiana",
+  "qid": "Q23660",
+  "disambigua": false,
+  "sitelinks": 26
+ },
+ "forno": {
+  "nome": "Forno di casa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "barrique": {
+  "nome": "Barrique",
+  "titolo": "Barrique",
+  "qid": "Q808963",
+  "disambigua": false,
+  "sitelinks": 28
+ },
+ "bidone": {
+  "nome": "Bidone della spazzatura",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "frigorifero": {
+  "nome": "Frigorifero",
+  "titolo": "Frigorifero",
+  "qid": "Q37828",
+  "disambigua": false,
+  "sitelinks": 143
+ },
+ "bagagliaio": {
+  "nome": "Bagagliaio di un'auto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "materasso": {
+  "nome": "Materasso matrimoniale",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "armadio": {
+  "nome": "Armadio",
+  "titolo": "Armadio",
+  "qid": "Q106106",
+  "disambigua": false,
+  "sitelinks": 71
+ },
+ "cassonetto": {
+  "nome": "Cassonetto",
+  "titolo": "Cassonetto",
+  "qid": "Q8703132",
+  "disambigua": false,
+  "sitelinks": 9
+ },
+ "ascensore-cabina": {
+  "nome": "Cabina dell'ascensore",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "furgone": {
+  "nome": "Furgone",
+  "titolo": "Furgone",
+  "qid": "Q193468",
+  "disambigua": false,
+  "sitelinks": 66
+ },
+ "piscina-casa": {
+  "nome": "Piscina di casa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "rimorchio": {
+  "nome": "Rimorchio di un tir",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "aula": {
+  "nome": "Aula scolastica",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "piscina-25": {
+  "nome": "Piscina da 25 metri",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "niagara": {
+  "nome": "Cascate del Niagara in un secondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "oro-mondo": {
+  "nome": "Tutto l'oro mai estratto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pantheon": {
+  "nome": "Pantheon",
+  "titolo": "Pantheon",
+  "qid": "Q3376141",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "amazzoni-secondo": {
+  "nome": "Rio delle Amazzoni in un secondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "petrolio-giorno": {
+  "nome": "Petrolio estratto nel mondo in un giorno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tre-gole": {
+  "nome": "Cemento della diga delle Tre Gole",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "po-giorno": {
+  "nome": "Acqua del Po in un giorno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "vajont": {
+  "nome": "Frana del Vajont",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "orta": {
+  "nome": "Lago d'Orta",
+  "titolo": "Lago d'Orta",
+  "qid": "Q63141",
+  "disambigua": false,
+  "sitelinks": 40
+ },
+ "bracciano": {
+  "nome": "Lago di Bracciano",
+  "titolo": "Lago di Bracciano",
+  "qid": "Q896551",
+  "disambigua": false,
+  "sitelinks": 34
+ },
+ "costanza": {
+  "nome": "Lago di Costanza",
+  "titolo": "Lago di Costanza",
+  "qid": "Q4127",
+  "disambigua": false,
+  "sitelinks": 100
+ },
+ "erie": {
+  "nome": "Lago Erie",
+  "titolo": "Lago Erie",
+  "qid": "Q5492",
+  "disambigua": false,
+  "sitelinks": 102
+ },
+ "huron": {
+  "nome": "Lago Huron",
+  "titolo": "Lago Huron",
+  "qid": "Q1383",
+  "disambigua": false,
+  "sitelinks": 100
+ },
+ "malawi": {
+  "nome": "Lago Malawi",
+  "titolo": "Lago Malawi",
+  "qid": "Q5532",
+  "disambigua": false,
+  "sitelinks": 107
+ },
+ "cumulonembo": {
+  "nome": "Nube temporalesca",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mare-nord": {
+  "nome": "Mare del Nord",
+  "titolo": "Mare del Nord",
+  "qid": "Q1693",
+  "disambigua": false,
+  "sitelinks": 195
+ },
+ "oceano-antartico": {
+  "nome": "Oceano Antartico",
+  "titolo": "Oceano Antartico",
+  "qid": "Q7354",
+  "disambigua": false,
+  "sitelinks": 197
+ },
+ "struzzo": {
+  "nome": "Struzzo",
+  "titolo": "Struthio camelus",
+  "qid": "Q17592",
+  "disambigua": false,
+  "sitelinks": 149
+ },
+ "squalo-mako": {
+  "nome": "Squalo mako",
+  "titolo": "Isurus oxyrinchus",
+  "qid": "Q192158",
+  "disambigua": false,
+  "sitelinks": 46
+ },
+ "pinguino-papua": {
+  "nome": "Pinguino papua",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cavallo-corsa": {
+  "nome": "Cavallo da corsa",
+  "titolo": "Ippica",
+  "qid": "Q187916",
+  "disambigua": false,
+  "sitelinks": 84
+ },
+ "levriero": {
+  "nome": "Levriero",
+  "titolo": "Levriero",
+  "qid": "Q39344",
+  "disambigua": false,
+  "sitelinks": 49
+ },
+ "gazzella": {
+  "nome": "Gazzella",
+  "titolo": "Gazzella",
+  "qid": "Q29001815",
+  "disambigua": false,
+  "sitelinks": 35
+ },
+ "mamba": {
+  "nome": "Mamba nero",
+  "titolo": "Dendroaspis polylepis",
+  "qid": "Q188690",
+  "disambigua": false,
+  "sitelinks": 71
+ },
+ "basilisco": {
+  "nome": "Basilisco",
+  "titolo": "Basilisco",
+  "qid": "Q19689907",
+  "disambigua": true,
+  "sitelinks": 5
+ },
+ "pipistrello-coda-libera": {
+  "nome": "Pipistrello dalla coda libera",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sterna": {
+  "nome": "Sterna artica",
+  "titolo": "Sterna paradisaea",
+  "qid": "Q26800",
+  "disambigua": false,
+  "sitelinks": 74
+ },
+ "monarca": {
+  "nome": "Farfalla monarca",
+  "titolo": "Danaus plexippus",
+  "qid": "Q212398",
+  "disambigua": false,
+  "sitelinks": 64
+ },
+ "monopattino": {
+  "nome": "Monopattino elettrico",
+  "titolo": "Monopattino elettrico",
+  "qid": "Q23504115",
+  "disambigua": false,
+  "sitelinks": 39
+ },
+ "marcia": {
+  "nome": "Marcia olimpica",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ascensore-casa": {
+  "nome": "Ascensore di casa",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "aliscafo": {
+  "nome": "Aliscafo",
+  "titolo": "Aliscafo",
+  "qid": "Q657819",
+  "disambigua": false,
+  "sitelinks": 35
+ },
+ "metro": {
+  "nome": "Metropolitana",
+  "titolo": "Metropolitana",
+  "qid": "Q5503",
+  "disambigua": false,
+  "sitelinks": 124
+ },
+ "treno-regionale": {
+  "nome": "Treno regionale",
+  "titolo": "Treno regionale",
+  "qid": "Q14626453",
+  "disambigua": false,
+  "sitelinks": 29
+ },
+ "montagne-russe": {
+  "nome": "Montagne russe più veloci",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tiro-calcio": {
+  "nome": "Tiro potente nel calcio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tiro-hockey": {
+  "nome": "Tiro di hockey (record)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sci-velocita": {
+  "nome": "Sci di velocità (record)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "brezza": {
+  "nome": "Brezza leggera",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "grandine": {
+  "nome": "Chicco di grandine grosso",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "raffica": {
+  "nome": "Raffica di vento più forte",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "piroclastico": {
+  "nome": "Flusso piroclastico",
+  "titolo": "Colata piroclastica",
+  "qid": "Q221616",
+  "disambigua": false,
+  "sitelinks": 54
+ },
+ "duna": {
+  "nome": "Duna del deserto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "aletsch": {
+  "nome": "Ghiacciaio dell'Aletsch",
+  "titolo": "Ghiacciaio dell'Aletsch",
+  "qid": "Q204658",
+  "disambigua": false,
+  "sitelinks": 54
+ },
+ "polo-magnetico": {
+  "nome": "Polo nord magnetico",
+  "titolo": "Polo nord",
+  "qid": "Q934",
+  "disambigua": false,
+  "sitelinks": 173
+ },
+ "placca-pacifico": {
+  "nome": "Placca del Pacifico",
+  "titolo": "Placca pacifica",
+  "qid": "Q205411",
+  "disambigua": false,
+  "sitelinks": 55
+ },
+ "elettrone": {
+  "nome": "Elettrone nell'atomo di idrogeno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lhc": {
+  "nome": "Protoni nel CERN (LHC)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "molecole-aria": {
+  "nome": "Molecole dell'aria",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "perseidi": {
+  "nome": "Stelle cadenti (Perseidi)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "box-doccia": {
+  "nome": "Box doccia",
+  "titolo": "Doccia",
+  "qid": "Q7863",
+  "disambigua": false,
+  "sitelinks": 64
+ },
+ "asciugamano": {
+  "nome": "Telo da bagno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lavagna": {
+  "nome": "Lavagna di scuola",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "murano": {
+  "nome": "Isola di Murano",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mura-aureliane": {
+  "nome": "Roma dentro le Mura Aureliane",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "firenze": {
+  "nome": "Comune di Firenze",
+  "titolo": "Comune di Firenze",
+  "qid": "Q3685389",
+  "disambigua": true,
+  "sitelinks": 1
+ },
+ "parigi": {
+  "nome": "Parigi",
+  "titolo": "Parigi",
+  "qid": "Q90",
+  "disambigua": false,
+  "sitelinks": 367
+ },
+ "torino": {
+  "nome": "Comune di Torino",
+  "titolo": "Torino",
+  "qid": "Q495",
+  "disambigua": false,
+  "sitelinks": 180
+ },
+ "palermo": {
+  "nome": "Comune di Palermo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "laguna": {
+  "nome": "Laguna di Venezia",
+  "titolo": "Laguna di Venezia",
+  "qid": "Q76925",
+  "disambigua": false,
+  "sitelinks": 53
+ },
+ "new-york": {
+  "nome": "New York",
+  "titolo": "New York",
+  "qid": "Q60",
+  "disambigua": false,
+  "sitelinks": 326
+ },
+ "berlino": {
+  "nome": "Berlino",
+  "titolo": "Berlino",
+  "qid": "Q64",
+  "disambigua": false,
+  "sitelinks": 334
+ },
+ "mosca-citta": {
+  "nome": "Mosca",
+  "titolo": "Mosca",
+  "qid": "Q454617",
+  "disambigua": true,
+  "sitelinks": 12
+ },
+ "pechino": {
+  "nome": "Pechino",
+  "titolo": "Pechino",
+  "qid": "Q956",
+  "disambigua": false,
+  "sitelinks": 307
+ },
+ "alpi": {
+  "nome": "Alpi",
+  "titolo": "Alpi",
+  "qid": "Q1286",
+  "disambigua": false,
+  "sitelinks": 215
+ },
+ "tirreno": {
+  "nome": "Mar Tirreno",
+  "titolo": "Mar Tirreno",
+  "qid": "Q38882",
+  "disambigua": false,
+  "sitelinks": 112
+ },
+ "california": {
+  "nome": "California",
+  "titolo": "California",
+  "qid": "Q99",
+  "disambigua": false,
+  "sitelinks": 290
+ },
+ "texas": {
+  "nome": "Texas",
+  "titolo": "Texas",
+  "qid": "Q1439",
+  "disambigua": false,
+  "sitelinks": 262
+ },
+ "alaska": {
+  "nome": "Alaska",
+  "titolo": "Alaska",
+  "qid": "Q797",
+  "disambigua": false,
+  "sitelinks": 265
+ },
+ "siberia": {
+  "nome": "Siberia",
+  "titolo": "Siberia",
+  "qid": "Q5428",
+  "disambigua": false,
+  "sitelinks": 185
+ },
+ "laboratorio-freddo": {
+  "nome": "Il freddo più estremo mai creato",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "bose-einstein": {
+  "nome": "Condensato di Bose-Einstein",
+  "titolo": "Condensato di Bose-Einstein",
+  "qid": "Q46202",
+  "disambigua": false,
+  "sitelinks": 66
+ },
+ "boomerang": {
+  "nome": "Nebulosa Boomerang",
+  "titolo": "Nebulosa Boomerang",
+  "qid": "Q860979",
+  "disambigua": false,
+  "sitelinks": 34
+ },
+ "elio-liquido": {
+  "nome": "Elio liquido",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "jwst": {
+  "nome": "Telescopio James Webb",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "idrogeno-liquido": {
+  "nome": "Idrogeno liquido",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "neon-liquido": {
+  "nome": "Neon liquido",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "azoto-liquido": {
+  "nome": "Azoto liquido",
+  "titolo": "Azoto liquido",
+  "qid": "Q1139370",
+  "disambigua": false,
+  "sitelinks": 34
+ },
+ "ossigeno-liquido": {
+  "nome": "Ossigeno liquido",
+  "titolo": "Ossigeno liquido",
+  "qid": "Q618153",
+  "disambigua": false,
+  "sitelinks": 48
+ },
+ "superconduttore": {
+  "nome": "Superconduttore ad alta temperatura",
+  "titolo": "Superconduttività",
+  "qid": "Q124131",
+  "disambigua": false,
+  "sitelinks": 84
+ },
+ "gnl": {
+  "nome": "Gas naturale liquefatto",
+  "titolo": "Gas naturale liquefatto",
+  "qid": "Q358333",
+  "disambigua": false,
+  "sitelinks": 54
+ },
+ "alcol-congela": {
+  "nome": "Alcol che congela",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mesosfera": {
+  "nome": "Parte più fredda dell'atmosfera",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ghiaccio-secco": {
+  "nome": "Ghiaccio secco",
+  "titolo": "Ghiaccio secco",
+  "qid": "Q194306",
+  "disambigua": false,
+  "sitelinks": 56
+ },
+ "oymyakon": {
+  "nome": "Oymyakon, Siberia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "aereo-quota": {
+  "nome": "Aria fuori da un aereo in volo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mercurio-congela": {
+  "nome": "Mercurio (metallo) che congela",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "congelatore": {
+  "nome": "Congelatore",
+  "titolo": "Congelatore",
+  "qid": "Q2487743",
+  "disambigua": false,
+  "sitelinks": 27
+ },
+ "gelato-temp": {
+  "nome": "Gelato in vaschetta",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "acqua-mare-congela": {
+  "nome": "Acqua di mare che congela",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ghiaccio-fonde": {
+  "nome": "Ghiaccio che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "vino-rosso": {
+  "nome": "Vino rosso servito",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stanza-temp": {
+  "nome": "Stanza riscaldata",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cioccolato-fonde": {
+  "nome": "Cioccolato che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "febbre": {
+  "nome": "Febbre alta",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "death-valley": {
+  "nome": "Death Valley",
+  "titolo": "Death Valley",
+  "qid": "Q439071",
+  "disambigua": true,
+  "sitelinks": 12
+ },
+ "sabbia-estate": {
+  "nome": "Sabbia al sole d'estate",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cera-fonde": {
+  "nome": "Cera di candela che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sauna": {
+  "nome": "Sauna",
+  "titolo": "Sauna",
+  "qid": "Q57036",
+  "disambigua": false,
+  "sitelinks": 80
+ },
+ "acqua-bolle": {
+  "nome": "Acqua che bolle",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pentola-pressione": {
+  "nome": "Pentola a pressione",
+  "titolo": "Pentola a pressione",
+  "qid": "Q271997",
+  "disambigua": false,
+  "sitelinks": 64
+ },
+ "batteri-termofili": {
+  "nome": "Batteri più resistenti al caldo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "solfatara": {
+  "nome": "Fumarole della Solfatara",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "olio-frittura": {
+  "nome": "Olio per friggere",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "carta-brucia": {
+  "nome": "Carta che prende fuoco",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stagno-fonde": {
+  "nome": "Stagno che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "piombo-fonde": {
+  "nome": "Piombo che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sorgente-idrotermale": {
+  "nome": "Sorgente idrotermale sul fondo del mare",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "forno-pizza": {
+  "nome": "Forno a legna per la pizza",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "alluminio-fonde": {
+  "nome": "Alluminio che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "magma": {
+  "nome": "Magma riolitico",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "candela-fiamma": {
+  "nome": "Fiamma di una candela",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "oro-fonde": {
+  "nome": "Oro che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lava": {
+  "nome": "Lava",
+  "titolo": "Lava",
+  "qid": "Q40157",
+  "disambigua": false,
+  "sitelinks": 108
+ },
+ "ceramica": {
+  "nome": "Forno per la ceramica",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "termosfera": {
+  "nome": "Termosfera",
+  "titolo": "Termosfera",
+  "qid": "Q178043",
+  "disambigua": false,
+  "sitelinks": 75
+ },
+ "ferro-fonde": {
+  "nome": "Ferro che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "rientro-shuttle": {
+  "nome": "Scudo termico al rientro dallo spazio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "fiamma-gas": {
+  "nome": "Fiamma del fornello a gas",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "filamento": {
+  "nome": "Filamento di una lampadina",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cannello": {
+  "nome": "Cannello ossiacetilenico",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tungsteno-fonde": {
+  "nome": "Tungsteno che fonde",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "kelt9b": {
+  "nome": "Pianeta KELT-9b",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "saldatura-arco": {
+  "nome": "Arco elettrico per saldare",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "rigel": {
+  "nome": "Rigel",
+  "titolo": "Rigel",
+  "qid": "Q12126",
+  "disambigua": false,
+  "sitelinks": 80
+ },
+ "corona-solare": {
+  "nome": "Corona solare",
+  "titolo": "Corona solare",
+  "qid": "Q170754",
+  "disambigua": false,
+  "sitelinks": 70
+ },
+ "iter": {
+  "nome": "Plasma del reattore a fusione ITER",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "big-bang-secondo": {
+  "nome": "Universo a 1 secondo dal Big Bang",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "supernova": {
+  "nome": "Nucleo di una supernova",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lhc-temp": {
+  "nome": "Collisioni nell'acceleratore LHC",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "planck": {
+  "nome": "Temperatura di Planck",
+  "titolo": "Temperatura di Planck",
+  "qid": "Q720055",
+  "disambigua": false,
+  "sitelinks": 39
+ },
+ "acqua-rubinetto": {
+  "nome": "Un litro d'acqua del rubinetto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "fotocopia": {
+  "nome": "Fotocopia",
+  "titolo": "Fotocopiatrice",
+  "qid": "Q185369",
+  "disambigua": false,
+  "sitelinks": 63
+ },
+ "kwh": {
+  "nome": "Un kWh di elettricità",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cornetto": {
+  "nome": "Cornetto al bar",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "benzina": {
+  "nome": "Un litro di benzina",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "biglietto-metro": {
+  "nome": "Biglietto della metro",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "gelato-cono": {
+  "nome": "Cono gelato",
+  "titolo": "Cono gelato",
+  "qid": "Q1156634",
+  "disambigua": false,
+  "sitelinks": 32
+ },
+ "panino": {
+  "nome": "Panino al bar",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cinema": {
+  "nome": "Biglietto del cinema",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "streaming": {
+  "nome": "Abbonamento streaming",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "taglio-capelli": {
+  "nome": "Taglio di capelli",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "videogioco": {
+  "nome": "Videogioco nuovo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "frecciarossa-biglietto": {
+  "nome": "Biglietto Roma–Milano in alta velocità",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "visita-medica": {
+  "nome": "Visita medica privata",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "smartwatch": {
+  "nome": "Smartwatch",
+  "titolo": "Smartwatch",
+  "qid": "Q5362345",
+  "disambigua": false,
+  "sitelinks": 59
+ },
+ "console": {
+  "nome": "Console per videogiochi",
+  "titolo": "Console (videogiochi)",
+  "qid": "Q8076",
+  "disambigua": false,
+  "sitelinks": 82
+ },
+ "stipendio": {
+  "nome": "Stipendio medio netto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "matrimonio": {
+  "nome": "Matrimonio",
+  "titolo": "Matrimonio",
+  "qid": "Q8445",
+  "disambigua": false,
+  "sitelinks": 239
+ },
+ "ferrari": {
+  "nome": "Ferrari",
+  "titolo": "Ferrari",
+  "qid": "Q27586",
+  "disambigua": false,
+  "sitelinks": 98
+ },
+ "jet-privato": {
+  "nome": "Jet privato",
+  "titolo": "Jet privato",
+  "qid": "Q139889797",
+  "disambigua": false,
+  "sitelinks": 1
+ },
+ "ronaldo": {
+  "nome": "Trasferimento di Ronaldo alla Juventus",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "neymar": {
+  "nome": "Trasferimento di Neymar al PSG",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "salvator-mundi": {
+  "nome": "Quadro più costoso mai venduto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "debito-italia": {
+  "nome": "Debito pubblico italiano",
+  "titolo": "Dati macroeconomici italiani",
+  "qid": "Q3702970",
+  "disambigua": false,
+  "sitelinks": 1
+ },
+ "pil-mondo": {
+  "nome": "PIL del mondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "rinoceronte-nord": {
+  "nome": "Rinoceronti bianchi del nord",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "squadra-calcio": {
+  "nome": "Una squadra di calcio in campo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "morterone": {
+  "nome": "Morterone",
+  "titolo": "Morterone",
+  "qid": "Q43050",
+  "disambigua": false,
+  "sitelinks": 51
+ },
+ "pitcairn": {
+  "nome": "Isole Pitcairn",
+  "titolo": "Isole Pitcairn",
+  "qid": "Q35672",
+  "disambigua": false,
+  "sitelinks": 158
+ },
+ "orsi-marsicani": {
+  "nome": "Orsi marsicani",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "onu": {
+  "nome": "Paesi dell'ONU",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "senatori": {
+  "nome": "Senatori eletti",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "deputati": {
+  "nome": "Deputati",
+  "titolo": "Deputato",
+  "qid": "Q1055894",
+  "disambigua": false,
+  "sitelinks": 37
+ },
+ "europarlamento": {
+  "nome": "Parlamentari europei",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "gorilla-montagna": {
+  "nome": "Gorilla di montagna",
+  "titolo": "Gorilla beringei beringei",
+  "qid": "Q737878",
+  "disambigua": false,
+  "sitelinks": 48
+ },
+ "lince-iberica": {
+  "nome": "Lince iberica",
+  "titolo": "Lynx pardinus",
+  "qid": "Q129727",
+  "disambigua": false,
+  "sitelinks": 81
+ },
+ "lupi-italia": {
+  "nome": "Lupi in Italia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "legione": {
+  "nome": "Soldati di una legione romana",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "comuni-italiani": {
+  "nome": "Comuni italiani",
+  "titolo": "Comuni d'Italia",
+  "qid": "Q3248486",
+  "disambigua": false,
+  "sitelinks": 12
+ },
+ "stelle-visibili": {
+  "nome": "Stelle visibili a occhio nudo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "alveare": {
+  "nome": "Api in un alveare",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "maratona-ny": {
+  "nome": "Maratona di New York",
+  "titolo": "Maratona di New York",
+  "qid": "Q752138",
+  "disambigua": false,
+  "sitelinks": 40
+ },
+ "san-siro": {
+  "nome": "San Siro pieno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "woodstock": {
+  "nome": "Woodstock",
+  "titolo": "Festival di Woodstock",
+  "qid": "Q164815",
+  "disambigua": false,
+  "sitelinks": 63
+ },
+ "roma-antica": {
+  "nome": "Roma antica",
+  "titolo": "Roma (città antica)",
+  "qid": "Q18287233",
+  "disambigua": false,
+  "sitelinks": 4
+ },
+ "amazon-dipendenti": {
+  "nome": "Dipendenti di Amazon",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "super-bowl": {
+  "nome": "Spettatori del Super Bowl in TV",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mondo-anno-1": {
+  "nome": "Persone nel mondo nell'anno 1",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "unione-europea": {
+  "nome": "Unione Europea",
+  "titolo": "Unione europea",
+  "qid": "Q458",
+  "disambigua": false,
+  "sitelinks": 293
+ },
+ "gatti-mondo": {
+  "nome": "Gatti domestici",
+  "titolo": "Felis silvestris catus",
+  "qid": "Q146",
+  "disambigua": false,
+  "sitelinks": 321
+ },
+ "europa-pop": {
+  "nome": "Europa",
+  "titolo": "Europa",
+  "qid": "Q46",
+  "disambigua": false,
+  "sitelinks": 408
+ },
+ "cani-mondo": {
+  "nome": "Cani",
+  "titolo": "Cani",
+  "qid": "Q1033248",
+  "disambigua": true,
+  "sitelinks": 6
+ },
+ "mondo-1800": {
+  "nome": "Persone nel mondo nel 1800",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "finale-mondiali": {
+  "nome": "Spettatori della finale dei Mondiali",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "africa-pop": {
+  "nome": "Africa",
+  "titolo": "Africa",
+  "qid": "Q15",
+  "disambigua": false,
+  "sitelinks": 378
+ },
+ "whatsapp": {
+  "nome": "Utenti di WhatsApp",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "internet": {
+  "nome": "Persone connesse a Internet",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "uccelli-mondo": {
+  "nome": "Uccelli nel mondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mai-vissuti": {
+  "nome": "Persone mai vissute",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "alberi-mondo": {
+  "nome": "Alberi sulla Terra",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "insetti-mondo": {
+  "nome": "Insetti nel mondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "atomi-corpo": {
+  "nome": "Atomi in un corpo umano",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "batteri-terra": {
+  "nome": "Batteri sulla Terra",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tiramisu": {
+  "nome": "Tiramisù",
+  "titolo": "Tiramisù",
+  "qid": "Q131582",
+  "disambigua": false,
+  "sitelinks": 83
+ },
+ "arancino": {
+  "nome": "Arancino",
+  "titolo": "Arancino",
+  "qid": "Q268857",
+  "disambigua": false,
+  "sitelinks": 41
+ },
+ "mozzarella": {
+  "nome": "Mozzarella",
+  "titolo": "Mozzarella",
+  "qid": "Q14088",
+  "disambigua": false,
+  "sitelinks": 76
+ },
+ "crema-nocciola": {
+  "nome": "Barattolo di crema alla nocciola",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "kebab": {
+  "nome": "Kebab",
+  "titolo": "Kebab",
+  "qid": "Q179010",
+  "disambigua": false,
+  "sitelinks": 101
+ },
+ "popcorn": {
+  "nome": "Popcorn",
+  "titolo": "Popcorn",
+  "qid": "Q165112",
+  "disambigua": false,
+  "sitelinks": 94
+ },
+ "moka": {
+  "nome": "Caffè con la moka",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "te-verde": {
+  "nome": "Tè verde",
+  "titolo": "Tè verde",
+  "qid": "Q484083",
+  "disambigua": false,
+  "sitelinks": 94
+ },
+ "bistecca": {
+  "nome": "Bistecca alla fiorentina",
+  "titolo": "Bistecca alla fiorentina",
+  "qid": "Q866714",
+  "disambigua": false,
+  "sitelinks": 14
+ },
+ "salsiccia": {
+  "nome": "Salsiccia",
+  "titolo": "Salsiccia",
+  "qid": "Q7221222",
+  "disambigua": false,
+  "sitelinks": 21
+ },
+ "olio-oliva": {
+  "nome": "Bottiglia d'olio d'oliva",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "zucchero-pacco": {
+  "nome": "Pacco di zucchero",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "farina": {
+  "nome": "Pacco di farina",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sale-pacco": {
+  "nome": "Pacco di sale",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tartufo": {
+  "nome": "Tartufo bianco d'Alba",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "zafferano": {
+  "nome": "Zafferano",
+  "titolo": "Zafferano",
+  "qid": "Q15627868",
+  "disambigua": true,
+  "sitelinks": 2
+ },
+ "caviale": {
+  "nome": "Caviale",
+  "titolo": "Caviale",
+  "qid": "Q186385",
+  "disambigua": false,
+  "sitelinks": 77
+ },
+ "ostrica": {
+  "nome": "Ostrica",
+  "titolo": "Ostrea",
+  "qid": "Q1996210",
+  "disambigua": false,
+  "sitelinks": 23
+ },
+ "cozza": {
+  "nome": "Cozza",
+  "titolo": "Cozza",
+  "qid": "Q1138323",
+  "disambigua": true,
+  "sitelinks": 4
+ },
+ "champagne": {
+  "nome": "Bottiglia di champagne",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lampadina-led": {
+  "nome": "Lampadina LED",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "asciugacapelli": {
+  "nome": "Asciugacapelli",
+  "titolo": "Asciugacapelli",
+  "qid": "Q15004",
+  "disambigua": false,
+  "sitelinks": 57
+ },
+ "ferro-stiro": {
+  "nome": "Ferro da stiro",
+  "titolo": "Ferro da stiro",
+  "qid": "Q483634",
+  "disambigua": false,
+  "sitelinks": 101
+ },
+ "aspirapolvere": {
+  "nome": "Aspirapolvere",
+  "titolo": "Aspirapolvere",
+  "qid": "Q101674",
+  "disambigua": false,
+  "sitelinks": 97
+ },
+ "stampante": {
+  "nome": "Stampante",
+  "titolo": "Stampante",
+  "qid": "Q82",
+  "disambigua": false,
+  "sitelinks": 114
+ },
+ "tablet": {
+  "nome": "Tablet",
+  "titolo": "Tablet",
+  "qid": "Q155972",
+  "disambigua": false,
+  "sitelinks": 99
+ },
+ "auricolari": {
+  "nome": "Auricolari senza fili",
+  "titolo": "Auricolari",
+  "qid": "Q186819",
+  "disambigua": false,
+  "sitelinks": 70
+ },
+ "chiavetta": {
+  "nome": "Chiavetta USB",
+  "titolo": "Chiave USB",
+  "qid": "Q1647694",
+  "disambigua": false,
+  "sitelinks": 87
+ },
+ "router": {
+  "nome": "Router Wi-Fi",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pc-gaming": {
+  "nome": "PC da gaming",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "drone": {
+  "nome": "Drone",
+  "titolo": "Aeromobile a pilotaggio remoto",
+  "qid": "Q484000",
+  "disambigua": false,
+  "sitelinks": 122
+ },
+ "fotocamera": {
+  "nome": "Fotocamera",
+  "titolo": "Fotocamera",
+  "qid": "Q313600",
+  "disambigua": false,
+  "sitelinks": 61
+ },
+ "visore": {
+  "nome": "Visore per la realtà virtuale",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "calcolatrice": {
+  "nome": "Calcolatrice",
+  "titolo": "Calcolatrice",
+  "qid": "Q31087",
+  "disambigua": false,
+  "sitelinks": 126
+ },
+ "sveglia": {
+  "nome": "Sveglia",
+  "titolo": "Sveglia",
+  "qid": "Q212758",
+  "disambigua": false,
+  "sitelinks": 63
+ },
+ "sciacquone": {
+  "nome": "Sciacquone",
+  "titolo": "Sciacquone",
+  "qid": "Q60963412",
+  "disambigua": false,
+  "sitelinks": 2
+ },
+ "lavastoviglie": {
+  "nome": "Lavastoviglie",
+  "titolo": "Lavastoviglie",
+  "qid": "Q186263",
+  "disambigua": false,
+  "sitelinks": 70
+ },
+ "lavatrice": {
+  "nome": "Lavatrice",
+  "titolo": "Lavatrice",
+  "qid": "Q124441",
+  "disambigua": false,
+  "sitelinks": 106
+ },
+ "bologna": {
+  "nome": "Comune di Bologna",
+  "titolo": "Bologna (disambigua)",
+  "qid": "Q347019",
+  "disambigua": true,
+  "sitelinks": 27
+ },
+ "bari": {
+  "nome": "Comune di Bari",
+  "titolo": "Bari",
+  "qid": "Q3519",
+  "disambigua": false,
+  "sitelinks": 148
+ },
+ "genova": {
+  "nome": "Comune di Genova",
+  "titolo": "Genova",
+  "qid": "Q1449",
+  "disambigua": false,
+  "sitelinks": 180
+ },
+ "verona": {
+  "nome": "Comune di Verona",
+  "titolo": "Storia di Verona",
+  "qid": "Q3974386",
+  "disambigua": false,
+  "sitelinks": 5
+ },
+ "catania": {
+  "nome": "Comune di Catania",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cagliari": {
+  "nome": "Comune di Cagliari",
+  "titolo": "Cagliari",
+  "qid": "Q1897",
+  "disambigua": false,
+  "sitelinks": 130
+ },
+ "trieste": {
+  "nome": "Comune di Trieste",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "perugia": {
+  "nome": "Comune di Perugia",
+  "titolo": "Storia di Perugia",
+  "qid": "Q1111415",
+  "disambigua": false,
+  "sitelinks": 2
+ },
+ "matera": {
+  "nome": "Matera",
+  "titolo": "Matera",
+  "qid": "Q13616",
+  "disambigua": false,
+  "sitelinks": 105
+ },
+ "aosta": {
+  "nome": "Aosta",
+  "titolo": "Aosta",
+  "qid": "Q3367",
+  "disambigua": false,
+  "sitelinks": 109
+ },
+ "assisi": {
+  "nome": "Assisi",
+  "titolo": "Assisi",
+  "qid": "Q20103",
+  "disambigua": false,
+  "sitelinks": 101
+ },
+ "shanghai": {
+  "nome": "Shanghai",
+  "titolo": "Shanghai",
+  "qid": "Q8686",
+  "disambigua": false,
+  "sitelinks": 251
+ },
+ "delhi": {
+  "nome": "Delhi",
+  "titolo": "Delhi",
+  "qid": "Q1353",
+  "disambigua": false,
+  "sitelinks": 207
+ },
+ "cairo": {
+  "nome": "Il Cairo",
+  "titolo": "Il Cairo",
+  "qid": "Q85",
+  "disambigua": false,
+  "sitelinks": 262
+ },
+ "mumbai": {
+  "nome": "Mumbai",
+  "titolo": "Mumbai",
+  "qid": "Q1156",
+  "disambigua": false,
+  "sitelinks": 233
+ },
+ "san-paolo": {
+  "nome": "San Paolo",
+  "titolo": "Paolo di Tarso",
+  "qid": "Q9200",
+  "disambigua": false,
+  "sitelinks": 197
+ },
+ "citta-messico": {
+  "nome": "Città del Messico",
+  "titolo": "Città del Messico",
+  "qid": "Q1489",
+  "disambigua": false,
+  "sitelinks": 260
+ },
+ "istanbul": {
+  "nome": "Istanbul",
+  "titolo": "Istanbul",
+  "qid": "Q406",
+  "disambigua": false,
+  "sitelinks": 290
+ },
+ "los-angeles": {
+  "nome": "Los Angeles",
+  "titolo": "Los Angeles",
+  "qid": "Q65",
+  "disambigua": false,
+  "sitelinks": 280
+ },
+ "dubai": {
+  "nome": "Dubai",
+  "titolo": "Dubai",
+  "qid": "Q612",
+  "disambigua": false,
+  "sitelinks": 219
+ },
+ "madrid": {
+  "nome": "Madrid",
+  "titolo": "Madrid",
+  "qid": "Q2807",
+  "disambigua": false,
+  "sitelinks": 307
+ },
+ "barcellona": {
+  "nome": "Barcellona",
+  "titolo": "Barcellona",
+  "qid": "Q1492",
+  "disambigua": false,
+  "sitelinks": 246
+ },
+ "vienna": {
+  "nome": "Vienna",
+  "titolo": "Vienna",
+  "qid": "Q1741",
+  "disambigua": false,
+  "sitelinks": 296
+ },
+ "amsterdam": {
+  "nome": "Amsterdam",
+  "titolo": "Amsterdam",
+  "qid": "Q727",
+  "disambigua": false,
+  "sitelinks": 286
+ },
+ "atene": {
+  "nome": "Atene",
+  "titolo": "Atene",
+  "qid": "Q1524",
+  "disambigua": false,
+  "sitelinks": 289
+ },
+ "stambecco": {
+  "nome": "Stambecco",
+  "titolo": "Capra ibex",
+  "qid": "Q168327",
+  "disambigua": false,
+  "sitelinks": 73
+ },
+ "camoscio": {
+  "nome": "Camoscio",
+  "titolo": "Rupicapra",
+  "qid": "Q912026",
+  "disambigua": false,
+  "sitelinks": 41
+ },
+ "marmotta": {
+  "nome": "Marmotta",
+  "titolo": "Marmota",
+  "qid": "Q131567",
+  "disambigua": false,
+  "sitelinks": 97
+ },
+ "ghiro": {
+  "nome": "Ghiro",
+  "titolo": "Glis glis",
+  "qid": "Q147128",
+  "disambigua": false,
+  "sitelinks": 70
+ },
+ "cicogna": {
+  "nome": "Cicogna",
+  "titolo": "Ciconiidae",
+  "qid": "Q28507",
+  "disambigua": false,
+  "sitelinks": 121
+ },
+ "gabbiano": {
+  "nome": "Gabbiano reale",
+  "titolo": "Gabbiano reale",
+  "qid": "Q3756404",
+  "disambigua": true,
+  "sitelinks": 1
+ },
+ "calabrone": {
+  "nome": "Calabrone",
+  "titolo": "Vespa crabro",
+  "qid": "Q30258",
+  "disambigua": false,
+  "sitelinks": 65
+ },
+ "rana-boschi": {
+  "nome": "Rana dei boschi",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "anno-scolastico": {
+  "nome": "Anno scolastico",
+  "titolo": "Anno accademico",
+  "qid": "Q915466",
+  "disambigua": false,
+  "sitelinks": 35
+ },
+ "vacanze-estive": {
+  "nome": "Vacanze estive",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cova": {
+  "nome": "Cova di un uovo di gallina",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "mondiali": {
+  "nome": "Mondiali di calcio",
+  "titolo": "Campionato mondiale di calcio",
+  "qid": "Q19317",
+  "disambigua": false,
+  "sitelinks": 176
+ },
+ "classe": {
+  "nome": "Una classe",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "squadra-rugby": {
+  "nome": "Una squadra di rugby in campo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "orchestra": {
+  "nome": "Orchestra sinfonica",
+  "titolo": "Orchestra",
+  "qid": "Q42998",
+  "disambigua": false,
+  "sitelinks": 116
+ },
+ "guardie-svizzere": {
+  "nome": "Guardie svizzere",
+  "titolo": "Guardie svizzere",
+  "qid": "Q1055735",
+  "disambigua": false,
+  "sitelinks": 8
+ },
+ "scala": {
+  "nome": "Teatro alla Scala",
+  "titolo": "Teatro alla Scala",
+  "qid": "Q5471",
+  "disambigua": false,
+  "sitelinks": 74
+ },
+ "arena-verona": {
+  "nome": "Arena di Verona",
+  "titolo": "Arena di Verona",
+  "qid": "Q641556",
+  "disambigua": false,
+  "sitelinks": 44
+ },
+ "circo-massimo": {
+  "nome": "Circo Massimo",
+  "titolo": "Circo Massimo",
+  "qid": "Q207808",
+  "disambigua": false,
+  "sitelinks": 52
+ },
+ "nati-italia": {
+  "nome": "Bambini nati in Italia in un anno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "universitari": {
+  "nome": "Studenti universitari in Italia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "concerto-record": {
+  "nome": "Il concerto più affollato",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cani-italia": {
+  "nome": "Cani in Italia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "gatti-italia": {
+  "nome": "Gatti in Italia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "giubileo": {
+  "nome": "Pellegrini al Giubileo 2025",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "auto-italia": {
+  "nome": "Automobili in Italia",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "spazio-persone": {
+  "nome": "Persone andate nello spazio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tv-luna": {
+  "nome": "Spettatori dello sbarco sulla Luna",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "turismo-spaziale": {
+  "nome": "Biglietto per un volo turistico nello spazio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "skipass": {
+  "nome": "Skipass giornaliero",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "parco-divertimenti": {
+  "nome": "Biglietto di un parco divertimenti",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "polo-nord": {
+  "nome": "Polo Nord in inverno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "ferragosto": {
+  "nome": "Ferragosto a Roma",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lago-mead": {
+  "nome": "Lago Mead (diga di Hoover)",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "homo-sapiens": {
+  "nome": "Primi Homo sapiens",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "stonehenge": {
+  "nome": "Stonehenge",
+  "titolo": "Stonehenge",
+  "qid": "Q39671",
+  "disambigua": false,
+  "sitelinks": 136
+ },
+ "hammurabi": {
+  "nome": "Codice di Hammurabi",
+  "titolo": "Codice di Hammurabi",
+  "qid": "Q93304",
+  "disambigua": false,
+  "sitelinks": 100
+ },
+ "tutankhamon": {
+  "nome": "Tutankhamon",
+  "titolo": "Tutankhamon",
+  "qid": "Q12154",
+  "disambigua": false,
+  "sitelinks": 114
+ },
+ "fondazione-roma": {
+  "nome": "Fondazione di Roma",
+  "titolo": "Fondazione di Roma",
+  "qid": "Q1247524",
+  "disambigua": false,
+  "sitelinks": 46
+ },
+ "battaglia-maratona": {
+  "nome": "Battaglia di Maratona",
+  "titolo": "Battaglia di Maratona",
+  "qid": "Q31900",
+  "disambigua": false,
+  "sitelinks": 76
+ },
+ "termopili": {
+  "nome": "Battaglia delle Termopili",
+  "titolo": "Battaglia delle Termopili",
+  "qid": "Q131969",
+  "disambigua": false,
+  "sitelinks": 83
+ },
+ "partenone": {
+  "nome": "Partenone",
+  "titolo": "Partenone",
+  "qid": "Q10288",
+  "disambigua": false,
+  "sitelinks": 139
+ },
+ "socrate": {
+  "nome": "Morte di Socrate",
+  "titolo": "Morte di Socrate",
+  "qid": "Q1752990",
+  "disambigua": false,
+  "sitelinks": 52
+ },
+ "alessandro-magno": {
+  "nome": "Morte di Alessandro Magno",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "annibale": {
+  "nome": "Annibale attraversa le Alpi",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "cleopatra": {
+  "nome": "Cleopatra",
+  "titolo": "Cleopatra",
+  "qid": "Q635",
+  "disambigua": false,
+  "sitelinks": 175
+ },
+ "cesare": {
+  "nome": "Assassinio di Giulio Cesare",
+  "titolo": "Cesaricidio",
+  "qid": "Q1025466",
+  "disambigua": false,
+  "sitelinks": 32
+ },
+ "caduta-roma": {
+  "nome": "Caduta dell'Impero romano d'Occidente",
+  "titolo": "Caduta dell'Impero romano d'Occidente",
+  "qid": "Q608613",
+  "disambigua": false,
+  "sitelinks": 59
+ },
+ "egira": {
+  "nome": "Egira di Maometto",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "carlo-magno": {
+  "nome": "Incoronazione di Carlo Magno",
+  "titolo": "Incoronazione di Carlo Magno",
+  "qid": "Q1450935",
+  "disambigua": false,
+  "sitelinks": 9
+ },
+ "hastings": {
+  "nome": "Battaglia di Hastings",
+  "titolo": "Battaglia di Hastings",
+  "qid": "Q83224",
+  "disambigua": false,
+  "sitelinks": 81
+ },
+ "prima-crociata": {
+  "nome": "Prima crociata",
+  "titolo": "Prima crociata",
+  "qid": "Q51649",
+  "disambigua": false,
+  "sitelinks": 86
+ },
+ "magna-carta": {
+  "nome": "Magna Carta",
+  "titolo": "Magna Carta",
+  "qid": "Q12519",
+  "disambigua": false,
+  "sitelinks": 112
+ },
+ "dante": {
+  "nome": "Dante Alighieri",
+  "titolo": "Dante Alighieri",
+  "qid": "Q1067",
+  "disambigua": false,
+  "sitelinks": 273
+ },
+ "leonardo": {
+  "nome": "Leonardo da Vinci",
+  "titolo": "Leonardo da Vinci",
+  "qid": "Q762",
+  "disambigua": false,
+  "sitelinks": 309
+ },
+ "costantinopoli": {
+  "nome": "Caduta di Costantinopoli",
+  "titolo": "Assedio di Costantinopoli (1453)",
+  "qid": "Q160077",
+  "disambigua": false,
+  "sitelinks": 81
+ },
+ "gutenberg": {
+  "nome": "Bibbia di Gutenberg",
+  "titolo": "Bibbia di Gutenberg",
+  "qid": "Q158075",
+  "disambigua": false,
+  "sitelinks": 55
+ },
+ "michelangelo": {
+  "nome": "Michelangelo",
+  "titolo": "Michelangelo Buonarroti",
+  "qid": "Q5592",
+  "disambigua": false,
+  "sitelinks": 260
+ },
+ "gioconda": {
+  "nome": "Gioconda",
+  "titolo": "Gioconda",
+  "qid": "Q12418",
+  "disambigua": false,
+  "sitelinks": 147
+ },
+ "cappella-sistina": {
+  "nome": "Volta della Cappella Sistina",
+  "titolo": "Volta della Cappella Sistina",
+  "qid": "Q844675",
+  "disambigua": false,
+  "sitelinks": 35
+ },
+ "lutero": {
+  "nome": "Le 95 tesi di Lutero",
+  "titolo": "95 tesi di Lutero",
+  "qid": "Q157506",
+  "disambigua": false,
+  "sitelinks": 76
+ },
+ "magellano": {
+  "nome": "Primo giro del mondo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "copernico": {
+  "nome": "Copernico: la Terra gira intorno al Sole",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lepanto": {
+  "nome": "Battaglia di Lepanto",
+  "titolo": "Battaglia di Lepanto",
+  "qid": "Q165425",
+  "disambigua": false,
+  "sitelinks": 72
+ },
+ "amleto": {
+  "nome": "Amleto di Shakespeare",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "don-chisciotte": {
+  "nome": "Don Chisciotte",
+  "titolo": "Don Chisciotte della Mancia",
+  "qid": "Q480",
+  "disambigua": false,
+  "sitelinks": 147
+ },
+ "galileo-telescopio": {
+  "nome": "Galileo punta il telescopio al cielo",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "newton": {
+  "nome": "Principia di Newton",
+  "titolo": "Philosophiae Naturalis Principia Mathematica",
+  "qid": "Q205921",
+  "disambigua": false,
+  "sitelinks": 80
+ },
+ "mozart": {
+  "nome": "Wolfgang Amadeus Mozart",
+  "titolo": "Wolfgang Amadeus Mozart",
+  "qid": "Q254",
+  "disambigua": false,
+  "sitelinks": 275
+ },
+ "macchina-vapore": {
+  "nome": "Macchina a vapore di Watt",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "napoleone": {
+  "nome": "Napoleone Bonaparte",
+  "titolo": "Napoleone Bonaparte",
+  "qid": "Q517",
+  "disambigua": false,
+  "sitelinks": 289
+ },
+ "indipendenza-usa": {
+  "nome": "Dichiarazione d'indipendenza americana",
+  "titolo": "Dichiarazione d'indipendenza degli Stati Uniti d'America",
+  "qid": "Q127912",
+  "disambigua": false,
+  "sitelinks": 123
+ },
+ "bastiglia": {
+  "nome": "Presa della Bastiglia",
+  "titolo": "Presa della Bastiglia",
+  "qid": "Q6539",
+  "disambigua": false,
+  "sitelinks": 62
+ },
+ "vaccino": {
+  "nome": "Primo vaccino",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "pila-volta": {
+  "nome": "Pila di Volta",
+  "titolo": "Pila di Volta",
+  "qid": "Q663273",
+  "disambigua": false,
+  "sitelinks": 46
+ },
+ "waterloo": {
+  "nome": "Battaglia di Waterloo",
+  "titolo": "Battaglia di Waterloo",
+  "qid": "Q48314",
+  "disambigua": false,
+  "sitelinks": 95
+ },
+ "promessi-sposi": {
+  "nome": "I promessi sposi",
+  "titolo": "I promessi sposi",
+  "qid": "Q28491",
+  "disambigua": false,
+  "sitelinks": 38
+ },
+ "fotografia": {
+  "nome": "Fotografia",
+  "titolo": "Fotografia",
+  "qid": "Q11633",
+  "disambigua": false,
+  "sitelinks": 214
+ },
+ "darwin": {
+  "nome": "L'origine delle specie di Darwin",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "telefono": {
+  "nome": "Telefono",
+  "titolo": "Telefono",
+  "qid": "Q11035",
+  "disambigua": false,
+  "sitelinks": 218
+ },
+ "lampadina": {
+  "nome": "Lampadina di Edison",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "einstein": {
+  "nome": "Albert Einstein",
+  "titolo": "Albert Einstein",
+  "qid": "Q937",
+  "disambigua": false,
+  "sitelinks": 323
+ },
+ "pinocchio": {
+  "nome": "Pinocchio",
+  "titolo": "Pinocchio",
+  "qid": "Q6502703",
+  "disambigua": false,
+  "sitelinks": 66
+ },
+ "coca-cola": {
+  "nome": "Coca-Cola",
+  "titolo": "Coca-Cola",
+  "qid": "Q2813",
+  "disambigua": false,
+  "sitelinks": 156
+ },
+ "prima-proiezione": {
+  "nome": "Prima proiezione al cinema",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "olimpiadi-moderne": {
+  "nome": "Prime Olimpiadi moderne",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "fratelli-wright": {
+  "nome": "Primo volo dei fratelli Wright",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "relativita": {
+  "nome": "Relatività ristretta",
+  "titolo": "Relatività ristretta",
+  "qid": "Q11455",
+  "disambigua": false,
+  "sitelinks": 130
+ },
+ "ford-t": {
+  "nome": "Ford Modello T",
+  "titolo": "Ford Model T",
+  "qid": "Q182323",
+  "disambigua": false,
+  "sitelinks": 65
+ },
+ "rivoluzione-russa": {
+  "nome": "Rivoluzione russa",
+  "titolo": "Rivoluzione russa",
+  "qid": "Q8729",
+  "disambigua": false,
+  "sitelinks": 136
+ },
+ "topolino": {
+  "nome": "Topolino",
+  "titolo": "Topolino",
+  "qid": "Q11934",
+  "disambigua": false,
+  "sitelinks": 180
+ },
+ "penicillina": {
+  "nome": "Penicillina",
+  "titolo": "Penicillina",
+  "qid": "Q12190",
+  "disambigua": false,
+  "sitelinks": 118
+ },
+ "crollo-borsa": {
+  "nome": "Crollo di Wall Street",
+  "titolo": "Grande depressione",
+  "qid": "Q8698",
+  "disambigua": false,
+  "sitelinks": 136
+ },
+ "monopoly": {
+  "nome": "Monopoly",
+  "titolo": "Monopoly",
+  "qid": "Q17243",
+  "disambigua": false,
+  "sitelinks": 83
+ },
+ "hiroshima": {
+  "nome": "Bomba di Hiroshima",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "repubblica": {
+  "nome": "Nasce la Repubblica Italiana",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "vespa": {
+  "nome": "Vespa",
+  "titolo": "Vespa",
+  "qid": "Q2033891",
+  "disambigua": true,
+  "sitelinks": 20
+ },
+ "costituzione": {
+  "nome": "Costituzione italiana",
+  "titolo": "Costituzione della Repubblica Italiana",
+  "qid": "Q719967",
+  "disambigua": false,
+  "sitelinks": 46
+ },
+ "doppia-elica": {
+  "nome": "Doppia elica del DNA",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "rai-tv": {
+  "nome": "Prime trasmissioni della RAI",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "lego": {
+  "nome": "Mattoncino LEGO",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "barbie": {
+  "nome": "Barbie",
+  "titolo": "Barbie",
+  "qid": "Q167447",
+  "disambigua": false,
+  "sitelinks": 92
+ },
+ "gagarin": {
+  "nome": "Primo uomo nello spazio",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "beatles": {
+  "nome": "Primo disco dei Beatles",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "kennedy": {
+  "nome": "Assassinio di Kennedy",
+  "titolo": "Assassinio di John Fitzgerald Kennedy",
+  "qid": "Q193484",
+  "disambigua": false,
+  "sitelinks": 63
+ },
+ "nutella": {
+  "nome": "Nutella",
+  "titolo": "Nutella",
+  "qid": "Q212193",
+  "disambigua": false,
+  "sitelinks": 64
+ },
+ "pong": {
+  "nome": "Pong",
+  "titolo": "Pong",
+  "qid": "Q216293",
+  "disambigua": false,
+  "sitelinks": 60
+ },
+ "rubik": {
+  "nome": "Cubo di Rubik",
+  "titolo": "Cubo di Rubik",
+  "qid": "Q47043",
+  "disambigua": false,
+  "sitelinks": 115
+ },
+ "guerre-stellari": {
+  "nome": "Guerre stellari",
+  "titolo": "Guerre stellari",
+  "qid": "Q462",
+  "disambigua": false,
+  "sitelinks": 185
+ },
+ "space-invaders": {
+  "nome": "Space Invaders",
+  "titolo": "Space Invaders",
+  "qid": "Q220665",
+  "disambigua": false,
+  "sitelinks": 52
+ },
+ "walkman": {
+  "nome": "Walkman",
+  "titolo": "Walkman",
+  "qid": "Q622493",
+  "disambigua": false,
+  "sitelinks": 44
+ },
+ "mondiali-82": {
+  "nome": "Italia campione del mondo in Spagna",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "tetris": {
+  "nome": "Tetris",
+  "titolo": "Tetris",
+  "qid": "Q71910",
+  "disambigua": false,
+  "sitelinks": 95
+ },
+ "super-mario": {
+  "nome": "Super Mario Bros.",
+  "titolo": "Super Mario Bros.",
+  "qid": "Q11168",
+  "disambigua": false,
+  "sitelinks": 79
+ },
+ "chernobyl": {
+  "nome": "Incidente di Chernobyl",
+  "titolo": "Disastro di Černobyl'",
+  "qid": "Q486",
+  "disambigua": false,
+  "sitelinks": 126
+ },
+ "simpson": {
+  "nome": "I Simpson",
+  "titolo": "I Simpson",
+  "qid": "Q886",
+  "disambigua": false,
+  "sitelinks": 186
+ },
+ "game-boy": {
+  "nome": "Game Boy",
+  "titolo": "Game Boy",
+  "qid": "Q186437",
+  "disambigua": false,
+  "sitelinks": 61
+ },
+ "web": {
+  "nome": "World Wide Web",
+  "titolo": "World Wide Web",
+  "qid": "Q466",
+  "disambigua": false,
+  "sitelinks": 159
+ },
+ "pokemon": {
+  "nome": "Pokémon",
+  "titolo": "Pokémon",
+  "qid": "Q864",
+  "disambigua": false,
+  "sitelinks": 127
+ },
+ "harry-potter": {
+  "nome": "Harry Potter e la pietra filosofale",
+  "titolo": "Harry Potter e la pietra filosofale",
+  "qid": "Q43361",
+  "disambigua": false,
+  "sitelinks": 105
+ },
+ "google": {
+  "nome": "Google",
+  "titolo": "Google",
+  "qid": "Q9366",
+  "disambigua": false,
+  "sitelinks": 129
+ },
+ "torri-gemelle": {
+  "nome": "Attentato alle Torri Gemelle",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "euro": {
+  "nome": "Monete e banconote in euro",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "facebook": {
+  "nome": "Facebook",
+  "titolo": "Facebook",
+  "qid": "Q355",
+  "disambigua": false,
+  "sitelinks": 264
+ },
+ "youtube": {
+  "nome": "YouTube",
+  "titolo": "YouTube",
+  "qid": "Q866",
+  "disambigua": false,
+  "sitelinks": 246
+ },
+ "mondiali-2006": {
+  "nome": "Italia campione del mondo a Berlino",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "bitcoin": {
+  "nome": "Bitcoin",
+  "titolo": "Bitcoin",
+  "qid": "Q131723",
+  "disambigua": false,
+  "sitelinks": 154
+ },
+ "minecraft": {
+  "nome": "Minecraft",
+  "titolo": "Minecraft",
+  "qid": "Q49740",
+  "disambigua": false,
+  "sitelinks": 156
+ },
+ "covid": {
+  "nome": "Pandemia di COVID-19",
+  "titolo": "Pandemia di COVID-19",
+  "qid": "Q81068910",
+  "disambigua": false,
+  "sitelinks": 215
+ },
+ "chatgpt": {
+  "nome": "ChatGPT",
+  "titolo": "ChatGPT",
+  "qid": "Q115564437",
+  "disambigua": false,
+  "sitelinks": 144
+ },
+ "verdi": {
+  "nome": "Giuseppe Verdi",
+  "titolo": "Giuseppe Verdi",
+  "qid": "Q7317",
+  "disambigua": false,
+  "sitelinks": 181
+ },
+ "galileo": {
+  "nome": "Galileo Galilei",
+  "titolo": "Galileo Galilei",
+  "qid": "Q307",
+  "disambigua": false,
+  "sitelinks": 271
+ },
+ "spedizione-mille": {
+  "nome": "Spedizione dei Mille",
+  "titolo": "Spedizione dei Mille",
+  "qid": "Q228284",
+  "disambigua": false,
+  "sitelinks": 35
+ },
+ "tomba-tutankhamon": {
+  "nome": "Tomba di Tutankhamon",
+  "titolo": "Tomba di Tutankhamon",
+  "qid": "Q835309",
+  "disambigua": false,
+  "sitelinks": 45
+ },
+ "normandia": {
+  "nome": "Sbarco in Normandia",
+  "titolo": "Sbarco in Normandia",
+  "qid": "Q16470",
+  "disambigua": false,
+  "sitelinks": 74
+ },
+ "trapianto-cuore": {
+  "nome": "Primo trapianto di cuore",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "sms": {
+  "nome": "Primo SMS",
+  "titolo": null,
+  "qid": null,
+  "disambigua": false
+ },
+ "dolly": {
+  "nome": "Pecora Dolly",
+  "titolo": "Dolly (pecora)",
+  "qid": "Q171433",
+  "disambigua": false,
+  "sitelinks": 68
+ },
+ "higgs": {
+  "nome": "Bosone di Higgs",
+  "titolo": "Bosone di Higgs",
+  "qid": "Q402",
+  "disambigua": false,
+  "sitelinks": 96
+ },
+ "onde-gravitazionali": {
+  "nome": "Onde gravitazionali",
+  "titolo": "Onda gravitazionale",
+  "qid": "Q190035",
+  "disambigua": false,
+  "sitelinks": 76
+ }
+}

@@ -97,6 +97,7 @@
       'coll.ordina': 'Ordina le carte',
       'coll.perNumero': 'Per numero',
       'coll.perNome': 'Per nome (A–Z)',
+      'coll.perRarita': 'Per rarità',
       'coll.soloSbloccate': 'Solo sbloccate',
       'coll.altre': 'MOSTRA ALTRE',
       'coll.prec': 'Carta precedente',
@@ -122,6 +123,7 @@
 
       // gioco
       doveLaMetti: 'Dove la metti?',
+      cartaRara: (simbolo, nome) => `${simbolo} Carta ${nome.toLowerCase()}!`,
       carteNelMazzo: (n) => `${n} carte nel mazzo`,
       modoInfinita: 'Infinita', modoRelax: 'Relax',
       slotPrima: (a) => `Prima di ${a}`,
@@ -178,14 +180,14 @@
 
       // collezione
       tutte: 'Tutte',
-      ordinaMisura: (nome) => `${nome}: dal meno al più`,
-      ordinaMisuraNo: 'Per misura (scegli una grandezza)',
-      infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'carta' : 'carte'}${nomeG ? ` con ${nomeG.toLowerCase()}` : ''}`,
+      infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'carta' : 'carte'}${nomeG ? ` nel set ${nomeG}` : ''}`,
+      rarita0: 'Comune', rarita1: 'Non comune', rarita2: 'Rara', rarita3: 'Epica', rarita4: 'Leggendaria',
+      altreCarte: 'Le sue carte negli altri set',
       nessunaCarta: 'Nessuna carta trovata.',
       nessunaSbloccata: 'Qui non hai ancora sbloccato carte: indovinale in partita!',
       conteggioMenu: (s, tot) => `${s} / ${tot} carte`,
-      ariaCarta: (nome, num) => `${nome}, carta ${num}`,
-      ariaBloccata: (num) => `Carta ${num} non ancora sbloccata`,
+      ariaCarta: (nome, num, set, rarita) => `${nome}, carta ${num} del set ${set}, ${rarita.toLowerCase()}`,
+      ariaBloccata: (num, set, rarita) => `Carta ${num} del set ${set}, ${rarita.toLowerCase()}, non ancora sbloccata`,
       cartaBloccata: 'Carta non ancora sbloccata.',
     },
 
@@ -228,6 +230,7 @@
       'coll.ordina': 'Sort the cards',
       'coll.perNumero': 'By number',
       'coll.perNome': 'By name (A–Z)',
+      'coll.perRarita': 'By rarity',
       'coll.soloSbloccate': 'Unlocked only',
       'coll.altre': 'SHOW MORE',
       'coll.prec': 'Previous card',
@@ -251,6 +254,7 @@
       unOra: '1 hour', unGiorno: '1 day', unAnno: '1 year',
 
       doveLaMetti: 'Where does it go?',
+      cartaRara: (simbolo, nome) => `${simbolo} ${nome} card!`,
       carteNelMazzo: (n) => `${n} ${n === 1 ? 'card' : 'cards'} in the deck`,
       modoInfinita: 'Endless', modoRelax: 'Relax',
       slotPrima: (a) => `Before ${a}`,
@@ -305,14 +309,14 @@
       menoPiu: '← LESS', piuPiu: 'MORE →',
 
       tutte: 'All',
-      ordinaMisura: (nome) => `${nome}: low to high`,
-      ordinaMisuraNo: 'By measure (pick a quantity)',
-      infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'card' : 'cards'}${nomeG ? ` with ${nomeG.toLowerCase()}` : ''}`,
+      infoCarte: (n, nomeG) => `${n} ${n === 1 ? 'card' : 'cards'}${nomeG ? ` in the ${nomeG} set` : ''}`,
+      rarita0: 'Common', rarita1: 'Uncommon', rarita2: 'Rare', rarita3: 'Epic', rarita4: 'Legendary',
+      altreCarte: 'Its cards in the other sets',
       nessunaCarta: 'No cards found.',
       nessunaSbloccata: "You haven't unlocked any cards here yet: guess them in a game!",
       conteggioMenu: (s, tot) => `${s} / ${tot} cards`,
-      ariaCarta: (nome, num) => `${nome}, card ${num}`,
-      ariaBloccata: (num) => `Card ${num}, not unlocked yet`,
+      ariaCarta: (nome, num, set, rarita) => `${nome}, card ${num} of the ${set} set, ${rarita.toLowerCase()}`,
+      ariaBloccata: (num, set, rarita) => `Card ${num} of the ${set} set, ${rarita.toLowerCase()}, not unlocked yet`,
       cartaBloccata: 'Card not unlocked yet.',
     },
   };

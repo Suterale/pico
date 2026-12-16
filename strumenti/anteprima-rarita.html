@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pico · anteprima rarità</title>
+<!-- Strumento per chi sviluppa: anteprima delle cornici di rarità, prima di implementarle nel gioco.
+     Usa lo stile vero del gioco (style.css) e una copia del disegno degli sprite di game.js. -->
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { padding: 28px 24px 80px; }
+  h1, h2 { font-family: var(--f-display); color: var(--crema); font-weight: normal; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 13px; margin: 46px 0 6px; color: var(--burro); }
+  p.spiega { color: var(--muted); margin: 0 0 8px; max-width: 70ch; }
+  .comandi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--crema); margin: 14px 0 0; }
+  .comandi button {
+    border: 0; cursor: pointer; padding: 6px 12px; background: var(--prugna-2); color: var(--crema);
+    box-shadow: var(--bordo);
+  }
+  .comandi button.attivo { background: var(--burro); color: var(--prugna); }
+  .comandi i { display: inline-block; width: 14px; height: 14px; vertical-align: -1px; margin-right: 6px; box-shadow: 0 0 0 2px var(--prugna); }
+
+  .riga-carte {
+    display: flex; flex-wrap: wrap; gap: 56px 40px; align-items: flex-start;
+    padding: 34px 10px 10px;
+    background: linear-gradient(var(--spago), var(--spago)) 0 14px / 100% 3px no-repeat;
+  }
+  .colonna { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .didascalia { font-size: 18px; color: var(--muted); text-align: center; max-width: 150px; line-height: 1; }
+
+  /* ================= RARITÀ (proposta, v2) ================= */
+  .rara-c { --r: #c2c3c7; --rs: #5f574f; }
+  .rara-n { --r: #00e436; --rs: #008751; }
+  .rara-r { --r: #29adff; --rs: #065ab5; }
+  .rara-e { --r: var(--viola, #a35dff); --rs: #422136; }
+  .rara-l { --r: #ffa300; --r2: #ffec27; --rs: #742f29; }
+
+  .carta-collezione { height: 250px; overflow: visible; }
+  .carta-collezione::before { z-index: 8; } /* la molletta sopra a bordi, angoli e scintille */
+
+  /* --- la foto a strati: fondo, raggi, sprite, olografia, riflesso, nastro --- */
+  .foto-box {
+    position: relative; overflow: hidden; flex: none;
+    isolation: isolate; /* i suoi strati (z-index fino a 6) restano dentro la foto, sotto la molletta */
+    width: 108px; height: 92px;
+    background: radial-gradient(ellipse at 50% 120%, rgba(255, 255, 255, .45), transparent 60%), var(--c);
+    box-shadow: inset 0 0 0 2px rgba(42, 27, 61, .25);
+  }
+  .foto-box > * { position: absolute; pointer-events: none; }
+  .foto-box canvas.foto {
+    position: relative; z-index: 2; width: 108px !important; height: 92px !important; padding: 12px 18px !important;
+    background: none !important; box-shadow: none !important;
+  }
+  .fondo, .raggi, .olo, .riflesso, .nastro { display: none; }
+
+  /* NON COMUNE: foto con cornice verde e retino a puntini */
+  .rara-n .foto-box { box-shadow: inset 0 0 0 4px var(--r); }
+  .rara-n .fondo {
+    display: block; inset: 0; z-index: 1;
+    background: radial-gradient(rgba(255, 255, 255, .45) 1.5px, transparent 2px) 0 0 / 8px 8px;
+  }
+
+  /* RARA: bordo blu a pixel sulla polaroid, foto a strisce, nome su nastro adesivo, nastro "RARA" */
+  .rara-r, .rara-e { 
+    box-shadow:
+      0 -4px 0 0 var(--r), 0 4px 0 0 var(--r), -4px 0 0 0 var(--r), 4px 0 0 0 var(--r),
+      0 -6px 0 0 var(--prugna), 0 6px 0 0 var(--prugna), -6px 0 0 0 var(--prugna), 6px 0 0 0 var(--prugna),
+      6px 10px 0 4px rgba(8, 4, 18, .3) !important;
+  }
+  .rara-r .foto-box, .rara-e .foto-box, .rara-l .foto-box { box-shadow: inset 0 0 0 4px var(--r); }
+  .rara-r .foto-box::after, .rara-e .foto-box::after, .rara-l .foto-box::after {
+    content: ''; position: absolute; inset: 0; z-index: 5; box-shadow: inset 0 0 0 4px var(--r); pointer-events: none;
+  }
+  .rara-r .fondo {
+    display: block; inset: 0; z-index: 1;
+    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .32) 0 6px, transparent 6px 12px);
+  }
+  .rara-r .nome, .rara-e .nome, .rara-l .nome {
+    margin-top: 8px; padding: 3px 8px 2px; max-width: 112px;
+    background: var(--r); color: var(--prugna);
+    transform: rotate(-2deg);
+    box-shadow: 2px 2px 0 rgba(42, 27, 61, .25);
+  }
+  .nastro {
+    display: block; z-index: 6; top: 12px; right: -30px; width: 110px;
+    transform: rotate(40deg);
+    padding: 3px 0 2px; text-align: center;
+    font-family: var(--f-label); font-size: 6px; letter-spacing: .05em;
+    color: #fff; background: var(--rs);
+    box-shadow: 0 2px 0 var(--prugna);
+  }
+  .nastro { display: none !important; } /* niente scritte della rarità sulle carte */
+
+  /* EPICA: carta viola, cielo stellato nella foto, olografia che scorre, angoli decorati */
+  .rara-e { background: linear-gradient(170deg, color-mix(in srgb, var(--r) 22%, #fff), color-mix(in srgb, var(--r) 40%, #fff)); }
+  .rara-e .foto-box { background: linear-gradient(180deg, #1d2b53, color-mix(in srgb, var(--r) 70%, #1d2b53)); }
+  .rara-e .fondo {
+    display: block; inset: 0; z-index: 1;
+    background:
+      radial-gradient(#fff 1px, transparent 1.5px) 3px 5px / 17px 13px,
+      radial-gradient(#ffec27 1px, transparent 1.5px) 11px 2px / 23px 19px,
+      radial-gradient(rgba(255, 255, 255, .6) 1px, transparent 1.5px) 7px 9px / 11px 17px;
+  }
+  .rara-e .nome { color: #fff; text-shadow: 2px 2px 0 var(--prugna); }
+  .rara-e .nastro { background: var(--r); }
+
+  .olo {
+    inset: 0 auto 0 0; width: 300%; z-index: 3;
+    background: linear-gradient(105deg,
+      transparent 20%, rgba(255, 0, 170, .45) 28%, rgba(0, 220, 255, .45) 36%,
+      rgba(120, 255, 120, .4) 42%, rgba(255, 240, 0, .45) 48%, transparent 56%);
+    mix-blend-mode: color-dodge;
+    animation: olo 4s linear infinite;
+  }
+  .rara-e .olo, .rara-l .olo { display: block; }
+  @keyframes olo { from { transform: translateX(-66%); } to { transform: translateX(0); } }
+
+  .angolo { display: none; position: absolute; width: 12px; height: 12px; z-index: 4; pointer-events: none;
+    background: var(--r); box-shadow: 0 0 0 2px var(--prugna); }
+  .rara-e .angolo, .rara-l .angolo { display: block; }
+  .angolo.a1 { top: -8px; left: -8px; } .angolo.a2 { top: -8px; right: -8px; }
+  .angolo.a3 { bottom: -8px; left: -8px; } .angolo.a4 { bottom: -8px; right: -8px; }
+  .rara-l .angolo { background: var(--r2); transform: rotate(45deg); }
+  /* epica: angoli a L (disegnati per l'angolo in alto a sinistra, specchiati per gli altri) */
+  .rara-e .angolo {
+    width: 18px; height: 18px; box-shadow: none;
+    background:
+      linear-gradient(var(--r), var(--r)) 2px 2px / 14px 4px no-repeat,
+      linear-gradient(var(--r), var(--r)) 2px 2px / 4px 14px no-repeat,
+      linear-gradient(var(--prugna), var(--prugna)) 0 0 / 18px 8px no-repeat,
+      linear-gradient(var(--prugna), var(--prugna)) 0 0 / 8px 18px no-repeat;
+  }
+  .rara-e .angolo.a1 { top: -10px; left: -10px; }
+  .rara-e .angolo.a2 { top: -10px; right: -10px; transform: scaleX(-1); }
+  .rara-e .angolo.a3 { bottom: -10px; left: -10px; transform: scaleY(-1); }
+  .rara-e .angolo.a4 { bottom: -10px; right: -10px; transform: scale(-1); }
+
+  /* --- alternative per gli angoli della leggendaria (sezione apposita) --- */
+  .rara-l.ang-b .angolo { /* stella a quattro punte */
+    width: 16px; height: 16px; transform: none; box-shadow: none;
+    background:
+      linear-gradient(#fff, #fff) 6px 6px / 4px 4px no-repeat,
+      linear-gradient(var(--r2), var(--r2)) 6px 0 / 4px 16px no-repeat,
+      linear-gradient(var(--r2), var(--r2)) 0 6px / 16px 4px no-repeat,
+      linear-gradient(var(--r), var(--r)) 4px 4px / 8px 8px no-repeat;
+    filter: drop-shadow(2px 0 0 var(--prugna)) drop-shadow(-2px 0 0 var(--prugna)) drop-shadow(0 2px 0 var(--prugna)) drop-shadow(0 -2px 0 var(--prugna));
+  }
+  .rara-l.ang-b .a1 { top: -10px; left: -10px; } .rara-l.ang-b .a2 { top: -10px; right: -10px; }
+  .rara-l.ang-b .a3 { bottom: -10px; left: -10px; } .rara-l.ang-b .a4 { bottom: -10px; right: -10px; }
+
+  .rara-l.ang-c .angolo { /* L doppia oro e rosso, con borchia */
+    width: 24px; height: 24px; box-shadow: none;
+    background:
+      linear-gradient(#ff004d, #ff004d) 2px 2px / 6px 6px no-repeat,
+      linear-gradient(#be1250, #be1250) 5px 5px / 17px 2px no-repeat,
+      linear-gradient(#be1250, #be1250) 5px 5px / 2px 17px no-repeat,
+      linear-gradient(var(--r2), var(--r2)) 2px 2px / 20px 8px no-repeat,
+      linear-gradient(var(--r2), var(--r2)) 2px 2px / 8px 20px no-repeat,
+      linear-gradient(var(--prugna), var(--prugna)) 0 0 / 24px 12px no-repeat,
+      linear-gradient(var(--prugna), var(--prugna)) 0 0 / 12px 24px no-repeat;
+  }
+  .rara-l.ang-c .a1 { top: -12px; left: -12px; transform: none; }
+  .rara-l.ang-c .a2 { top: -12px; right: -12px; transform: scaleX(-1); }
+  .rara-l.ang-c .a3 { bottom: -12px; left: -12px; transform: scaleY(-1); }
+  .rara-l.ang-c .a4 { bottom: -12px; right: -12px; transform: scale(-1); }
+
+  .rara-l.ang-d .angolo { /* rubino incastonato nell'oro */
+    width: 16px; height: 16px; transform: none;
+    background:
+      linear-gradient(#fff, #fff) 5px 5px / 2px 2px no-repeat,
+      linear-gradient(#ff004d, #be1250) 4px 4px / 8px 8px no-repeat,
+      linear-gradient(135deg, var(--r2), var(--r));
+    box-shadow: 0 0 0 2px var(--prugna);
+  }
+  .rara-l.ang-d .a1 { top: -9px; left: -9px; } .rara-l.ang-d .a2 { top: -9px; right: -9px; }
+  .rara-l.ang-d .a3 { bottom: -9px; left: -9px; } .rara-l.ang-d .a4 { bottom: -9px; right: -9px; }
+
+  .rara-l.ang-e .angolo { /* angolo da album: triangolo d'oro che tiene la carta */
+    width: 26px; height: 26px; box-shadow: none;
+    background:
+      linear-gradient(135deg, var(--r2) 0 44%, var(--prugna) 44% 54%, transparent 54%);
+  }
+  .rara-l.ang-e .a1 { top: -4px; left: -4px; transform: none; }
+  .rara-l.ang-e .a2 { top: -4px; right: -4px; transform: scaleX(-1); }
+  .rara-l.ang-e .a3 { bottom: -4px; left: -4px; transform: scaleY(-1); }
+  .rara-l.ang-e .a4 { bottom: -4px; right: -4px; transform: scale(-1); }
+
+  .rara-l.ang-f .angolo { display: none; } /* nessun angolo, ma molletta d'oro */
+  .rara-l.ang-f::before {
+    background: linear-gradient(90deg, #ffa300, #ffec27 40%, #fff1e8 50%, #ffec27 60%, #ffa300);
+  }
+
+  /* ================= VERSIONI ALTERNATIVE PER OGNI RARITÀ ================= */
+  .piega, .bollo, .olo-carta { display: none; }
+
+  /* Comune B: filetto grigio dentro la polaroid */
+  .rara-c.v2 { box-shadow: inset 0 0 0 4px var(--carta-foto), inset 0 0 0 6px var(--r), 0 1px 0 rgba(42, 27, 61, .15), 3px 6px 0 rgba(8, 4, 18, .28); }
+  /* Comune C: angolo piegato */
+  .rara-c.v3 .piega {
+    display: block; position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; z-index: 4;
+    background: linear-gradient(-45deg, var(--night) 0 50%, #d8ccb6 50% 58%, var(--crema-2) 58%);
+  }
+
+  /* Non comune B: striscia verde in fondo, foto normale */
+  .rara-n.v2 { background: linear-gradient(var(--carta-foto), var(--carta-foto)) top / 100% calc(100% - 26px) no-repeat, var(--r); }
+  .rara-n.v2 .foto-box { box-shadow: inset 0 0 0 2px rgba(42, 27, 61, .25); }
+  .rara-n.v2 .fondo { display: none; }
+  .rara-n.v2 .piede-set { color: var(--prugna); }
+  /* Non comune C: quadretti */
+  .rara-n.v3 .fondo {
+    background:
+      linear-gradient(rgba(255, 255, 255, .4) 2px, transparent 2px) 0 0 / 10px 10px,
+      linear-gradient(90deg, rgba(255, 255, 255, .4) 2px, transparent 2px) 0 0 / 10px 10px;
+  }
+  /* Non comune D: bollino sulla foto */
+  .rara-n.v4 .bollo {
+    display: grid; place-items: center; z-index: 6; top: 6px; right: 6px; width: 20px; height: 20px;
+    font-size: 14px; line-height: 1; color: var(--prugna); background: var(--r);
+    box-shadow: 0 0 0 2px var(--prugna); transform: rotate(8deg);
+  }
+
+  /* Rara B: zigzag, nome scritto in blu (senza nastro) */
+  .rara-r.v2 .fondo {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, .35) 25%, transparent 25%) -6px 0 / 12px 12px,
+      linear-gradient(225deg, rgba(255, 255, 255, .35) 25%, transparent 25%) -6px 0 / 12px 12px;
+  }
+  .rara-r.v2 .nome { background: none; box-shadow: none; transform: none; color: #065ab5; padding: 0; }
+  /* Rara C: carta azzurra, niente bordo esterno, raggiera ferma */
+  .rara-r.v3 { background: color-mix(in srgb, var(--r) 20%, #fff); box-shadow: 0 1px 0 rgba(42, 27, 61, .15), 3px 6px 0 rgba(8, 4, 18, .28) !important; }
+  .rara-r.v3 .fondo { background: repeating-conic-gradient(from 0deg at 50% 60%, rgba(255, 255, 255, .4) 0 10deg, transparent 10deg 20deg); }
+  /* Rara D: bordo da francobollo */
+  .rara-r.v4 { box-shadow: 3px 6px 0 rgba(8, 4, 18, .28) !important; outline: 4px dashed var(--r); outline-offset: 3px; }
+
+  /* Epica B: cerchi concentrici al posto delle stelle */
+  .rara-e.v2 .fondo { background: repeating-radial-gradient(circle at 50% 55%, rgba(255, 255, 255, .22) 0 4px, transparent 4px 10px); }
+  /* Epica C: carta "notte", scura con le scritte chiare */
+  .rara-e.v3 { background: linear-gradient(170deg, #2a1b3d, #422136); }
+  .rara-e.v3 .numero-carta, .rara-e.v3 .piede-set { color: #fff1e8; }
+  .rara-e.v3 .timbro-valore { color: #ffccaa; }
+  /* Epica D: olografia su tutta la carta */
+  .rara-e.v4 .olo-carta { display: block; position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; opacity: .55; }
+  .olo-carta .olo { display: block; position: absolute; }
+
+  /* Leggendaria G: nero e oro */
+  .rara-l.ang-g {
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 215, 0, .12) 0 4px, transparent 4px 12px),
+      linear-gradient(160deg, #1d1530, #2a1b3d);
+  }
+  .rara-l.ang-g .numero-carta, .rara-l.ang-g .piede-set, .rara-l.ang-g .timbro-valore { color: #ffec27; }
+
+  /* LEGGENDARIA: carta d'oro a rombi, raggi che girano dietro lo sprite, olografia, scintille, alone */
+  .rara-l {
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 4px, transparent 4px 12px),
+      repeating-linear-gradient(-45deg, rgba(255, 255, 255, .25) 0 4px, transparent 4px 12px),
+      linear-gradient(160deg, #fff1b0, #ffd36e 50%, #ffa300);
+    box-shadow:
+      0 -4px 0 0 var(--r2), 0 4px 0 0 var(--r), -4px 0 0 0 var(--r2), 4px 0 0 0 var(--r),
+      0 -8px 0 0 var(--prugna), 0 8px 0 0 var(--prugna), -8px 0 0 0 var(--prugna), 8px 0 0 0 var(--prugna),
+      0 0 34px 10px rgba(255, 200, 60, .45),
+      6px 12px 0 6px rgba(8, 4, 18, .3) !important;
+  }
+  .rara-l .foto-box { background: radial-gradient(circle, #fff1e8 0, #ffec27 30%, #ff6c24 100%); }
+  .rara-l .raggi {
+    display: block; z-index: 1; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px;
+    background: repeating-conic-gradient(rgba(255, 255, 255, .55) 0 9deg, transparent 9deg 22.5deg);
+    animation: gira 14s linear infinite;
+  }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .rara-l .olo { mix-blend-mode: overlay; animation-duration: 2.8s; }
+  .rara-l .nome { background: linear-gradient(90deg, var(--r2), var(--r)); box-shadow: 0 0 0 2px var(--prugna), 3px 3px 0 2px rgba(42, 27, 61, .3); }
+  .rara-l .nastro { background: linear-gradient(90deg, #be1250, #ff004d); }
+  .rara-l .numero-carta, .rara-l .piede-set { color: #742f29; }
+  .rara-l .timbro-valore { color: #742f29; }
+
+  /* riflesso bianco (rara in su) */
+  .rara-r .riflesso, .rara-e .riflesso, .rara-l .riflesso {
+    display: block; z-index: 4; top: -20%; bottom: -20%; left: 0; width: 30%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
+    animation: riflesso 4.5s ease-in-out infinite;
+  }
+  .rara-l .riflesso { animation-duration: 3s; }
+  @keyframes riflesso { 0%, 60% { transform: translateX(-140%) skewX(-18deg); } 100% { transform: translateX(440%) skewX(-18deg); } }
+
+  /* scintille a pixel attorno alla carta (epica 2, leggendaria 6) */
+  .scintilla { display: none; position: absolute; z-index: 7; width: 8px; height: 8px; pointer-events: none;
+    background:
+      linear-gradient(#fff, #fff) 50% 0 / 2px 100% no-repeat,
+      linear-gradient(#fff, #fff) 0 50% / 100% 2px no-repeat;
+    animation: scintilla 1.6s steps(4) infinite;
+  }
+  .rara-e .scintilla.s1, .rara-e .scintilla.s4 { display: block; }
+  .rara-l .scintilla { display: block; width: 12px; height: 12px;
+    background:
+      linear-gradient(#fff, #fff) 50% 0 / 2px 100% no-repeat,
+      linear-gradient(#fff, #fff) 0 50% / 100% 2px no-repeat,
+      radial-gradient(#ffec27 2px, transparent 3px);
+  }
+  .s1 { top: -14px; left: 18px; } .s2 { top: 60px; right: -18px; animation-delay: .3s; }
+  .s3 { top: 140px; left: -18px; animation-delay: .7s; } .s4 { bottom: 30px; right: -14px; animation-delay: 1s; }
+  .s5 { bottom: -16px; left: 40px; animation-delay: 1.25s; } .s6 { top: 20px; left: -16px; animation-delay: .5s; }
+  @keyframes scintilla { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+  /* piede da carta collezionabile: simbolo del set · numero · gemma della rarità */
+  .piede-set {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    align-self: stretch; margin-top: 4px;
+    font-family: var(--f-pixel); font-size: 16px; line-height: 1; color: var(--prugna-3);
+  }
+  .piede-set canvas.sprite { width: 14px !important; height: 14px !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+  .rara-e .piede-set { color: var(--prugna); }
+  .gemma {
+    display: inline-grid; place-items: center;
+    width: 18px; height: 18px; font-size: 14px; line-height: 1;
+    color: var(--prugna); background: var(--r);
+    box-shadow: 0 0 0 2px var(--prugna);
+  }
+  .rara-l .gemma { background: linear-gradient(135deg, var(--r2), var(--r)); }
+
+  /* bloccate: sagoma e ???, ma cornice, nastro e numero restano (ti manca la 094, ed è leggendaria) */
+  .carta-collezione.bloccata { filter: saturate(.35); }
+  .carta-collezione.bloccata .foto-box canvas { filter: brightness(0) opacity(.45); }
+  .carta-collezione.bloccata .olo, .carta-collezione.bloccata .riflesso,
+  .carta-collezione.bloccata .scintilla, .carta-collezione.bloccata .raggi { display: none; }
+  .carta-collezione.bloccata .nome { letter-spacing: .15em; }
+
+  /* targhetta col nome della rarità sotto la carta */
+  .targa { font-family: var(--f-label); font-size: 9px; padding: 5px 7px 4px; color: var(--prugna); background: var(--r); box-shadow: var(--bordo); }
+  .targa.rara-l { background: linear-gradient(90deg, var(--r2), var(--r)); }
+  .targa.rara-e { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .olo, .riflesso, .scintilla, .raggi { animation: none !important; }
+    .riflesso { display: none !important; }
+    .scintilla { opacity: .9; }
+  }
+</style>
+</head>
+<body>
+  <h1>Anteprima rarità</h1>
+  <p class="spiega">Le carte della collezione come carte di un set: in basso il simbolo del set (la grandezza),
+    il numero nel set e la gemma della rarità. Ogni livello aggiunge qualcosa al precedente: retino, strisce e nastro, cielo stellato e olografia, oro e raggi.
+    I valori sono di esempio. Questa pagina non fa parte del gioco.</p>
+  <div class="comandi">
+    Viola dell'epica:
+    <button data-viola="#a35dff" class="attivo"><i style="background:#a35dff"></i>acceso #a35dff</button>
+    <button data-viola="#7e2553"><i style="background:#7e2553"></i>prugna #7e2553</button>
+    <button data-viola="#83769c"><i style="background:#83769c"></i>lavanda #83769c</button>
+  </div>
+
+  <h2>I cinque livelli (versioni scelte)</h2>
+  <div class="riga-carte" id="livelli"></div>
+
+  <div id="versioni"></div>
+
+  <h2>Carte che mancano</h2>
+  <p class="spiega">Sagoma e ???, ma numero e gemma visibili.</p>
+  <div class="riga-carte" id="bloccate"></div>
+
+  <h2>La stessa cosa in due set</h2>
+  <p class="spiega">Giove nel set Peso (facile da piazzare tra i pianeti) e nel set Tempo (la durata del giorno: quasi nessuno la sa).</p>
+  <div class="riga-carte" id="giove"></div>
+
+<script>
+(() => {
+  // --- copia di "Sprite pixel art dalle emoji" di game.js ---
+  const SPRITE_LATO = 32;
+  const PALETTE = [
+    '#000000', '#1d2b53', '#7e2553', '#008751', '#ab5236', '#5f574f', '#c2c3c7', '#fff1e8',
+    '#ff004d', '#ffa300', '#ffec27', '#00e436', '#29adff', '#83769c', '#ff77a8', '#ffccaa',
+    '#291814', '#111d35', '#422136', '#125359', '#742f29', '#49333b', '#a28879', '#f3ef7d',
+    '#be1250', '#ff6c24', '#a8e72e', '#00b543', '#065ab5', '#754665', '#ff6e59', '#ff9d81',
+  ].map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+  function coloreVicino(r, g, b) {
+    let migliore = PALETTE[0], dMin = Infinity;
+    for (const c of PALETTE) {
+      const rm = (r + c[0]) / 2;
+      const dr = r - c[0], dg = g - c[1], db = b - c[2];
+      const d = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
+      if (d < dMin) { dMin = d; migliore = c; }
+    }
+    return migliore;
+  }
+  const GRANDE = 192;
+  const big = document.createElement('canvas'); big.width = big.height = GRANDE;
+  const small = document.createElement('canvas'); small.width = small.height = SPRITE_LATO;
+  const bctx = big.getContext('2d', { willReadFrequently: true });
+  bctx.font = `112px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+  bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+  const sctx = small.getContext('2d', { willReadFrequently: true });
+  function disegnaSprite(canvas, emoji) {
+    bctx.clearRect(0, 0, GRANDE, GRANDE);
+    bctx.fillText(emoji, GRANDE / 2, GRANDE / 2);
+    const alfa = bctx.getImageData(0, 0, GRANDE, GRANDE).data;
+    let x0 = GRANDE, y0 = GRANDE, x1 = -1, y1 = -1;
+    for (let y = 0; y < GRANDE; y++) for (let x = 0; x < GRANDE; x++) {
+      if (alfa[(y * GRANDE + x) * 4 + 3] > 20) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+    if (x1 < 0) { x0 = y0 = 0; x1 = y1 = GRANDE - 1; }
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, lato = Math.max(bw, bh), L = SPRITE_LATO, k = L / lato;
+    sctx.clearRect(0, 0, L, L);
+    sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = 'high';
+    sctx.drawImage(big, x0, y0, bw, bh, Math.round((L - bw * k) / 2), Math.round((L - bh * k) / 2), Math.round(bw * k), Math.round(bh * k));
+    const src = sctx.getImageData(0, 0, L, L).data;
+    const W = L + 2, out = new ImageData(W, W), pieno = new Uint8Array(W * W);
+    for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
+      const i = (y * L + x) * 4;
+      if (src[i + 3] < 110) continue;
+      const c = coloreVicino(src[i], src[i + 1], src[i + 2]);
+      const j = (y + 1) * W + (x + 1);
+      pieno[j] = 1;
+      out.data[j * 4] = c[0]; out.data[j * 4 + 1] = c[1]; out.data[j * 4 + 2] = c[2]; out.data[j * 4 + 3] = 255;
+    }
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
+      const j = y * W + x;
+      if (pieno[j]) continue;
+      if ((x > 0 && pieno[j - 1]) || (x < W - 1 && pieno[j + 1]) || (y > 0 && pieno[j - W]) || (y < W - 1 && pieno[j + W])) {
+        out.data[j * 4] = 20; out.data[j * 4 + 1] = 12; out.data[j * 4 + 2] = 10; out.data[j * 4 + 3] = 255;
+      }
+    }
+    canvas.width = canvas.height = W;
+    canvas.getContext('2d').putImageData(out, 0, 0);
+  }
+
+  // --- dati di esempio ---
+  const SET = {
+    lunghezza: { icona: '📏', colore: '#7ec8e3', totale: 212 },
+    massa:     { icona: '⚖️', colore: '#ff9a9a', totale: 208 },
+    tempo:     { icona: '⏳', colore: '#ffd36e', totale: 190 },
+    temperatura: { icona: '🌡️', colore: '#ff7b54', totale: 95 },
+    velocita:  { icona: '💨', colore: '#ffb787', totale: 160 },
+  };
+  const RARITA = {
+    c: { nome: 'Comune', simbolo: '●' },
+    n: { nome: 'Non comune', simbolo: '◆' },
+    r: { nome: 'Rara', simbolo: '★' },
+    e: { nome: 'Epica', simbolo: '✸' },
+    l: { nome: 'Leggendaria', simbolo: '✦' },
+  };
+
+  function carta({ nome, emoji, set, num, rar, misura, bloccata = false, rot = 0, extra = '' }) {
+    const s = SET[set];
+    const b = document.createElement('div');
+    b.className = `etichetta carta-collezione rara-${rar} ${extra}` + (bloccata ? ' bloccata' : '');
+    b.style.setProperty('--rot', rot + 'deg');
+    b.style.setProperty('--c', s.colore);
+
+    const box = document.createElement('div');
+    box.className = 'foto-box';
+    const cv = document.createElement('canvas');
+    cv.className = 'sprite foto';
+    disegnaSprite(cv, emoji);
+    const strato = (c, testo) => { const e = document.createElement('i'); e.className = c; if (testo) e.textContent = testo; return e; };
+    box.append(strato('fondo'), strato('raggi'), cv, strato('olo'), strato('riflesso'), strato('nastro', RARITA[rar].nome.toUpperCase()), strato('bollo', RARITA[rar].simbolo));
+
+    const n = document.createElement('div');
+    n.className = 'nome';
+    n.textContent = bloccata ? '???' : nome;
+
+    const valore = document.createElement('div');
+    valore.className = 'valore';
+    if (!bloccata) valore.innerHTML = `<span class="timbro-valore">${misura}</span>`;
+
+    const piede = document.createElement('div');
+    piede.className = 'piede-set';
+    const icona = document.createElement('canvas');
+    icona.className = 'sprite';
+    disegnaSprite(icona, s.icona);
+    const numero = document.createElement('span');
+    numero.textContent = `${String(num).padStart(3, '0')}/${String(s.totale).padStart(3, '0')}`;
+    const gemma = document.createElement('span');
+    gemma.className = 'gemma';
+    gemma.textContent = RARITA[rar].simbolo;
+    gemma.title = RARITA[rar].nome;
+    piede.append(icona, numero, gemma);
+
+    const oloCarta = strato('olo-carta');
+    oloCarta.append(strato('olo'));
+    b.append(oloCarta, box, n, valore, piede, strato('piega'));
+    for (const k of ['a1', 'a2', 'a3', 'a4']) { const a = document.createElement('i'); a.className = 'angolo ' + k; b.append(a); }
+    for (const k of ['s1', 's2', 's3', 's4', 's5', 's6']) { const sc = document.createElement('i'); sc.className = 'scintilla ' + k; b.append(sc); }
+    return b;
+  }
+
+  function colonna(dati, testo) {
+    const c = document.createElement('div');
+    c.className = 'colonna';
+    c.append(carta(dati));
+    const t = document.createElement('span');
+    t.className = `targa rara-${dati.rar}`;
+    t.textContent = RARITA[dati.rar].nome.toUpperCase();
+    c.append(t);
+    if (testo) { const d = document.createElement('span'); d.className = 'didascalia'; d.textContent = testo; c.append(d); }
+    return c;
+  }
+
+  const esempi = [
+    { nome: 'Matita', emoji: '✏️', set: 'lunghezza', num: 41, rar: 'c', misura: '19 cm', rot: -1.5 },
+    { nome: 'Moneta da 1 €', emoji: '🪙', set: 'massa', num: 12, rar: 'n', misura: '7,5 g', rot: 1.2, extra: 'v3' },
+    { nome: 'Ape', emoji: '🐝', set: 'tempo', num: 58, rar: 'r', misura: '6 settimane', rot: -.8 },
+    { nome: 'Giove', emoji: '🟠', set: 'tempo', num: 31, rar: 'e', misura: '10 ore', rot: 1.8, extra: 'v2' },
+    { nome: 'Corona solare', emoji: '☀️', set: 'temperatura', num: 94, rar: 'l', misura: '2 mln °C', rot: -1.2, extra: 'ang-b' },
+  ];
+  const livelli = document.getElementById('livelli');
+  esempi.forEach((e) => livelli.append(colonna(e)));
+
+  const VERSIONI = {
+    c: [['', 'A · semplice (attuale)'], ['v2', 'B · filetto grigio'], ['v3', 'C · angolo piegato']],
+    n: [['', 'A · cornice verde e puntini (attuale)'], ['v2', 'B · striscia verde in fondo'], ['v3', 'C · quadretti'], ['v4', 'D · bollino ◆ sulla foto']],
+    r: [['', 'A · bordo blu, strisce, nastro (attuale)'], ['v2', 'B · zigzag, nome scritto in blu'], ['v3', 'C · carta azzurra e raggiera'], ['v4', 'D · bordo da francobollo']],
+    e: [['', 'A · stelle e angoli a L (attuale)'], ['v2', 'B · cerchi concentrici'], ['v3', 'C · carta notte'], ['v4', 'D · olografia su tutta la carta']],
+    l: [['', 'A · rombi (attuale)'], ['ang-b', 'B · stelle a quattro punte'], ['ang-c', 'C · L doppia oro e rosso'],
+        ['ang-d', 'D · rubini incastonati'], ['ang-e', 'E · angoli da album'], ['ang-f', 'F · niente angoli, molletta d\'oro'],
+        ['ang-g ang-c', 'G · nero e oro']],
+  };
+  const versioni = document.getElementById('versioni');
+  esempi.forEach((es) => {
+    const h = document.createElement('h2');
+    h.textContent = `${RARITA[es.rar].nome}: versioni`;
+    const riga = document.createElement('div');
+    riga.className = 'riga-carte';
+    VERSIONI[es.rar].forEach(([extra, testo], i) => {
+      const c = document.createElement('div');
+      c.className = 'colonna';
+      c.append(carta({ ...es, extra, rot: [-1, 1.2, -.6, .9, -1.4, .5, -.8][i] }));
+      const d = document.createElement('span');
+      d.className = 'didascalia';
+      d.textContent = testo;
+      c.append(d);
+      riga.append(c);
+    });
+    versioni.append(h, riga);
+  });
+
+  const bloccate = document.getElementById('bloccate');
+  esempi.forEach((e, i) => bloccate.append(carta({ ...e, bloccata: true, rot: [1, -1.4, .6, -.9, 1.5][i] })));
+
+  const giove = document.getElementById('giove');
+  giove.append(
+    colonna({ nome: 'Giove', emoji: '🟠', set: 'massa', num: 197, rar: 'c', misura: '1,9·10²⁷ kg', rot: -1 }, 'set Peso'),
+    colonna({ nome: 'Giove', emoji: '🟠', set: 'tempo', num: 31, rar: 'e', misura: '10 ore', rot: 1.4, extra: 'v2' }, 'set Tempo'),
+  );
+
+  document.querySelectorAll('[data-viola]').forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.style.setProperty('--viola', b.dataset.viola);
+    document.querySelectorAll('[data-viola]').forEach((x) => x.classList.toggle('attivo', x === b));
+  }));
+})();
+</script>
+</body>
+</html>

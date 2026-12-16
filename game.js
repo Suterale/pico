@@ -15,6 +15,17 @@
   const INIZIO_CALENDARIO = Date.UTC(2026, 0, 1); // giorno 0 del calendario delle sfide del giorno
   const DISTANZA_MINIMA = 1.05;  // nello stesso mazzo, due carte differiscono almeno del 5%
   const PUNTI_BASE = 100;
+  // Rarità delle carte (data/rarita.js): 0 comune, 1 non comune, 2 rara, 3 epica, 4 leggendaria
+  const BONUS_RARITA = [1, 1.2, 1.5, 2, 3]; // moltiplica i punti di una carta giusta (solo modalità infinita)
+  const PENALITA_SBAGLIATA = 3;             // livello della pesca = carte giuste − 3 × carte sbagliate
+  // modalità infinita: probabilità (in %) di pescare ogni rarità, dal livello indicato in su
+  const PESCA_RARITA = [
+    [0, [80, 20, 0, 0, 0]],
+    [5, [55, 30, 15, 0, 0]],
+    [10, [35, 30, 22, 13, 0]],
+    [20, [25, 28, 25, 15, 7]],
+    [30, [20, 25, 25, 18, 12]],
+  ];
   const SPRITE_LATO = 32;
   // chiavi di localStorage: tutte iniziano con pico- (le vecchie infila-… le migra data/lingua.js)
   const CHIAVE_RECORD = 'pico-record-';
@@ -659,6 +670,12 @@
     start: () => [523, 659, 784, 1047].forEach((f, i) => bip(f, i * 0.07)),
     vittoria: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => bip(f, i * 0.1, 0.12)),
     gameover: () => [392, 370, 349, 330, 262].forEach((f, i) => bip(f, i * 0.16, 0.18, 'triangle', 0.09)),
+    // rarità svelata (dopo il suono di "giusto"): più è rara, più è lungo il jingle
+    rarita: (r) => {
+      const note = [[], [1568, 2093], [1319, 1568, 2093, 2637],
+        [784, 988, 1175, 1568, 1976, 2349], [523, 659, 784, 1047, 784, 1047, 1319, 1568, 2093]][r];
+      note.forEach((f, i) => bip(f, 0.22 + i * (r === 4 ? 0.09 : 0.06), r === 4 ? 0.12 : 0.07, r >= 3 ? 'triangle' : 'square', 0.05));
+    },
   };
 
   // effetti delle serie (combo.js): gli servono i suoni
@@ -751,8 +768,31 @@
   // ---------------- Etichette (carte) ----------------
   // una carta per ogni valore della grandezza g: un oggetto può averne più d'uno
   // (Giove: un giro intorno al Sole e un giro su se stesso), distinti dalla nota
+  // i = posizione del valore in valoriDi (identifica la carta nella collezione), r = rarità
   function carteDi(oggetto, g) {
-    return window.valoriDi(oggetto, g).map(({ v, nota }) => ({ o: oggetto, v, nota }));
+    return window.valoriDi(oggetto, g).map(({ v, nota }, i) => ({ o: oggetto, v, nota, i, r: raritaDi(oggetto.id, g, i) }));
+  }
+  // rarità del valore i della grandezza g di un oggetto (data/rarita.js; se manca, comune)
+  function raritaDi(id, g, i = 0) {
+    const r = window.RARITA && window.RARITA[g] && window.RARITA[g][id];
+    return (Array.isArray(r) ? r[i] : i === 0 ? r : 0) || 0;
+  }
+  // classe rarita-N sulla foto, più gli elementi decorativi (angoli e scintille delle epiche e
+  // leggendarie, gemma col simbolo); l'aspetto è nella sezione "Rarità" in fondo a style.css
+  const SIMBOLI_RARITA = ['●', '◆', '★', '✸', '✦'];
+  function decoraRarita(div, r, gemma = true) {
+    for (let k = 0; k < 5; k++) div.classList.toggle(`rarita-${k}`, k === r);
+    div.querySelectorAll(':scope > .deco-rarita').forEach((x) => x.remove());
+    const aggiungi = (classe, testo) => {
+      const e = document.createElement('i');
+      e.className = 'deco-rarita ' + classe;
+      e.setAttribute('aria-hidden', 'true');
+      if (testo) e.textContent = testo;
+      div.append(e);
+    };
+    if (gemma && r > 0) aggiungi('gemma', SIMBOLI_RARITA[r]);
+    if (r >= 3) for (let k = 1; k <= 4; k++) aggiungi(`angolo a${k}`);
+    if (r >= 3) for (let k = 1; k <= (r === 4 ? 6 : 2); k++) aggiungi(`scintilla s${k}`);
   }
   const contaCarte = (oggetti, g) => oggetti.reduce((n, o) => n + window.valoriDi(o, g).length, 0);
   // nome della carta nei testi ("va tra … e …"): se l'oggetto ha più valori per questa grandezza,
@@ -789,6 +829,8 @@
     timbro.innerHTML = nascosta ? '???' : htmlMisura(g, c.v);
     val.append(timbro);
     div.append(val);
+    // in partita la rarità si vede solo per le carte già nella collezione o svelate in questa partita
+    decoraRarita(div, rivelata(c, g) ? c.r : 0);
     if (!nascosta) adattaMisura(timbro);
     return timbro;
   }
@@ -1166,7 +1208,6 @@
     const info = GRANDEZZE[stato.g];
 
     stato.totaleCarte = mazzo.length;
-    stato.fila = [mazzo.pop()];
     stato.mazzo = mazzo;
     stato.vite = VITE;
     stato.punti = 0;
@@ -1174,6 +1215,7 @@
     stato.serieMax = 0;
     stato.giuste = 0;
     stato.esiti = [];
+    stato.fila = [pesca()];
     salvaGiornaliera(false); // da qui il tentativo di oggi è usato, anche se si esce a metà
 
     // in relax spariscono vite, serie, punti e barra del tempo (style.css, "Modalità relax")
@@ -1191,12 +1233,33 @@
     prossimaCarta();
   }
 
+  // la prossima carta del mazzo. Nella modalità infinita la rarità si sceglie prima, con
+  // probabilità che salgono col livello (PESCA_RARITA), poi si prende una carta di quella rarità;
+  // nelle altre modalità il mazzo è già mescolato e si prende l'ultima
+  function pesca() {
+    const mazzo = stato.mazzo;
+    if (stato.modo !== 'infinita') return mazzo.pop();
+    const sbagliate = stato.esiti.length - stato.giuste;
+    const livello = Math.max(0, stato.giuste - PENALITA_SBAGLIATA * sbagliate);
+    const pesi = PESCA_RARITA.filter(([da]) => livello >= da).pop()[1];
+    const presenti = [0, 0, 0, 0, 0];
+    for (const c of mazzo) presenti[c.r] = 1;
+    // le rarità finite nel mazzo non si possono pescare: il loro peso va alle altre
+    let quote = pesi.map((p, r) => p * presenti[r]);
+    if (!quote.some((p) => p > 0)) quote = presenti; // es. livello basso e restano solo carte rare
+    let x = Math.random() * quote.reduce((a, b) => a + b, 0);
+    let r = quote.findIndex((p) => (x -= p) < 0);
+    if (r < 0) r = quote.findLastIndex((p) => p > 0); // arrotondamenti
+    const i = mazzo.findLastIndex((c) => c.r === r);
+    return mazzo.splice(i, 1)[0];
+  }
+
   function prossimaCarta() {
     if (!stato.mazzo.length) { fine(true); return; }
-    stato.corrente = stato.mazzo.pop();
+    stato.corrente = pesca();
 
     fineTrascina(false);
-    el.pescata.classList.remove('via', 'entra', 'lasciata');
+    el.pescata.classList.remove('via', 'entra', 'lasciata', 'svela');
     riempiEtichetta(el.pescata, stato.corrente, stato.g, true);
     void el.pescata.offsetWidth;
     el.pescata.classList.add('entra');
@@ -1268,20 +1331,25 @@
       }
       if (!relax) {
         const m = moltiplicatore();
-        const guadagno = Math.round((PUNTI_BASE + bonus + tempoRimasto * 10) * m);
+        // le carte rare valgono di più, ma solo nella modalità infinita (la sfida del giorno resta com'era)
+        const rara = stato.modo === 'infinita' ? BONUS_RARITA[c.r] : 1;
+        const guadagno = Math.round((PUNTI_BASE + bonus + tempoRimasto * 10) * m * rara);
         stato.punti += guadagno;
-        testoPopup = `+${guadagno}${m > 1 ? ` ×${m}` : ''}`;
+        testoPopup = `+${guadagno}${m > 1 ? ` ×${m}` : ''}${rara > 1 ? ` ${SIMBOLI_RARITA[c.r]}×${rara.toLocaleString(window.Lingua.corrente)}` : ''}`;
       }
       el.messaggio.className = 'messaggio giusto';
       el.messaggio.textContent = `${t('giusto')} ${dove}`;
-      // indovinata: la carta entra nella collezione (window.Collezione è in collezione.js)
-      if (window.Collezione && window.Collezione.SBLOCCO_ATTIVO && window.Collezione.sblocca(c.o.id)) {
+      // carta nuova piazzata giusta (non in relax): alla fine del ramo se ne svela la rarità
+      const daSvelare = !relax && !rivelata(c);
+      // indovinata: la carta entra nella collezione (window.Collezione è in collezione.js), tranne in relax
+      if (!relax && window.Collezione && window.Collezione.SBLOCCO_ATTIVO && window.Collezione.sblocca(c.o.id, stato.g, c.i)) {
         const n = document.createElement('span');
         n.className = 'nuova-in-collezione';
         n.textContent = t('nuovaInCollezione');
         el.messaggio.append(' ', n);
       }
       SUONI.giusto(stato.serie);
+      if (daSvelare) svelaRarita(c);
       el.punti.classList.remove('pop');
       void el.punti.offsetWidth;
       el.punti.classList.add('pop');
@@ -1307,11 +1375,47 @@
     // effetti delle serie (combo.js): particelle, scritte e scosse che crescono con la serie; niente in relax
     if (giusto && !relax && window.Combo) window.Combo.giusto(stato.serie, nuova);
 
-    dopo(giusto ? 650 : 1500, () => el.pescata.classList.add('via'));
-    dopo(giusto ? 1000 : 2300, () => {
+    // le carte rare restano un po' di più sul palco, per l'animazione che le svela
+    const attesa = giusto && c.rivelata ? RITARDO_RARITA[c.r] : 0;
+    dopo(giusto ? 650 + attesa : 1500, () => el.pescata.classList.add('via'));
+    dopo(giusto ? 1000 + attesa : 2300, () => {
       if (stato.vite <= 0) fine(false);
       else prossimaCarta();
     });
+  }
+
+  // Carta piazzata giusta (e sbloccata): ne svela la rarità. La foto pescata prende la cornice
+  // con un'animazione che cresce con la rarità (style.css, "Rarità svelata"), il fumetto la annuncia
+  // dalla rara in su, e per epiche e leggendarie un lampo colorato (con i raggi) copre lo schermo.
+  const RITARDO_RARITA = [0, 0, 250, 600, 1100]; // ms in più prima della carta successiva
+  // la rarità di una carta si conosce se è già nella collezione (o se è stata svelata in questa partita)
+  function rivelata(c, g = stato.g) {
+    return !!(c.rivelata || (window.Collezione && window.Collezione.conosciuta(c.o.id, g, c.i)));
+  }
+  function svelaRarita(c) {
+    c.rivelata = true;
+    decoraRarita(el.pescata, c.r);
+    if (!c.r) return;
+    el.pescata.classList.remove('svela');
+    void el.pescata.offsetWidth; // fa ripartire l'animazione
+    el.pescata.classList.add('svela');
+    SUONI.rarita(c.r);
+    if (c.r >= 2) {
+      const annuncio = document.createElement('span');
+      annuncio.className = `annuncio-raro rarita-${c.r}`;
+      annuncio.textContent = t('cartaRara', SIMBOLI_RARITA[c.r], t(`rarita${c.r}`));
+      el.messaggio.prepend(annuncio, ' ');
+    }
+    if (c.r >= 3) {
+      const r = el.pescata.getBoundingClientRect();
+      const lampo = document.createElement('div');
+      lampo.className = `lampo-rarita rarita-${c.r}`;
+      lampo.style.setProperty('--x', `${r.left + r.width / 2}px`);
+      lampo.style.setProperty('--y', `${r.top + r.height / 2}px`);
+      if (c.r === 4) lampo.append(document.createElement('i')); // i raggi
+      document.body.append(lampo);
+      setTimeout(() => lampo.remove(), 1600);
+    }
   }
 
   function mostraPopup(vicinoA, testo) {
@@ -1737,5 +1841,5 @@
   window.__infila = { stato, piazza, nuovaPartita, disegnaFila, fine, esci, fmtMisura };
 
   // strumenti condivisi con gli altri moduli (es. collezione.js)
-  window.InFila = { GRANDEZZE, OGGETTI, fmtMisura, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI };
+  window.InFila = { GRANDEZZE, OGGETTI, fmtMisura, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI, raritaDi, decoraRarita, SIMBOLI_RARITA };
 })();

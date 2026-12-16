@@ -57,14 +57,24 @@
         <li><b>Infinita</b>: scegli un album (una grandezza) oppure il <b>rullino a sorpresa</b>,
           e le carte continuano finché hai vite. C'è un record per ogni grandezza.</li>
         <li><b>Relax</b>: 10 carte di una grandezza a caso, <b>senza timer, vite né punti</b>.
-          Hai tutto il tempo per ragionare; alla fine vedi quante ne hai messe al posto giusto.</li>
+          Hai tutto il tempo per ragionare; alla fine vedi quante ne hai messe al posto giusto.
+          È un allenamento: in relax le carte <b>non entrano nella collezione</b>.</li>
       </ul>
       <p>A fine partita vedi la fila completa con le misure vere e una scala logaritmica,
         per capire quanto sono lontane davvero le cose (un'ape e una balena non stanno sullo
         stesso righello!).</p>
       <h3>COLLEZIONE</h3>
-      <p>Ogni carta che piazzi giusta entra nella tua <b>collezione</b>, l'album con tutte le carte del gioco:
-        quelle che non hai ancora indovinato restano sagome con il nome nascosto.</p>
+      <p>Ogni carta che piazzi giusta entra nella tua <b>collezione</b> (tranne in relax). L'album è diviso in
+        <b>set</b>, uno per grandezza, con le carte numerate dalla misura più piccola alla più grande.
+        Ogni misura è una carta a sé: Giove nel set Peso e Giove nel set Tempo sono due carte diverse.
+        Quelle che non hai ancora indovinato restano sagome con il nome nascosto, ma numero e rarità si vedono.</p>
+      <h3>RARITÀ</h3>
+      <p>Ogni carta ha una rarità, che dice quanto è difficile metterla al posto giusto:
+        ● comune, ◆ non comune, ★ rara, ✸ epica e ✦ leggendaria. Nell'album la vedi su tutte le carte;
+        in partita invece la rarità di una carta nuova è una sorpresa: la scopri solo quando la metti al posto giusto,
+        e allora la foto prende la sua cornice. Le carte che hai già sbloccato mostrano subito la loro.
+        Nella partita infinita all'inizio escono soprattutto carte comuni; più carte indovini, più è facile
+        che arrivino quelle rare (ogni errore ti fa scendere un po').</p>
       <h3>COMANDI</h3>
       <ul>
         <li>Clic o tocco sullo spazio tra due foto per appendere la carta.</li>
@@ -84,6 +94,8 @@
         <li><b>Bonus tempo</b>: +10 per ogni secondo rimasto.</li>
         <li><b>Serie</b>: ogni 3 carte giuste di fila il moltiplicatore sale di 1, fino a ×5.
           Un errore lo azzera.</li>
+        <li><b>Rarità</b> (solo nella partita infinita): i punti di una carta giusta valgono ×1,2 se è non comune,
+          ×1,5 se è rara, ×2 se è epica e ×3 se è leggendaria.</li>
         <li><b>Fila completa</b>: +500 per ogni vita rimasta.</li>
       </ul>
       <p class="tenue">Due misure quasi uguali (meno del 2% di differenza) valgono giuste in entrambi i posti;
@@ -146,7 +158,7 @@
         <li><code>pico-audio</code>: se gli effetti sonori sono accesi o spenti;</li>
         <li><code>pico-musica</code>: se la musica è accesa o spenta;</li>
         <li><code>pico-lingua</code>: la lingua scelta (italiano o inglese);</li>
-        <li><code>pico-sbloccate</code>: le carte della collezione che hai ottenuto;</li>
+        <li><code>pico-collezione</code>: le carte della collezione che hai ottenuto;</li>
         <li><code>strumenti-compositore</code>: la canzone a cui stai lavorando nel <a href="#compositore">compositore</a>,
           se l'hai aperto. Il bottone qui sotto non la cancella (per non perdere le tue canzoni):
           per svuotarla usa «Canzone vuota» nel compositore; per toglierla del tutto, cancella i dati del sito dal browser.</li>

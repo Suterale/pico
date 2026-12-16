@@ -58,14 +58,24 @@
         <li><b>Endless</b>: pick an album (a quantity) or the <b>surprise roll</b>,
           and the cards keep coming as long as you have lives. There's a record for each quantity.</li>
         <li><b>Relax</b>: 10 cards of a random quantity, <b>no timer, no lives, no points</b>.
-          Take all the time you need to think; at the end you see how many you put in the right spot.</li>
+          Take all the time you need to think; at the end you see how many you put in the right spot.
+          It's practice: in relax mode cards <b>don't go into your collection</b>.</li>
       </ul>
       <p>At the end of the game you see the whole line with the real measures and a logarithmic scale,
         to understand how far apart things really are (a bee and a whale don't fit on the
         same ruler!).</p>
       <h3>COLLECTION</h3>
-      <p>Every card you place correctly goes into your <b>collection</b>, the album of all the cards in the game:
-        the ones you haven't guessed yet stay silhouettes with a hidden name.</p>
+      <p>Every card you place correctly goes into your <b>collection</b> (except in relax mode). The album is split into
+        <b>sets</b>, one per quantity, with the cards numbered from the smallest measure to the largest.
+        Each measure is a card of its own: Jupiter in the Weight set and Jupiter in the Time set are two different cards.
+        The ones you haven't guessed yet stay silhouettes with a hidden name, but you can see their number and rarity.</p>
+      <h3>RARITY</h3>
+      <p>Every card has a rarity, which tells how hard it is to put in the right spot:
+        ● common, ◆ uncommon, ★ rare, ✸ epic and ✦ legendary. In the album you see it on every card;
+        in a game, though, a new card's rarity is a surprise: you only find out when you put it in the right spot,
+        and then the photo gets its frame. Cards you've already unlocked show theirs right away.
+        In an endless game you mostly get common cards at first; the more cards you get right, the more likely
+        the rare ones become (each mistake takes you back a little).</p>
       <h3>CONTROLS</h3>
       <ul>
         <li>Click or tap the gap between two photos to hang the card.</li>
@@ -85,6 +95,8 @@
         <li><b>Time bonus</b>: +10 for every second left.</li>
         <li><b>Streak</b>: every 3 right cards in a row the multiplier goes up by 1, up to ×5.
           A mistake resets it.</li>
+        <li><b>Rarity</b> (endless games only): the points for a right card are ×1.2 if it's uncommon,
+          ×1.5 if rare, ×2 if epic and ×3 if legendary.</li>
         <li><b>Line complete</b>: +500 for every life left.</li>
       </ul>
       <p class="tenue">Two almost equal measures (less than 2% apart) count as right in either spot;
@@ -148,7 +160,7 @@
         <li><code>pico-audio</code>: whether sound effects are on or off;</li>
         <li><code>pico-musica</code>: whether music is on or off;</li>
         <li><code>pico-lingua</code>: the language you chose (Italian or English);</li>
-        <li><code>pico-sbloccate</code>: the collection cards you've unlocked;</li>
+        <li><code>pico-collezione</code>: the collection cards you've unlocked;</li>
         <li><code>strumenti-compositore</code>: the song you're working on in the <a href="#compositore">composer</a>,
           if you've opened it. The button below doesn't delete it (so you don't lose your songs):
           to empty it use “Empty song” in the composer; to remove it completely, clear the site's data in your browser.</li>

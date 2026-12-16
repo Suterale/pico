@@ -17,9 +17,10 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 | `index.html` | schermi `.schermo` (`#schermo-titolo`, `#schermo-infinita` con rullino a sorpresa e album, `#schermo-gioco`, `#schermo-fine`, più `#schermo-collezione`); il JS li trova per `id` |
 | `style.css` | tema grafico; colori e font sono variabili in `:root` (usa quelle, non colori fissi) |
 | `game.js` | tutta la logica, in un'unica IIFE divisa in sezioni `// ------ Nome ------` |
-| `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; le carte si sbloccano quando le piazzi giuste (`piazza()` chiama `window.Collezione.sblocca(id)`, salvate in `pico-sbloccate`); le bloccate sono sagome con `???`. L'interruttore `#collezione-solo-sbloccate` (`vista.soloSbloccate`, non salvato) mostra solo le sbloccate. `SBLOCCO_ATTIVO = false` le rende di nuovo tutte visibili. |
+| `collezione.js` | album delle carte (`#schermo-collezione`, scheda di dettaglio), diviso in **set** come un gioco di carte collezionabili: un set per grandezza, **ogni misura è una carta** (chiave `id:g`, o `id:g:i` per il valore `i` > 0 di `valoriDi`), numerata nel set per misura (`num/totale`, 001 = la più piccola). Usa le funzioni che `game.js` espone in `window.InFila` (anche `raritaDi`, `decoraRarita`); le carte si sbloccano quando le piazzi giuste, **mai in relax** (`piazza()` chiama `window.Collezione.sblocca(id, g, i)`, salvate in `pico-collezione`; la vecchia `pico-sbloccate`, un id per oggetto, si cancella: la collezione è ripartita da zero con i set); le bloccate sono sagome con `???` ma numero e rarità visibili. L'interruttore `#collezione-solo-sbloccate` (`vista.soloSbloccate`, non salvato) mostra solo le sbloccate. `SBLOCCO_ATTIVO = false` le rende di nuovo tutte visibili. |
 | `data/oggetti.js` | `window.GRANDEZZE` (le 10 grandezze) e `window.OGGETTI` (le misure in unità SI; la data in anni) |
 | `data/extra/*.js` | altre carte per tema; usano `window.UNITA` e `window.arricchisci` (misure in più per carte esistenti). Un file nuovo va in `index.html` e in `PRECARICA` |
+| `data/rarita.js` | `window.RARITA[g][id]`: rarità di ogni misura (0 comune, 1 non comune, 2 rara, 3 epica, 4 leggendaria; lista se la carta ha più valori in `g`; manca = comune). **Generato**: si cambia il voto (1-9, difficoltà di piazzarla) in `scripts/rarita_voti.txt` e si rilancia `python3 scripts/rarita.py`, che assegna le quote dentro ogni grandezza (3/8/14/25%, il resto comuni; a parità di voto vince la carta meno famosa di `data/fama_wikidata.json`, da `scripts/fama.py`). Una carta nuova senza voto vale 3 (lo script lo segnala). `scripts/carte.js` stampa le carte in JSON per gli script Python |
 | `data/unioni.js` | carte unite (caricato dopo `data/extra/`): le misure che erano carte a sé ("Giorno su Giove") entrano nella carta della cosa ("Giove") con `window.aggiungiMisure`, che non sovrascrive: se la grandezza c'è già, il valore va in `o.altre[g] = [{ v, nota }]`. `window.CARTE_UNITE` (id tolto → id madre) fa ritrovare sbloccata la carta madre a chi aveva la vecchia. Per **leggere tutti i valori** di una grandezza usa `window.valoriDi(o, g)` (`o.misure[g]` è solo quello principale, usato per ordinare la collezione). Unendo una carta: togli la riga dai dati, da `frasi.js`, `en/nomi.js`, `en/frasi.js`, metti l'id madre in `temi.js`, traduci le note nuove |
 | `data/temi.js` | `window.TEMI`: i temi della sfida del giorno (`id`, `nome`, `en`, `emoji`, `carte`: id degli oggetti). Una coppia tema + grandezza entra nel calendario se ha almeno `CARTE_SFIDA` carte; cambiare i temi cambia le sfide dei giorni seguenti |
 | `data/frasi.js` | `window.FRASI`: una frase per carta (per id), mostrata nella scheda della collezione |
@@ -40,10 +41,24 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 
 - **Stato**: un unico oggetto `stato`. Campi chiave: `g` (grandezza della partita), `fila` (array
   ordinato di carte), `mazzo`, `corrente`, `vite`, `punti`, `serie`, `partita`.
-- **Carta**: `{ o: oggetto, v: valore SI, nota, esito? }`, dove `esito` vale `'giusta'` o `'sbagliata'` e viene messo da `piazza()`.
+- **Carta**: `{ o: oggetto, v: valore SI, nota, i, r, esito? }` (`i` = posizione del valore in `valoriDi`, `r` = rarità da `raritaDi`), dove `esito` vale `'giusta'` o `'sbagliata'` e viene messo da `piazza()`.
   Un oggetto dà **una carta per ogni valore** della grandezza (`carteDi(o, g)`), quindi in una partita possono esserci
   due carte "Giove", distinte dalla nota; nei testi usa `nomeCarta(c)`, che in quel caso aggiunge la nota al nome.
 - **Flusso**: `nuovaPartita(scelta)` → `prossimaCarta()` → `piazza(indice | null)` → … → `fine(vinto)`.
+  Le carte si prendono dal mazzo con `pesca()`: nella modalità infinita sceglie prima la rarità con le probabilità di
+  `PESCA_RARITA`, che salgono col livello (carte giuste − `PENALITA_SBAGLIATA` × sbagliate); nelle altre modalità prende l'ultima.
+  Nella sola modalità infinita i punti di una carta giusta si moltiplicano per `BONUS_RARITA[c.r]`.
+- **Rarità a schermo**: `riempiEtichetta` chiama `decoraRarita(div, r)`, che mette la classe `rarita-N` e gli elementi
+  `.deco-rarita` (gemma, angoli, scintille); l'aspetto è nella sezione "Rarità delle carte" in fondo a `style.css`
+  (colori in `--rarita-N`). Le regole del motivo sulla foto hanno specificità bassa apposta: in partita deve vincere il
+  bordo verde/rosso di `.giusta`/`.sbagliata`. `strumenti/anteprima-rarita.html` è l'anteprima da cui sono state scelte.
+  Il bordo esterno delle carte rare sta in `::after` (non nel box-shadow), perché gli effetti delle serie cambiano il
+  box-shadow di `#carta-pescata`. **In partita la rarità di una carta non ancora sbloccata è segreta** finché non è piazzata giusta (mai in relax):
+  `riempiEtichetta` la mostra solo se `rivelata(c)` (carta già nella collezione, `Collezione.conosciuta(id, g, i)`,
+  o `c.rivelata`, messo da `svelaRarita(c)` in `piazza()` per le carte nuove). Nell'album invece si vede su tutte. `svelaRarita` aggiunge `.svela`
+  alla foto pescata (animazioni "Rarità svelata" in `style.css`, con `scale`/`rotate` perché `transform` tiene l'inclinazione),
+  `SUONI.rarita(r)`, l'annuncio nel fumetto (`cartaRara`, dalla rara in su) e per epiche e leggendarie il lampo `.lampo-rarita`;
+  `RITARDO_RARITA` allunga l'attesa prima della carta successiva.
   `scelta` è una grandezza (album) o `'casuale'` per la modalità infinita (tutte le carte della grandezza, finché ci sono vite),
   `'giornaliera'` (sfida del giorno) o `'relax'` (`CARTE_RELAX` carte di una grandezza a caso: niente timer, vite, punti né record;
   la classe `relax` su `#schermo-gioco` e `#schermo-fine` nasconde HUD, barra del tempo e righe dei punti).
@@ -67,7 +82,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   la scala finale va per logaritmo degli anni fa (`taccheDate`).
 - **Costanti** di gioco in cima al file (`VITE`, `SECONDI_PER_CARTA`, `TOLLERANZA`…), quelle della scala
   vicino a `disegnaScala`.
-- **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `pico-record-infinita-<g>` (record della modalità infinita; le vecchie `infila-record-<g>` delle partite da 20 carte la migrazione le cancella), `pico-giornaliera`, `pico-audio` (effetti sonori), `pico-musica` (musica; se manca vale `pico-audio`), `pico-partite`, `pico-sbloccate` (carte della collezione, scritta da `collezione.js`).
+- **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `pico-record-infinita-<g>` (record della modalità infinita; le vecchie `infila-record-<g>` delle partite da 20 carte la migrazione le cancella), `pico-giornaliera`, `pico-audio` (effetti sonori), `pico-musica` (musica; se manca vale `pico-audio`), `pico-partite`, `pico-collezione` (carte della collezione, scritta da `collezione.js`).
 
 ## Convenzioni
 
@@ -112,6 +127,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 ## Verifica
 
 - `node --check game.js` per la sintassi.
+- `index.html?tutte-le-carte`: l'album mostra tutte le carte come sbloccate (solo la vista: non salva e non cambia la partita).
 - Nel browser, dalla console: `__infila.nuovaPartita('massa')`, `__infila.piazza(0)`,
   `__infila.fine(true)` per arrivare subito allo schermo finale.
 - Non c'è un browser headless installato: se non puoi provare a schermo, dillo all'utente.
