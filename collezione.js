@@ -14,7 +14,7 @@
 // (che dipende dall'ordine dei file di dati).
 // =====================================================================
 (function () {
-  const { GRANDEZZE, OGGETTI, htmlMisura, disegnaSprite, mostraSchermo, rotazione, SUONI } = window.InFila;
+  const { GRANDEZZE, OGGETTI, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI } = window.InFila;
   const { t } = window.Lingua;
   const perId = new Map(OGGETTI.map((o) => [o.id, o]));
 
@@ -165,6 +165,7 @@
       t.className = 'timbro-valore';
       t.innerHTML = htmlMisura(vista.g, o.misure[vista.g]);
       piede.append(t);
+      adattaMisura(t);
     } else {
       // altrimenti, un pallino per ogni grandezza che la carta possiede
       const pallini = document.createElement('span');

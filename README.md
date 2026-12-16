@@ -1,7 +1,7 @@
 # Pico
 
 Gioco da browser in stile pixel art: metti in ordine oggetti per peso, lunghezza,
-tempo, volume, superficie, velocità, temperatura, prezzo o popolazione, indovinando dove va ogni nuova carta.
+tempo, volume, superficie, velocità, temperatura, prezzo, popolazione o data, indovinando dove va ogni nuova carta.
 
 ## Come si avvia
 
@@ -18,9 +18,11 @@ I font sono nella cartella `fonts/`, quindi funziona anche senza connessione.
 | `collezione.js` | la collezione: album di tutte le carte (filtri, ricerca, scheda) e stato di sblocco |
 | `data/oggetti.js` | il dataset principale (oggetti con misure in unità SI) e le funzioni per caricare gli altri file |
 | `data/frasi.js` | una frase simpatica per ogni carta (per id), mostrata nella scheda della collezione |
-| `data/extra/*.js` | altri oggetti divisi per tema (animali, spazio, geografia, quotidiano, veicoli e sport, tempo e natura, volumi/velocità/aree, temperatura/prezzo/popolazione, altre carte) |
+| `data/extra/*.js` | altri oggetti divisi per tema (animali, spazio, geografia, quotidiano, veicoli e sport, tempo e natura, volumi/velocità/aree, temperatura/prezzo/popolazione, altre carte, date) |
 | `scripts/wikidata.py` | estrae candidati da Wikidata da rivedere a mano |
+| `scripts/date.py`, `scripts/date_wikitrivia.py` | candidati per la grandezza "data": da Wikidata o dalle query già scaricate di Wikitrivia → `data/candidati_data.json` |
 | `info.html` | pagina con regole, punteggio, fonti dei dati, privacy e crediti |
+| `compositore.html` | compositore di musica 8-bit a 4 canali, aperto a tutti (link da `info.html`): con questo è scritta la musica del gioco (`data/musica.js`, suonata da `musica.js`) |
 | `404.html` | pagina "non trovata" per quando il sito è online |
 | `pagine.css` | stile di `info.html` e `404.html` (si appoggia a `style.css`) |
 | `sw.js`, `manifest.webmanifest` | service worker e manifest: il sito si installa come app e funziona offline |
@@ -88,8 +90,9 @@ In `data/oggetti.js` si usa il formato esteso:
 ```
 
 Unità: metri, kg, secondi, m², m³, m/s, kelvin (temperatura, mostrata in °C tra -173 °C e 10.000 K),
-euro (prezzo), numero di individui (popolazione). Chiavi brevi per le ultime tre: `K`, `P`, `N`;
-`UNITA.C(gradi)` converte da °C a kelvin.
+euro (prezzo), numero di individui (popolazione), anno (data: negativo avanti Cristo, non c'è l'anno 0).
+Chiavi brevi per le ultime quattro: `K`, `P`, `N`, `D`; `UNITA.C(gradi)` converte da °C a kelvin,
+`UNITA.AC(44)` è il 44 a.C., `UNITA.FA(66e6)` sono 66 milioni di anni fa.
 
 Per trovare altri candidati:
 

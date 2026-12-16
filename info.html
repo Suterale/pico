@@ -29,6 +29,7 @@
         <li><a href="#punti">Punti</a></li>
         <li><a href="#grandezze">Grandezze</a></li>
         <li><a href="#dati">I dati</a></li>
+        <li><a href="#compositore">Compositore</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#feedback">Feedback</a></li>
         <li><a href="#crediti">Crediti</a></li>
@@ -79,13 +80,14 @@
       <ul>
         <li><b>100 punti</b> per ogni carta giusta.</li>
         <li><b>Bonus spazio stretto</b>: +100 se le due carte vicine distano meno di 10 volte,
-          +200 se meno di 2 volte.</li>
+          +200 se meno di 2 volte. Con le date: +100 se distano meno di 50 anni, +200 se meno di 10.</li>
         <li><b>Bonus tempo</b>: +10 per ogni secondo rimasto.</li>
         <li><b>Serie</b>: ogni 3 carte giuste di fila il moltiplicatore sale di 1, fino a ×5.
           Un errore lo azzera.</li>
         <li><b>Fila completa</b>: +500 per ogni vita rimasta.</li>
       </ul>
-      <p class="tenue">Due misure quasi uguali (meno del 2% di differenza) valgono giuste in entrambi i posti.</p>
+      <p class="tenue">Due misure quasi uguali (meno del 2% di differenza) valgono giuste in entrambi i posti;
+        con le date, due carte dello stesso anno.</p>
     </section>
 
     <section id="grandezze" class="foglio testo">
@@ -100,6 +102,7 @@
         <li style="--c:#ff7b54"><b>TEMPERATURA</b>dal più freddo al più caldo</li>
         <li style="--c:#9be564"><b>PREZZO</b>dal più economico al più caro</li>
         <li style="--c:#f49cbb"><b>POPOLAZIONE</b>da chi è in pochi a chi è in tanti</li>
+        <li style="--c:#d9c3a5"><b>DATA</b>dal più antico al più recente</li>
       </ul>
     </section>
 
@@ -111,7 +114,22 @@
         qualche quintale in più o in meno, ma resta molto più pesante di un'automobile.</p>
       <p>Quando non è ovvio cosa si misura (un diametro, la vita di un adulto, la velocità in volo…)
         la carta lo dice in una nota. I prezzi sono indicativi e in euro.</p>
+      <p>Molte date partono dalle query di <a href="https://github.com/tom-james-watson/wikitrivia" rel="noopener">Wikitrivia</a>,
+        anche loro su dati Wikidata. Gli anni avanti Cristo si scrivono «44 a.C.»; per la preistoria si contano gli anni fa.</p>
       <p>Hai trovato una misura sbagliata? Segnalalo a chi ti ha condiviso il gioco.</p>
+    </section>
+
+    <section id="compositore" class="foglio testo">
+      <h2>COMPOSITORE DI MUSICA</h2>
+      <p>La musica di Pico è stata scritta con un piccolo compositore 8-bit, e ora puoi usarlo anche tu:
+        <a href="compositore.html"><b>apri il compositore</b></a>.</p>
+      <ul>
+        <li>4 canali, ognuno suona una nota alla volta, come le vecchie console;</li>
+        <li>10 strumenti (onde quadre, triangolo, rumore, batteria…) ed effetti come vibrato, scivolata e arpeggio;</li>
+        <li>la tastiera del computer diventa un pianoforte, e <kbd>Spazio</kbd> suona o ferma;</li>
+        <li>puoi scaricare la canzone come file <b>.wav</b>, oppure come testo o file <b>.json</b> da riaprire o mandare a qualcuno.</li>
+      </ul>
+      <p>Si usa meglio da computer, con mouse e tastiera. Le tue canzoni restano solo nel tuo browser.</p>
     </section>
 
     <section id="privacy" class="foglio testo">
@@ -128,7 +146,10 @@
         <li><code>pico-audio</code>: se gli effetti sonori sono accesi o spenti;</li>
         <li><code>pico-musica</code>: se la musica è accesa o spenta;</li>
         <li><code>pico-lingua</code>: la lingua scelta (italiano o inglese);</li>
-        <li><code>pico-sbloccate</code>: le carte della collezione che hai ottenuto.</li>
+        <li><code>pico-sbloccate</code>: le carte della collezione che hai ottenuto;</li>
+        <li><code>strumenti-compositore</code>: la canzone a cui stai lavorando nel <a href="#compositore">compositore</a>,
+          se l'hai aperto. Il bottone qui sotto non la cancella (per non perdere le tue canzoni):
+          per svuotarla usa «Canzone vuota» nel compositore; per toglierla del tutto, cancella i dati del sito dal browser.</li>
       </ul>
       <p>Per giocare anche senza connessione, il browser tiene una copia dei file del gioco
         (non dei tuoi dati). Come per qualunque sito, il servizio di hosting può registrare

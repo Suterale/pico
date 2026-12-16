@@ -1,13 +1,20 @@
 /* Musica di sottofondo in stile 8-bit.
-   Suona window.MUSICA (data/musica.js) nel formato di strumenti/compositore.html.
+   Suona i brani di window.MUSICA (data/musica.js), nel formato di compositore.html:
+   - menu:    menu, modalità infinita, collezione (in ripetizione);
+   - partita: durante la partita (in ripetizione; se manca, si sente quello del menu);
+   - felice / triste: schermo finale, con voto alto o basso (una volta sola, dopo il jingle;
+     se manca, silenzio). Quale dei due lo decide game.js con Musica.esito(felice), prima di mostrare lo schermo.
+   Passando da uno schermo all'altro col brano uguale la musica continua; con un brano diverso cambia.
    Il motore (strumenti, effetti, lo-fi) è copiato dal compositore: se cambi il suono
    in uno dei due file, cambialo anche nell'altro, così la musica nel gioco suona come nel compositore.
-   game.js chiama Musica.attiva(on) col tasto audio e Musica.schermo(id) a ogni cambio di schermo. */
+      game.js chiama Musica.attiva(on) col tasto audio e Musica.schermo(id) a ogni cambio di schermo. */
 (() => {
   'use strict';
 
   const VOLUME = 0.3;              // volume generale della musica: sotto gli effetti sonori
-  const SCHERMI_SENZA = ['schermo-fine']; // lì suona il jingle di vittoria / fine partita
+  const BRANO_DI = { 'schermo-gioco': 'partita' }; // gli altri schermi: 'menu'; lo schermo finale: esito
+  const RIPETI = { menu: true, partita: true, felice: false, triste: false };
+  const ATTESA_FINE = 1.3;         // secondi: il brano finale parte dopo il jingle di vittoria / fine partita
   const PRE_LOFI = 1.2;
 
   // stessi indici del compositore: non cambiarne l'ordine
@@ -38,7 +45,11 @@
     return { bpm: limita(+d.bpm || 120, 40, 300), passi: +d.passi || 32, pattern, ordine };
   }
 
-  const canzone = leggi(window.MUSICA);
+  // vecchio formato (una canzone sola): vale come brano del menu
+  const M = window.MUSICA || {};
+  const brani = Array.isArray(M.pattern) ? { menu: leggi(M) }
+    : { menu: leggi(M.menu), partita: leggi(M.partita), felice: leggi(M.felice), triste: leggi(M.triste) };
+  if (!brani.partita) brani.partita = brani.menu;
 
   // ---------------- Motore ----------------
   let ctx = null, r = null;
@@ -172,22 +183,24 @@
 
   // ---------------- Riproduzione ----------------
   let rip = null, timer = null;
-  let attivo = false, voluta = true, sbloccato = false;
+  let attivo = false, sbloccato = false;
+  let schermo = 'schermo-titolo', esito = 'felice';
 
-  const durataPasso = () => 60 / canzone.bpm / 4;
-
-  function avvia() {
-    if (rip) return;
+  function avvia(nome) {
+    const canzone = brani[nome];
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === 'suspended') ctx.resume();
       r = r || risorse();
     } catch (e) { return; /* audio non disponibile */ }
+    const finale = !RIPETI[nome];
+    const inizio = ctx.currentTime + (finale ? ATTESA_FINE : 0.1);
     const sessione = ctx.createGain();
     sessione.gain.setValueAtTime(0, ctx.currentTime);
-    sessione.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.6); // entra piano
+    if (finale) sessione.gain.setValueAtTime(1, inizio);
+    else sessione.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.6); // entra piano
     sessione.connect(r.ingresso);
-    rip = { pos: 0, passo: 0, tempo: ctx.currentTime + 0.1, ultima: [null, null, null, null], sessione };
+    rip = { nome, canzone, ripeti: !finale, pos: 0, passo: 0, tempo: inizio, ultima: [null, null, null, null], sessione, finito: false };
     timer = setInterval(pianifica, 50);
     pianifica();
   }
@@ -204,29 +217,38 @@
 
   function pianifica() {
     const R = rip;
-    if (!R) return;
+    if (!R || R.finito) return;
+    const c = R.canzone, dp = 60 / c.bpm / 4; // 4 passi per battito
     // se il timer è rimasto indietro (scheda in secondo piano), si riparte da adesso senza recuperare le note perse
     if (R.tempo < ctx.currentTime) R.tempo = ctx.currentTime + 0.02;
     while (R.tempo < ctx.currentTime + 0.2) {
-      const pat = canzone.pattern[canzone.ordine[R.pos]];
-      pat.forEach((ch, c) => {
+      const pat = c.pattern[c.ordine[R.pos]];
+      pat.forEach((ch, k) => {
         for (const n of ch) {
           if (n.s !== R.passo) continue;
-          const l = Math.min(n.l, canzone.passi - n.s);
-          suonaNota(R.sessione, n, R.tempo, l * durataPasso() - 0.003, R.ultima[c]);
-          R.ultima[c] = n.n;
+          const l = Math.min(n.l, c.passi - n.s);
+          suonaNota(R.sessione, n, R.tempo, l * dp - 0.003, R.ultima[k]);
+          R.ultima[k] = n.n;
         }
       });
-      R.tempo += durataPasso();
-      if (++R.passo >= canzone.passi) {
+      R.tempo += dp;
+      if (++R.passo >= c.passi) {
         R.passo = 0;
-        R.pos = (R.pos + 1) % canzone.ordine.length;
+        if (++R.pos >= c.ordine.length) {
+          if (!R.ripeti) { R.finito = true; clearInterval(timer); return; } // resta in rip: non riparte finché non si cambia schermo
+          R.pos = 0;
+        }
       }
     }
   }
 
   function aggiorna() {
-    if (canzone && attivo && voluta && sbloccato) avvia(); else ferma();
+    const nome = schermo === 'schermo-fine' ? esito : BRANO_DI[schermo] || 'menu';
+    const voluto = attivo && sbloccato && brani[nome] ? nome : null;
+    // stesso brano (es. dal menu alla collezione): continua senza ripartire
+    if (rip && voluto && rip.canzone === brani[voluto]) return;
+    ferma();
+    if (voluto) avvia(voluto);
   }
 
   // i browser fanno partire l'audio solo dopo un gesto del giocatore
@@ -244,8 +266,20 @@
     if (document.hidden) ctx.suspend(); else if (rip) ctx.resume();
   });
 
+  // se il browser permette l'audio senza gesto (es. Chrome su un sito dove hai già giocato, Firefox con
+  // l'autoplay permesso, app installata), la musica parte subito al caricamento; altrimenti il contesto
+  // nasce sospeso e si aspetta il primo gesto qui sopra. Safari e iPhone chiedono sempre il gesto.
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const prova = () => { if (ctx.state === 'running' && !sbloccato) { sbloccato = true; aggiorna(); } };
+    ctx.addEventListener('statechange', prova);
+    prova();
+  } catch (e) { ctx = null; /* audio non disponibile: si riprova al primo gesto */ }
+
   window.Musica = {
     attiva(on) { attivo = on; aggiorna(); },
-    schermo(id) { voluta = !SCHERMI_SENZA.includes(id); aggiorna(); },
+    schermo(id) { schermo = id; aggiorna(); },
+    // da chiamare prima di mostrare lo schermo finale: true = voto alto (brano felice), false = basso (triste)
+    esito(felice) { esito = felice ? 'felice' : 'triste'; },
   };
 })();

@@ -35,6 +35,9 @@
     { min: 10000, nome: 'A', colore: '#e0567a' },
     { min: 16000, nome: 'S', colore: '#d4a017' },
   ];
+  // musica dello schermo finale (musica.js): brano felice da questo voto in su, triste sotto;
+  // nel relax (senza voto) felice se almeno metà delle carte è al posto giusto
+  const VOTO_FELICE = 'C';
 
   // localStorage può mancare o lanciare errori (archiviazione bloccata, modalità privata):
   // in quel caso il gioco funziona lo stesso, solo senza ricordare niente
@@ -107,12 +110,72 @@
         return fmtNum(v) + ' €';
       case 'popolazione':
         return fmtNum(v);
+      case 'data':
+        return fmtData(v);
     }
     return String(v);
   }
 
+  // ---------------- Date ----------------
+  // La grandezza "data" (GRANDEZZE.data.lineare) vale l'anno, negativo avanti Cristo (-44 = 44 a.C.,
+  // non c'è l'anno 0); le frazioni sono mesi e giorni. Si confronta per differenza e non per rapporto.
+  const ANNI_FA_PRIMA_DI = -10000; // da qui indietro la preistoria si scrive "N anni fa"
+  const ANNI_FA_DA = 2000;         // gli "anni fa" si contano dal 2000 (come UNITA.FA in data/oggetti.js)
+  const annoDi = (v) => Math.floor(v);
+  function fmtData(v) {
+    if (v < ANNI_FA_PRIMA_DI) { const n = ANNI_FA_DA - v; return t('anniFa', fmtNum(sig(n, n >= 1e9 ? 3 : 2))); }
+    const a = annoDi(v);
+    if (a < 0) return `${-a} ${t('aC')}`;
+    if (a < 1000) return `${a} ${t('dC')}`;
+    return String(a); // niente separatore delle migliaia: "1969", non "1.969"
+  }
+  const lineare = (g) => !!GRANDEZZE[g].lineare;
+
+  // a può stare prima di b nella fila: i valori quasi uguali (o lo stesso anno) vanno bene in tutti e due i versi
+  const nonDopo = (g, a, b) => (lineare(g) ? annoDi(a) <= annoDi(b) : a <= b * TOLLERANZA);
+  // due carte abbastanza diverse per stare nello stesso mazzo
+  const distinte = (g, a, b) => (lineare(g)
+    ? Math.abs(a - b) >= 1
+    : Math.max(a, b) / Math.min(a, b) >= DISTANZA_MINIMA);
+  // quanto era stretto lo spazio tra due carte: 2 = per un pelo, 1 = preciso, 0 = largo
+  function strettezza(g, a, b) {
+    if (lineare(g)) { const d = b - a; return d < 10 ? 2 : d < 50 ? 1 : 0; }
+    const spazio = Math.log10(b / a);
+    return spazio < 0.3 ? 2 : spazio < 1 ? 1 : 0;
+  }
+
   // l'unità non va mai a capo da sola (es. "km/" + "h")
   const htmlMisura = (g, v) => fmtMisura(g, v).replace(/ (\S+)$/, ' <span class="unita">$1</span>');
+
+  // Una misura lunga ("230 mln di anni fa") non deve uscire dalla foto: se è più larga dello spazio
+  // si rimpicciolisce; se diventerebbe più piccola di MISURA_MIN volte la sua grandezza, va a capo
+  // (classe a-capo) e poi si rimpicciolisce ancora se serve. Va chiamata con l'elemento già nella pagina
+  // e visibile (prima non ha misure): per questo si rimanda al fotogramma dopo.
+  const MISURA_MIN = 0.75;
+  function adattaMisura(timbro) {
+    requestAnimationFrame(() => {
+      const box = timbro.parentElement;
+      if (!timbro.isConnected || !box) return;
+      timbro.style.fontSize = '';
+      timbro.classList.remove('a-capo');
+      const largo = box.clientWidth;
+      if (!largo || box.scrollWidth <= largo + 1) return;
+      const base = parseFloat(getComputedStyle(timbro).fontSize);
+      let k = largo / box.scrollWidth;
+      if (k < MISURA_MIN) {
+        timbro.classList.add('a-capo');
+        if (box.scrollWidth <= largo + 1) return;
+        k = largo / box.scrollWidth;
+      }
+      timbro.style.fontSize = `${Math.floor(base * k * 0.98)}px`;
+    });
+  }
+  // le misure si prendono col font vero: quando arriva (VT323), si rifanno quelle già disegnate
+  const riadattaMisure = () => document.querySelectorAll('.timbro-valore:not(.nascosto)').forEach(adattaMisura);
+  if (document.fonts) document.fonts.ready.then(riadattaMisure);
+  // sotto i 760px le foto sono più piccole: a ogni cambio di misura della finestra si rifà il conto
+  let timerMisure = null;
+  window.addEventListener('resize', () => { clearTimeout(timerMisure); timerMisure = setTimeout(riadattaMisure, 150); });
 
   // rnd: generatore di numeri casuali (Math.random, o uno con seme per la sfida del giorno)
   const mescola = (a, rnd = Math.random) => {
@@ -723,6 +786,7 @@
     timbro.innerHTML = nascosta ? '???' : htmlMisura(g, c.v);
     val.append(timbro);
     div.append(val);
+    if (!nascosta) adattaMisura(timbro);
     return timbro;
   }
 
@@ -978,12 +1042,12 @@
 
   // ---------------- Flusso di gioco ----------------
   // pesca a caso fino a "quante" carte della grandezza g, scartando quelle troppo
-  // vicine (meno di DISTANZA_MINIMA volte) a una carta già scelta
+  // vicine (meno di DISTANZA_MINIMA volte, o meno di un anno per le date) a una carta già scelta
   function scegliCarte(g, quante, oggetti = OGGETTI, rnd = Math.random) {
     const scelte = [];
     for (const c of mescola(oggetti.flatMap((o) => carteDi(o, g)), rnd)) {
       if (scelte.length >= quante) break;
-      if (scelte.every((s) => Math.max(s.v, c.v) / Math.min(s.v, c.v) >= DISTANZA_MINIMA)) scelte.push(c);
+      if (scelte.every((s) => distinte(g, s.v, c.v))) scelte.push(c);
     }
     return scelte;
   }
@@ -1066,11 +1130,11 @@
     }));
   }
 
-  // nome della sfida in corso: "∞ Peso", "☾ Peso" (relax) o "Animali · Peso"
+  // nome della sfida in corso: "Infinita · Peso", "Relax · Peso" o "Animali · Peso"
   function nomeSfida() {
     const nome = GRANDEZZE[stato.g].nome;
     if (stato.modo === 'giornaliera') return `${stato.sfida.tema.nome} · ${nome}`;
-    return `${stato.modo === 'relax' ? '☾' : '∞'} ${nome}`;
+    return `${t(stato.modo === 'relax' ? 'modoRelax' : 'modoInfinita')} · ${nome}`;
   }
 
   // scelta: una grandezza (album) o 'casuale' per la modalità infinita (tutte le carte della grandezza,
@@ -1159,8 +1223,8 @@
     const f = stato.fila;
     const v = c.v;
     const giusto = indice !== null &&
-      (indice === 0 || f[indice - 1].v <= v * TOLLERANZA) &&
-      (indice === f.length || f[indice].v * TOLLERANZA >= v);
+      (indice === 0 || nonDopo(stato.g, f[indice - 1].v, v)) &&
+      (indice === f.length || nonDopo(stato.g, v, f[indice].v));
 
     let pos = indice;
     if (!giusto) {
@@ -1177,6 +1241,7 @@
     const timbro = el.pescata.querySelector('.timbro-valore');
     timbro.classList.remove('nascosto');
     timbro.innerHTML = htmlMisura(stato.g, v);
+    adattaMisura(timbro);
     timbro.style.color = giusto ? 'var(--verde-inchiostro)' : 'var(--accent)';
 
     const info = GRANDEZZE[stato.g];
@@ -1193,9 +1258,9 @@
       let bonus = 0;
       testoTimbro = t('timbroGiusto');
       if (prima && poi) {
-        const spazio = Math.log10(poi.v / prima.v);
-        if (spazio < 0.3) { bonus = 200; testoTimbro = t('timbroPelo'); }
-        else if (spazio < 1) { bonus = 100; testoTimbro = t('timbroPreciso'); }
+        const stretto = strettezza(stato.g, prima.v, poi.v);
+        if (stretto === 2) { bonus = 200; testoTimbro = t('timbroPelo'); }
+        else if (stretto === 1) { bonus = 100; testoTimbro = t('timbroPreciso'); }
       }
       if (!relax) {
         const m = moltiplicatore();
@@ -1276,6 +1341,31 @@
   const testoSemplice = (html) => html.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '');
   const escapeHtml = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
+  // tacche per le date: la scala va per "anni fa", quindi si provano prima 1, 5, 2 × 10ⁿ anni fa
+  // arrotondati a un anno tondo, poi, dove resta spazio, i multipli di 1000, 500, 100…;
+  // ognuna ad almeno TACCA_DATA_PX dalle altre
+  const TACCA_DATA_PX = 70;
+  function taccheDate(da, a, rif, pos, x) {
+    const candidati = [];
+    for (const f of [1, 5, 2]) {
+      for (let m = 0; m <= 10; m++) {
+        const passo = 10 ** m;
+        candidati.push(Math.round((rif - f * passo) / passo) * passo);
+      }
+    }
+    for (const passo of [1000, 500, 100, 50, 10, 5]) {
+      if ((a - da) / passo > 60) continue;
+      for (let anno = Math.ceil(da / passo) * passo; anno <= a; anno += passo) candidati.push(anno);
+    }
+    const scelte = [];
+    for (const anno of candidati) {
+      if (anno === 0 || anno < da || anno > a) continue; // l'anno 0 non esiste
+      const px = x(pos(anno));
+      if (scelte.every((c) => Math.abs(c.px - px) >= TACCA_DATA_PX)) scelte.push({ px, lab: fmtData(anno) });
+    }
+    return scelte;
+  }
+
   function disegnaScala(animata) {
     const box = el.fineScala;
     const f = stato.fila;
@@ -1294,18 +1384,26 @@
     area.className = 'scala-area';
 
     const min = f[0], max = f[f.length - 1];
+    const lin = lineare(g);
+    // salto più grande tra due carte vicine: rapporto, o anni di differenza per le date
+    const distanza = (a, b) => (lin ? b - a : b / a);
     let salto = null;
     for (let i = 1; i < f.length; i++) {
-      const r = f[i].v / f[i - 1].v;
+      const r = distanza(f[i - 1].v, f[i].v);
       if (!salto || r > salto.r) salto = { r, a: f[i - 1], b: f[i] };
     }
+    const nomeMin = escapeHtml(nomeCarta(min)), nomeMax = escapeHtml(nomeCarta(max));
     const sintesi = document.createElement('p');
     sintesi.className = 'scala-sintesi';
-    sintesi.innerHTML =
-      t('scalaVolte', escapeHtml(nomeCarta(max)), fmtNum(max.v / min.v), info, escapeHtml(nomeCarta(min))) +
-      (salto && salto.r > 1.05 && f.length > 2
-        ? t('scalaSalto', escapeHtml(nomeCarta(salto.a)), escapeHtml(nomeCarta(salto.b)), fmtNum(salto.r))
-        : '');
+    sintesi.innerHTML = lin
+      ? t('scalaAnni', nomeMin, fmtNum(Math.round(max.v - min.v)), nomeMax) +
+        (salto && salto.r >= 1 && f.length > 2
+          ? t('scalaSaltoAnni', escapeHtml(nomeCarta(salto.a)), escapeHtml(nomeCarta(salto.b)), fmtNum(Math.round(salto.r)))
+          : '')
+      : t('scalaVolte', nomeMax, fmtNum(max.v / min.v), info, nomeMin) +
+        (salto && salto.r > 1.05 && f.length > 2
+          ? t('scalaSalto', escapeHtml(nomeCarta(salto.a)), escapeHtml(nomeCarta(salto.b)), fmtNum(salto.r))
+          : '');
 
     box.append(testa, area, sintesi);
     const larg = area.clientWidth;
@@ -1315,7 +1413,11 @@
     const PIN_DISTANZA = larg < 500 ? 24 : 30; // px minimi tra due sprite sulla stessa corsia
     const MAX_CORSIE = larg < 500 ? 6 : 8;  // oltre, gli sprite si sovrappongono un po'
 
-    const logs = f.map((c) => Math.log10(c.v));
+    // posizione sulla scala: logaritmo del valore; per le date logaritmo degli anni fa,
+    // così gli ultimi secoli non finiscono schiacciati in un angolo accanto alla preistoria
+    const rif = Math.max(new Date().getFullYear() + 1, max.v + 1);
+    const pos = lin ? (val) => -Math.log10(rif - val) : (val) => Math.log10(val);
+    const logs = f.map((c) => pos(c.v));
     let a = logs[0], b = logs[logs.length - 1];
     if (b - a < 1) { const m = (a + b) / 2; a = m - 0.5; b = m + 0.5; }
     const pad = (b - a) * 0.03;
@@ -1323,8 +1425,8 @@
     const x = (l) => ((l - a) / (b - a)) * larg;
 
     // tacche: valori tondi nelle unità del gioco
-    const tacche = [];
-    for (const fat of FATTORI_SCALA[g] || [1]) {
+    const tacche = lin ? taccheDate(rif - 10 ** -a, rif - 10 ** -b, rif, pos, x) : []; // da/a: i bordi della scala
+    if (!lin) for (const fat of FATTORI_SCALA[g] || [1]) {
       for (let k = Math.floor(a) - 3; k <= Math.ceil(b) + 3; k++) {
         const val = fat * 10 ** k;
         const l = Math.log10(val);
@@ -1446,6 +1548,11 @@
     stato.fila.forEach((c) => el.fineFila.append(elementoEtichetta(c, stato.g)));
 
     el.fineCondiviso.textContent = '';
+    if (window.Musica) {
+      const felice = relax ? stato.giuste * 2 >= stato.esiti.length
+        : GRADI.indexOf(gr) >= GRADI.findIndex((x) => x.nome === VOTO_FELICE);
+      window.Musica.esito(felice);
+    }
     mostraSchermo('schermo-fine');
     disegnaScala(true);
     if (vinto) SUONI.vittoria(); else SUONI.gameover();
@@ -1621,5 +1728,5 @@
   window.__infila = { stato, piazza, nuovaPartita, disegnaFila, fine, esci, fmtMisura };
 
   // strumenti condivisi con gli altri moduli (es. collezione.js)
-  window.InFila = { GRANDEZZE, OGGETTI, fmtMisura, htmlMisura, disegnaSprite, mostraSchermo, rotazione, SUONI };
+  window.InFila = { GRANDEZZE, OGGETTI, fmtMisura, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI };
 })();

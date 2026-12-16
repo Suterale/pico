@@ -6,7 +6,7 @@ hanno ancora il vecchio nome. Le chiavi di localStorage ora iniziano con `pico-`
 Rinominare una chiave senza migrazione fa perdere i dati salvati dei giocatori.
 
 Gioco da browser in italiano: si mettono in ordine carte-oggetto per una grandezza
-(peso, lunghezza, tempo, volume, superficie, velocità, temperatura, prezzo, popolazione) indovinando dove va ogni carta.
+(peso, lunghezza, tempo, volume, superficie, velocità, temperatura, prezzo, popolazione, data) indovinando dove va ogni carta.
 HTML + CSS + JS puro, **niente build, niente server, niente dipendenze**: si apre `index.html`.
 Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modifica il codice.
 
@@ -18,7 +18,7 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 | `style.css` | tema grafico; colori e font sono variabili in `:root` (usa quelle, non colori fissi) |
 | `game.js` | tutta la logica, in un'unica IIFE divisa in sezioni `// ------ Nome ------` |
 | `collezione.js` | album di tutte le carte (`#schermo-collezione`, scheda di dettaglio). Usa le funzioni che `game.js` espone in `window.InFila`; le carte si sbloccano quando le piazzi giuste (`piazza()` chiama `window.Collezione.sblocca(id)`, salvate in `pico-sbloccate`); le bloccate sono sagome con `???`. L'interruttore `#collezione-solo-sbloccate` (`vista.soloSbloccate`, non salvato) mostra solo le sbloccate. `SBLOCCO_ATTIVO = false` le rende di nuovo tutte visibili. |
-| `data/oggetti.js` | `window.GRANDEZZE` (le 9 grandezze) e `window.OGGETTI` (le misure in unità SI) |
+| `data/oggetti.js` | `window.GRANDEZZE` (le 10 grandezze) e `window.OGGETTI` (le misure in unità SI; la data in anni) |
 | `data/extra/*.js` | altre carte per tema; usano `window.UNITA` e `window.arricchisci` (misure in più per carte esistenti). Un file nuovo va in `index.html` e in `PRECARICA` |
 | `data/unioni.js` | carte unite (caricato dopo `data/extra/`): le misure che erano carte a sé ("Giorno su Giove") entrano nella carta della cosa ("Giove") con `window.aggiungiMisure`, che non sovrascrive: se la grandezza c'è già, il valore va in `o.altre[g] = [{ v, nota }]`. `window.CARTE_UNITE` (id tolto → id madre) fa ritrovare sbloccata la carta madre a chi aveva la vecchia. Per **leggere tutti i valori** di una grandezza usa `window.valoriDi(o, g)` (`o.misure[g]` è solo quello principale, usato per ordinare la collezione). Unendo una carta: togli la riga dai dati, da `frasi.js`, `en/nomi.js`, `en/frasi.js`, metti l'id madre in `temi.js`, traduci le note nuove |
 | `data/temi.js` | `window.TEMI`: i temi della sfida del giorno (`id`, `nome`, `en`, `emoji`, `carte`: id degli oggetti). Una coppia tema + grandezza entra nel calendario se ha almeno `CARTE_SFIDA` carte; cambiare i temi cambia le sfide dei giorni seguenti |
@@ -26,9 +26,11 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
 | `data/lingua.js` | lingua (italiano/inglese): `Lingua.t(chiave, …)` con i testi dell'interfaccia, `Lingua.applica()` (chiamata in cima a `game.js`) che traduce grandezze e carte, `Lingua.cambia(l)` che salva in `pico-lingua` e ricarica la pagina |
 | `data/en/` | traduzioni inglesi delle carte: `nomi.js` e `frasi.js` per id, `note.js` per testo italiano della nota |
 | `scripts/wikidata.py` | trova candidati per il dataset → `data/candidati_*.json`, da rivedere a mano |
+| `scripts/date.py`, `scripts/date_wikitrivia.py` | candidati per la grandezza "data" (`data/candidati_data.json`): `date.py` interroga Wikidata (lento: il servizio può limitare a 1 richiesta al minuto), `date_wikitrivia.py` unisce le query già scaricate del repository di Wikitrivia. Gli anni di SPARQL sono astronomici (-489 = 490 a.C.): gli script li convertono |
 | `info.html`, `info-en.html`, `404.html`, `pagine.css` | pagine del sito fuori dal gioco (regole, privacy, crediti; non trovata). `pagine.css` va caricato dopo `style.css` e ne usa le variabili; le sue regole stanno tutte sotto `body.pagina` (nomi come `.testo` esistono anche nel gioco); contiene anche `a.chip`, `.avviso-noscript` e `.sr-solo` usati in `index.html` |
-| `strumenti/` | strumenti per chi sviluppa, non pubblicati col sito: `editor-icone.html`, `compositore.html` (compositore di musica 8-bit a 4 canali; salva in `localStorage` `strumenti-compositore`, esporta JSON compatto e WAV) |
-| `musica.js`, `data/musica.js` | musica di sottofondo: `data/musica.js` è `window.MUSICA` (testo esportato dal compositore), `musica.js` la suona (`window.Musica.attiva(on)`, `.schermo(id)`, chiamate da `game.js`; tace su `#schermo-fine`, parte al primo gesto). Il motore è una copia di quello del compositore: tienili uguali |
+| `compositore.html` | compositore di musica 8-bit a 4 canali, **pagina pubblica** del sito (linkata dalla sezione `#compositore` di `info.html` / `info-en.html`, in `PRECARICA`). Salva in `localStorage` `strumenti-compositore` (chiave tenuta per non perdere le canzoni; elencata nella Privacy, il bottone "Cancella i miei dati" non la tocca), esporta JSON compatto e WAV. Due lingue: carica `data/lingua.js` solo per la lingua (`Lingua.corrente`, `Lingua.cambia`); l'italiano è nell'HTML, l'inglese in `TESTI_EN` (per `data-t` / `data-t-title` / `data-t-href`) e `T` (testi dello script, con `tr(chiave)`) dentro la pagina, non in `TESTI` di `lingua.js`. Funziona meglio da computer (il rullo blocca lo scorrimento col dito) |
+| `strumenti/` | strumenti per chi sviluppa, non pubblicati col sito: `editor-icone.html` |
+| `musica.js`, `data/musica.js` | musica di sottofondo: `data/musica.js` è `window.MUSICA` con quattro brani (testo esportato dal compositore): `menu`, `partita` (se `null` si sente il menu), `felice` e `triste` (schermo finale, una volta sola dopo il jingle; `null` = silenzio). `musica.js` li suona (`window.Musica.attiva(on)`, `.schermo(id)`, `.esito(felice)`, chiamate da `game.js`; `fine()` sceglie felice/triste con `VOTO_FELICE`, nel relax con metà delle carte giuste; parte al primo gesto; uno stesso brano continua tra schermi diversi). Il motore è una copia di quello del compositore: tienili uguali |
 | `sw.js` | service worker "prima la rete" (con rete lenta, dopo `ATTESA_RETE` ms usa la copia) e lista `PRECARICA`; registrato in fondo a `index.html` solo da http(s) |
 | `manifest.webmanifest`, `icone/` | installazione come app, favicon, `anteprima.png` per Open Graph. Le icone si rigenerano con `python3 scripts/icone.py` (griglia 16×16 nel file) |
 | `fonts/` | font in locale (`fonts.css` con gli stessi nomi di font-family di Google Fonts). Non tornare a Google Fonts: la pagina privacy dice che non ci sono richieste esterne |
@@ -52,9 +54,16 @@ Per il giocatore vedi `README.md`; qui ci sono le cose che servono a chi modific
   i testi sono `testoRisultato()`, `testoGiornaliera(r)` e `t('testoMenu')` (tasto fisso `#btn-condividi-titolo` del menu).
 - **Timer/ritardi**: usa sempre `dopo(ms, fn)`, non un `setTimeout` diretto, perché ignora i callback di partite vecchie.
 - **Formattazione**: `fmtMisura(g, v)` produce testo leggibile (può contenere `<sup>`); `htmlMisura` aggiunge lo span dell'unità.
+  Dopo aver messo una misura in una `.timbro-valore` già nella pagina chiama `adattaMisura(el)` (anche da `window.InFila`):
+  se è più larga della foto si rimpicciolisce o va a capo (classe `a-capo`).
 - **Sprite**: `disegnaSprite(canvas, emoji)` ricava dall'emoji un'immagine pixel art 34×34 (32 + contorno) con la palette PICO-8 (in cache per emoji).
 - **Scena di sfondo**: il fondale usa un seme fisso (`SEME`), così a un resize colline e finestre non cambiano.
 - **Schermo finale**: `fine()` mostra il rapporto, la fila e `disegnaScala()`, la scala logaritmica in `#fine-scala`.
+- **Date** (sezione omonima di `game.js`): la grandezza `data` ha `lineare: true` in `GRANDEZZE` e vale l'anno
+  (negativo avanti Cristo, chiave breve `D`, carte in `data/extra/date.js`). Per le grandezze lineari non usare rapporti:
+  confronti, mazzo e bonus passano da `nonDopo`, `distinte` e `strettezza` (stesso anno = vanno bene tutte e due le posizioni,
+  nello stesso mazzo carte ad almeno un anno di distanza); `fmtData` scrive "1969", "79 d.C.", "44 a.C." o "66 mln di anni fa";
+  la scala finale va per logaritmo degli anni fa (`taccheDate`).
 - **Costanti** di gioco in cima al file (`VITE`, `SECONDI_PER_CARTA`, `TOLLERANZA`…), quelle della scala
   vicino a `disegnaScala`.
 - **localStorage**: sempre tramite `memoria.leggi/scrivi` (non lancia errori se l'archiviazione è bloccata). Chiavi: `pico-record-infinita-<g>` (record della modalità infinita; le vecchie `infila-record-<g>` delle partite da 20 carte la migrazione le cancella), `pico-giornaliera`, `pico-audio` (effetti sonori), `pico-musica` (musica; se manca vale `pico-audio`), `pico-partite`, `pico-sbloccate` (carte della collezione, scritta da `collezione.js`).

@@ -140,7 +140,15 @@ window.TEMI = [
       'regno-italia', 'bizantino', 'medioevo', 'scrittura', 'agricoltura', 'lascaux', 'lucy', 'primi-dinosauri',
       'prime-piante', 'prima-vita', 'empire', 'eiffel', 'colosseo',
       'piramide', 'duomo-milano', 'sagrada', 'legislatura', 'presidente', 'mammut', 'legione',
-      'roma-antica', 'mondo-anno-1', 'mondo-1800', 'mai-vissuti', 'woodstock', 'tv-luna', 'vallo-adriano', 'via-appia', 'olimpiadi', 'millennio', 'secolo'],
+      'roma-antica', 'mondo-anno-1', 'mondo-1800', 'mai-vissuti', 'woodstock', 'tv-luna', 'vallo-adriano', 'via-appia', 'olimpiadi', 'millennio', 'secolo',
+      // grandezza "data" (data/extra/date.js)
+      'homo-sapiens', 'stonehenge', 'hammurabi', 'tutankhamon', 'fondazione-roma', 'battaglia-maratona', 'termopili',
+      'partenone', 'socrate', 'alessandro-magno', 'annibale', 'cleopatra', 'cesare', 'caduta-roma', 'egira', 'carlo-magno',
+      'hastings', 'prima-crociata', 'magna-carta', 'dante', 'leonardo', 'costantinopoli', 'gutenberg', 'michelangelo',
+      'gioconda', 'cappella-sistina', 'lutero', 'magellano', 'lepanto', 'mozart', 'napoleone', 'indipendenza-usa',
+      'bastiglia', 'waterloo', 'promessi-sposi', 'rivoluzione-russa', 'crollo-borsa', 'hiroshima', 'repubblica',
+      'costituzione', 'gagarin', 'kennedy', 'chernobyl', 'torri-gemelle', 'euro', 'covid', 'olimpiadi-moderne',
+      'spedizione-mille', 'tomba-tutankhamon', 'normandia', 'verdi', 'galileo'],
   },
   {
     id: 'monumenti', nome: 'Edifici e monumenti', en: 'Buildings and landmarks', emoji: '🗼',
@@ -186,6 +194,17 @@ window.TEMI = [
       'ghiaccio-secco', 'mercurio-congela', 'alcol-congela', 'ghiaccio-fonde', 'acqua-bolle', 'stagno-fonde',
       'piombo-fonde', 'alluminio-fonde', 'oro-fonde', 'ferro-fonde', 'tungsteno-fonde', 'iter', 'lhc-temp',
       'planck', 'filamento', 'saldatura-arco', 'cannello', 'batteri-termofili', 'gnl', 'jwst', 'atomi-corpo',
-      'batteri-terra', 'cervello', 'fotogramma', 'scatto-foto', 'ping', 'reazione'],
+      'batteri-terra', 'cervello', 'fotogramma', 'scatto-foto', 'ping', 'reazione',
+      // grandezza "data" (data/extra/date.js)
+      'copernico', 'galileo-telescopio', 'newton', 'macchina-vapore', 'vaccino', 'pila-volta', 'fotografia', 'darwin',
+      'telefono', 'lampadina', 'einstein', 'relativita', 'penicillina', 'doppia-elica', 'web', 'gagarin', 'sputnik',
+      'hubble', 'iss', 'apollo11', 'fratelli-wright', 'prima-proiezione', 'chatgpt', 'trapianto-cuore', 'dolly', 'higgs', 'onde-gravitazionali', 'galileo'],
+  },
+  {
+    id: 'pop', nome: 'Giochi e cultura pop', en: 'Games and pop culture', emoji: '🎮',
+    carte: ['pinocchio', 'coca-cola', 'topolino', 'monopoly', 'vespa', 'lego', 'barbie', 'beatles', 'nutella',
+      'woodstock', 'pong', 'rubik', 'guerre-stellari', 'space-invaders', 'walkman', 'tetris', 'super-mario',
+      'simpson', 'game-boy', 'pokemon', 'harry-potter', 'google', 'facebook', 'youtube', 'minecraft', 'smartphone',
+      'mondiali-82', 'mondiali-2006', 'rai-tv', 'bitcoin', 'sms', 'cd', 'post-it', 'tablet'],
   },
 ];

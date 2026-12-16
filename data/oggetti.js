@@ -3,6 +3,7 @@
 //   lunghezza: metri · massa: kg · tempo: secondi
 //   volume: m³ · area: m² · velocita: m/s
 //   temperatura: kelvin · prezzo: euro · popolazione: numero di individui
+//   data: anno (negativo avanti Cristo: -44 = 44 a.C.; non c'è l'anno 0)
 // "note" (facoltativo) spiega cosa misura esattamente quel valore.
 // I valori sono tipici/arrotondati: per il gioco conta l'ordine di grandezza.
 (function () {
@@ -22,6 +23,8 @@
     temperatura: { nome: 'Temperatura', colore: '#ff7b54', icona: '🌡️', meno: 'FREDDO', piu: 'CALDO', verso: 'dal più freddo al più caldo' },
     prezzo:    { nome: 'Prezzo',    colore: '#9be564', icona: '💶', meno: 'ECONOMICO', piu: 'CARO', verso: 'dal più economico al più caro' },
     popolazione: { nome: 'Popolazione', colore: '#f49cbb', icona: '👥', meno: 'POCHI', piu: 'TANTI', verso: 'da chi è in pochi a chi è in tanti' },
+    // lineare: si confronta per differenza (anni), non per rapporto; vedi la sezione "Date" di game.js
+    data:      { nome: 'Data',      colore: '#d9c3a5', icona: '📅', meno: 'ANTICO', piu: 'RECENTE', verso: 'dal più antico al più recente', lineare: true },
   };
 
   window.OGGETTI = [
@@ -247,8 +250,8 @@
   // --- Caricamento dei file in data/extra/ ---
   // Formato compatto: [id, nome, emoji, misure, note]
   // con chiavi brevi: L lunghezza · M massa · T tempo · V volume · A area · S velocità
-  //                   K temperatura (kelvin) · P prezzo (€) · N popolazione
-  const CHIAVI = { L: 'lunghezza', M: 'massa', T: 'tempo', V: 'volume', A: 'area', S: 'velocita', K: 'temperatura', P: 'prezzo', N: 'popolazione' };
+  //                   K temperatura (kelvin) · P prezzo (€) · N popolazione · D data (anno)
+  const CHIAVI = { L: 'lunghezza', M: 'massa', T: 'tempo', V: 'volume', A: 'area', S: 'velocita', K: 'temperatura', P: 'prezzo', N: 'popolazione', D: 'data' };
   const espandi = (o) => {
     const r = {};
     for (const k in o) r[CHIAVI[k] || k] = o[k];
@@ -257,7 +260,9 @@
   const perId = new Map(window.OGGETTI.map((o) => [o.id, o]));
 
   // C(gradi): da °C a kelvin (la temperatura si salva in kelvin, così è sempre positiva)
-  window.UNITA = { MINUTO, ORA, GIORNO, ANNO, MESE, KMH: 1 / 3.6, KM: 1e3, KM2: 1e6, KM3: 1e9, C: (gradi) => gradi + 273.15 };
+  // AC(anno): anno avanti Cristo (AC(44) = -44); FA(anni): preistoria, anni prima del 2000
+  window.UNITA = { MINUTO, ORA, GIORNO, ANNO, MESE, KMH: 1 / 3.6, KM: 1e3, KM2: 1e6, KM3: 1e9, C: (gradi) => gradi + 273.15,
+    AC: (anno) => -anno, FA: (anni) => 2000 - anni };
 
   // noteBase: note predefinite del file (es. { T: 'durata della vita' }), usate se la carta non ne ha
   window.aggiungiOggetti = function (lista, noteBase = {}) {

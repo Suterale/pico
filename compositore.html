@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compositore 8-bit · Pico (strumento)</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
+<meta name="robots" content="noindex"><!-- beta: togliere al lancio, come in info.html -->
+<title>Compositore 8-bit · Pico</title>
+<meta name="description" content="Il compositore di musica 8-bit di Pico: 4 canali, come una vecchia console.">
+<meta name="theme-color" content="#2a1b3d">
+<link rel="icon" href="icone/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icone/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- Pagina pubblica del sito, in due lingue: la lingua è quella del gioco (pico-lingua, letta da data/lingua.js).
+     I testi in inglese stanno in TESTI_EN qui sotto (attributi data-t / data-t-title nell'HTML) e in T.en nello script:
+     se cambi un testo italiano, cambia anche quello inglese. -->
+<script src="data/lingua.js"></script>
 <style>
   :root {
     --prugna: #2a1b3d; --prugna-2: #5a4673; --prugna-3: #8c7aa6;
@@ -16,7 +26,11 @@
   button, select, input { font: inherit; color: inherit; }
   header { display: flex; align-items: baseline; gap: 16px; padding: 12px 18px; background: var(--prugna); color: var(--crema); flex-wrap: wrap; }
   header h1 { margin: 0; font-family: var(--f-label); font-size: 14px; }
-  header p { margin: 0; color: var(--lilla); font-size: 18px; }
+  header p { margin: 0; color: var(--lilla); font-size: 18px; flex: 1 1 300px; }
+  header nav { display: flex; gap: 14px; align-items: baseline; }
+  header a { color: var(--burro); font-size: 18px; }
+  header a.marchio { font-family: var(--f-label); font-size: 12px; color: var(--crema); text-decoration: none; }
+  header button.lingua { cursor: pointer; border: 0; background: none; padding: 0; color: var(--burro); font-size: 18px; text-decoration: underline; }
   .pannello { background: var(--crema); box-shadow: 0 0 0 3px var(--prugna); padding: 12px 14px; }
   h2 { margin: 12px 0 6px; font-family: var(--f-label); font-size: 10px; letter-spacing: .05em; }
   h2:first-child { margin-top: 0; }
@@ -64,38 +78,44 @@
 </head>
 <body>
 <header>
-  <h1>COMPOSITORE 8-BIT</h1>
-  <p>4 canali, una nota alla volta per canale, come una vecchia console. <kbd>Spazio</kbd> suona/ferma, la tastiera del computer è un pianoforte.</p>
+  <a class="marchio" href="index.html">PICO</a>
+  <h1 data-t="titolo">COMPOSITORE 8-BIT</h1>
+  <p data-t="sottotitolo">4 canali, una nota alla volta per canale, come una vecchia console. <kbd>Spazio</kbd> suona/ferma, la tastiera del computer è un pianoforte.</p>
+  <nav>
+    <a href="index.html" data-t="gioca">▶ Gioca</a>
+    <a href="info.html#compositore" data-t="info" data-t-href="infoLink">Info</a>
+    <button type="button" id="btn-lingua" class="lingua" lang="en">English</button>
+  </nav>
 </header>
 
 <div id="barra" class="pannello">
   <button id="btn-play" class="btn primario">▶ Suona</button>
-  <label><input type="radio" name="modo" value="pattern" checked> solo pattern</label>
-  <label><input type="radio" name="modo" value="canzone"> canzone intera</label>
-  <label><input type="checkbox" id="ciclo" checked> ripeti</label>
+  <label><input type="radio" name="modo" value="pattern" checked> <span data-t="soloPattern">solo pattern</span></label>
+  <label><input type="radio" name="modo" value="canzone"> <span data-t="canzoneIntera">canzone intera</span></label>
+  <label><input type="checkbox" id="ciclo" checked> <span data-t="ripeti">ripeti</span></label>
   <label>BPM <input type="number" id="bpm" min="40" max="300" value="120"></label>
-  <label>passi per pattern <select id="passi"><option>16</option><option>32</option><option>64</option></select></label>
-  <label>volume <input type="range" id="volume" min="0" max="100" value="70"></label>
-  <label title="Riduce i bit del suono: più sporco, più console"><input type="checkbox" id="lofi" checked> lo-fi</label>
-  <button id="btn-annulla" class="btn" title="Ctrl+Z">↶ Annulla</button>
+  <label><span data-t="passiPattern">passi per pattern</span> <select id="passi"><option>16</option><option>32</option><option>64</option></select></label>
+  <label><span data-t="volume">volume</span> <input type="range" id="volume" min="0" max="100" value="70"></label>
+  <label title="Riduce i bit del suono: più sporco, più console" data-t-title="lofiAiuto"><input type="checkbox" id="lofi" checked> lo-fi</label>
+  <button id="btn-annulla" class="btn" title="Ctrl+Z" data-t="annulla">↶ Annulla</button>
 </div>
 
 <div id="app">
   <aside class="pannello">
-    <h2>CANALI</h2>
+    <h2 data-t="canali">CANALI</h2>
     <div id="canali"></div>
-    <h2>STRUMENTO</h2>
+    <h2 data-t="strumento">STRUMENTO</h2>
     <div id="strumenti" class="griglia"></div>
-    <h2>EFFETTO</h2>
+    <h2 data-t="effetto">EFFETTO</h2>
     <div id="effetti" class="griglia"></div>
-    <h2>VOLUME NOTA</h2>
+    <h2 data-t="volumeNota">VOLUME NOTA</h2>
     <div id="volumi"></div>
-    <h2>NOTE NUOVE</h2>
+    <h2 data-t="noteNuove">NOTE NUOVE</h2>
     <div class="opzioni">
-      <label>lunghezza <select id="lunghezza"><option value="1">1 passo</option><option value="2" selected>2 passi</option><option value="4">4 passi</option><option value="8">8 passi</option></select></label>
-      <label>ottava tastiera <select id="ottava"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label>
-      <label title="Le note suonate con la tastiera vengono scritte al cursore"><input type="checkbox" id="registra"> registra dalla tastiera</label>
-      <label>scala <select id="scala"></select></label>
+      <label><span data-t="lunghezza">lunghezza</span> <select id="lunghezza"><option value="1" data-t="passi1">1 passo</option><option value="2" selected data-t="passi2">2 passi</option><option value="4" data-t="passi4">4 passi</option><option value="8" data-t="passi8">8 passi</option></select></label>
+      <label><span data-t="ottava">ottava tastiera</span> <select id="ottava"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label>
+      <label title="Le note suonate con la tastiera vengono scritte al cursore" data-t-title="registraAiuto"><input type="checkbox" id="registra"> <span data-t="registra">registra dalla tastiera</span></label>
+      <label><span data-t="scala">scala</span> <select id="scala"></select></label>
     </div>
   </aside>
 
@@ -105,31 +125,31 @@
       <div class="riga">
         <span id="pattern" class="riga"></span>
         <span class="sep"></span>
-        <button class="btn" id="pat-nuovo">+ nuovo</button>
-        <button class="btn" id="pat-duplica">duplica</button>
-        <button class="btn" id="pat-elimina">elimina</button>
+        <button class="btn" id="pat-nuovo" data-t="patNuovo">+ nuovo</button>
+        <button class="btn" id="pat-duplica" data-t="patDuplica">duplica</button>
+        <button class="btn" id="pat-elimina" data-t="patElimina">elimina</button>
       </div>
       <div class="riga" style="margin-top:8px">
-        <span style="font-size:17px;color:var(--prugna-2)">canale attivo:</span>
-        <button class="btn" data-trasponi="-12" title="giù di un'ottava">−8va</button>
-        <button class="btn" data-trasponi="-1" title="giù di un semitono">−1</button>
-        <button class="btn" data-trasponi="1" title="su di un semitono">+1</button>
-        <button class="btn" data-trasponi="12" title="su di un'ottava">+8va</button>
-        <button class="btn" id="can-copia">copia</button>
-        <button class="btn" id="can-incolla">incolla</button>
-        <button class="btn" id="can-strumento" title="Dà a tutte le note del canale lo strumento, l'effetto e il volume scelti">applica strumento a tutto</button>
-        <button class="btn" id="can-svuota">svuota</button>
+        <span style="font-size:17px;color:var(--prugna-2)" data-t="canaleAttivo">canale attivo:</span>
+        <button class="btn" data-trasponi="-12" title="giù di un'ottava" data-t-title="giuOttava">−8va</button>
+        <button class="btn" data-trasponi="-1" title="giù di un semitono" data-t-title="giuSemitono">−1</button>
+        <button class="btn" data-trasponi="1" title="su di un semitono" data-t-title="suSemitono">+1</button>
+        <button class="btn" data-trasponi="12" title="su di un'ottava" data-t-title="suOttava">+8va</button>
+        <button class="btn" id="can-copia" data-t="copia">copia</button>
+        <button class="btn" id="can-incolla" data-t="incolla">incolla</button>
+        <button class="btn" id="can-strumento" title="Dà a tutte le note del canale lo strumento, l'effetto e il volume scelti" data-t-title="applicaAiuto" data-t="applica">applica strumento a tutto</button>
+        <button class="btn" id="can-svuota" data-t="svuota">svuota</button>
       </div>
-      <h2>CANZONE <span style="font-family:var(--f);font-size:16px;letter-spacing:0;color:var(--prugna-2)">(ordine dei pattern)</span></h2>
+      <h2><span data-t="canzone">CANZONE</span> <span style="font-family:var(--f);font-size:16px;letter-spacing:0;color:var(--prugna-2)" data-t="ordinePattern">(ordine dei pattern)</span></h2>
       <div class="riga">
         <span id="ordine" class="riga"></span>
-        <button class="btn" id="ord-aggiungi">+ aggiungi pattern attivo</button>
+        <button class="btn" id="ord-aggiungi" data-t="aggiungi">+ aggiungi pattern attivo</button>
       </div>
     </section>
 
     <section class="pannello">
       <div id="rullo-scroll"><canvas id="rullo"></canvas></div>
-      <p class="nota">
+      <p class="nota" data-t="istruzioni">
         <b>Clic</b> su una casella vuota: nota nuova (trascina per allungarla o spostarla su e giù) ·
         <b>clic</b> su una nota: la cancelli · <b>trascina</b> una nota: cambi la lunghezza ·
         <b>tasto destro</b>: cancella · <b>Alt+clic</b>: riprendi strumento, effetto e volume da una nota ·
@@ -140,23 +160,25 @@
     </section>
 
     <section class="pannello">
-      <h2>SALVA / ESPORTA</h2>
+      <h2 data-t="salva">SALVA / ESPORTA</h2>
       <div class="riga">
-        <button class="btn" id="exp-copia">Copia testo</button>
-        <button class="btn" id="exp-json">Scarica .json</button>
-        <button class="btn" id="exp-wav">Scarica .wav</button>
+        <button class="btn" id="exp-copia" data-t="copiaTesto">Copia testo</button>
+        <button class="btn" id="exp-json" data-t="scaricaJson">Scarica .json</button>
+        <button class="btn" id="exp-wav" data-t="scaricaWav">Scarica .wav</button>
         <span class="sep"></span>
-        <button class="btn" id="imp-testo">Carica dal testo</button>
-        <button class="btn" id="imp-file">Apri file…</button>
+        <button class="btn" id="imp-testo" data-t="caricaTesto">Carica dal testo</button>
+        <button class="btn" id="imp-file" data-t="apriFile">Apri file…</button>
         <input type="file" id="file" accept=".json,application/json" hidden>
         <span class="sep"></span>
-        <button class="btn" id="btn-nuova">Canzone vuota</button>
-        <button class="btn" id="btn-demo">Melodia di esempio</button>
+        <button class="btn" id="btn-nuova" data-t="nuova">Canzone vuota</button>
+        <button class="btn" id="btn-demo" data-t="demo">Melodia di esempio</button>
       </div>
       <textarea id="testo" spellcheck="false"></textarea>
-      <p class="nota">Il lavoro si salva da solo in questo browser. Il testo qui sopra è la melodia in un formato compatto
-        (<code>[passo, nota MIDI, lunghezza, strumento, volume, effetto]</code>): copialo o scaricalo e dimmi quando è pronta,
-        la collego io al gioco con lo stesso motore audio di questa pagina.</p>
+      <p class="nota" data-t="notaSalva">Il lavoro si salva da solo in questo browser (e solo qui: niente viene inviato a un server).
+        Il testo qui sopra è la melodia in un formato compatto
+        (<code>[passo, nota MIDI, lunghezza, strumento, volume, effetto]</code>): copialo o scarica il file .json
+        per tenerla da parte o mandarla a qualcuno, che potrà aprirla qui con «Carica dal testo» o «Apri file…».
+        Con «Scarica .wav» ottieni la canzone intera come file audio.</p>
     </section>
   </main>
 </div>
@@ -164,6 +186,62 @@
 <script>
 (() => {
   'use strict';
+
+  // ---------------- Lingua ----------------
+  // stessa lingua del gioco (data/lingua.js); l'italiano è già nell'HTML, qui c'è l'inglese
+  const EN = !!(window.Lingua && window.Lingua.corrente === 'en');
+  const TESTI_EN = {
+    titolo: '8-BIT COMPOSER',
+    sottotitolo: '4 channels, one note at a time per channel, like an old console. <kbd>Space</kbd> plays/stops, your computer keyboard is a piano.',
+    gioca: '▶ Play Pico', info: 'Info', infoLink: 'info-en.html#compositore',
+    soloPattern: 'pattern only', canzoneIntera: 'whole song', ripeti: 'loop', passiPattern: 'steps per pattern', volume: 'volume',
+    lofiAiuto: 'Fewer bits in the sound: dirtier, more console-like', annulla: '↶ Undo',
+    canali: 'CHANNELS', strumento: 'INSTRUMENT', effetto: 'EFFECT', volumeNota: 'NOTE VOLUME', noteNuove: 'NEW NOTES',
+    lunghezza: 'length', passi1: '1 step', passi2: '2 steps', passi4: '4 steps', passi8: '8 steps',
+    ottava: 'keyboard octave', registra: 'record from keyboard', registraAiuto: 'Notes played on the keyboard are written at the cursor',
+    scala: 'scale',
+    patNuovo: '+ new', patDuplica: 'duplicate', patElimina: 'delete', canaleAttivo: 'active channel:',
+    giuOttava: 'down an octave', giuSemitono: 'down a semitone', suSemitono: 'up a semitone', suOttava: 'up an octave',
+    copia: 'copy', incolla: 'paste', applica: 'apply instrument to all', svuota: 'clear',
+    applicaAiuto: 'Gives every note of the channel the chosen instrument, effect and volume',
+    canzone: 'SONG', ordinePattern: '(pattern order)', aggiungi: '+ add active pattern',
+    istruzioni: '<b>Click</b> an empty cell: new note (drag to lengthen it or move it up and down) · ' +
+      '<b>click</b> a note: delete it · <b>drag</b> a note: change its length · ' +
+      '<b>right click</b>: delete · <b>Alt+click</b>: pick instrument, effect and volume from a note · ' +
+      '<b>click the numbers</b> on top: move the cursor (<kbd>←</kbd> <kbd>→</kbd>) · ' +
+      'keys <kbd>Z</kbd>…<kbd>M</kbd> and <kbd>Q</kbd>…<kbd>P</kbd>: piano. ' +
+      'Each channel plays one note at a time: for chords use more channels or the arpeggio effect.',
+    salva: 'SAVE / EXPORT', copiaTesto: 'Copy text', scaricaJson: 'Download .json', scaricaWav: 'Download .wav',
+    caricaTesto: 'Load from text', apriFile: 'Open file…', nuova: 'Empty song', demo: 'Example tune',
+    notaSalva: 'Your work is saved automatically in this browser (and only here: nothing is sent to a server). ' +
+      'The text above is the tune in a compact format (<code>[step, MIDI note, length, instrument, volume, effect]</code>): ' +
+      'copy it or download the .json file to keep it or send it to someone, who can open it here with “Load from text” or “Open file…”. ' +
+      '“Download .wav” gives you the whole song as an audio file.',
+  };
+  const T = {
+    suona: ['▶ Suona', '▶ Play'], ferma: ['■ Ferma', '■ Stop'],
+    scaricaWav: ['Scarica .wav', 'Download .wav'], preparo: ['Preparo…', 'Rendering…'],
+    canale: ['Canale', 'Channel'], muto: ['muto', 'mute'], solo: ['solo', 'solo'],
+    modifica: ['modifica questo pattern', 'edit this pattern'], togli: ["togli dall'ordine", 'remove from the order'],
+    vuota: ['vuota', 'empty'],
+    canzoneVuota: ["La canzone è vuota: aggiungi dei pattern all'ordine.", 'The song is empty: add some patterns to the order.'],
+    elimina: [(x) => `Eliminare il pattern ${x}?`, (x) => `Delete pattern ${x}?`],
+    fuori: ['Alcune note uscirebbero dalla tastiera.', 'Some notes would go off the keyboard.'],
+    errore: ['Errore: ', 'Error: '],
+    illeggibile: ['Non riesco a leggere la melodia: ', "Can't read the tune: "],
+    confermaVuota: ['Cominciare una canzone vuota? (Puoi sempre annullare.)', 'Start an empty song? (You can always undo.)'],
+  };
+  const tr = (k, ...a) => { const x = T[k][EN ? 1 : 0]; return typeof x === 'function' ? x(...a) : x; };
+  if (EN) {
+    document.title = '8-bit composer · Pico';
+    document.querySelectorAll('[data-t]').forEach((n) => { if (TESTI_EN[n.dataset.t]) n.innerHTML = TESTI_EN[n.dataset.t]; });
+    document.querySelectorAll('[data-t-title]').forEach((n) => { n.title = TESTI_EN[n.dataset.tTitle] || n.title; });
+    document.querySelectorAll('[data-t-href]').forEach((n) => { n.href = TESTI_EN[n.dataset.tHref] || n.href; });
+  }
+  const btnLingua = document.getElementById('btn-lingua');
+  btnLingua.textContent = EN ? 'Italiano' : 'English';
+  btnLingua.lang = EN ? 'it' : 'en';
+  btnLingua.addEventListener('click', () => window.Lingua && window.Lingua.cambia(EN ? 'it' : 'en'));
 
   // ---------------- Costanti ----------------
   // non inizia con pico-: è solo dello strumento, e "Cancella i miei dati" del gioco non la tocca
@@ -177,35 +255,38 @@
   const NOTA_MIN = 36, NOTA_MAX = 84; // do2 … do6
   const RIGHE = NOTA_MAX - NOTA_MIN + 1;
   const TASTI = 50, RIGA = 14, TESTA = 20; // misure del rullo in px
-  const NOMI_NOTE = ['do', 'do#', 're', 're#', 'mi', 'fa', 'fa#', 'sol', 'sol#', 'la', 'la#', 'si'];
+  const NOMI_NOTE = EN ? ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+    : ['do', 'do#', 're', 're#', 'mi', 'fa', 'fa#', 'sol', 'sol#', 'la', 'la#', 'si'];
   const NERI = [1, 3, 6, 8, 10];
   const COLORI_CANALE = ['#ff004d', '#29adff', '#00e436', '#ffa300'];
 
   // Palette PICO-8 per gli strumenti
   const STRUMENTI = [
-    { nome: 'triangolo', onda: 'triangle', vol: 1.3, colore: '#00e436' },
-    { nome: 'quadra', duty: 0.5, vol: 0.5, colore: '#ff77a8' },
-    { nome: 'impulso', duty: 0.25, vol: 0.55, colore: '#ffec27' },
-    { nome: 'sottile', duty: 0.125, vol: 0.6, colore: '#ffccaa' },
-    { nome: 'sega', onda: 'sawtooth', vol: 0.5, colore: '#ffa300' },
-    { nome: 'organo', armoniche: [0, 1, 0.6, 0.4, 0.3, 0, 0.15, 0, 0.1], vol: 0.7, colore: '#83769c' },
-    { nome: 'rumore', rumore: true, vol: 0.45, colore: '#c2c3c7' },
-    { nome: 'cassa', batteria: 'cassa', vol: 1.6, colore: '#ff004d' },
-    { nome: 'rullante', batteria: 'rullante', vol: 0.8, colore: '#29adff' },
-    { nome: 'charleston', batteria: 'charleston', vol: 0.5, colore: '#7fd6ff' },
+    { nome: 'triangolo', en: 'triangle', onda: 'triangle', vol: 1.3, colore: '#00e436' },
+    { nome: 'quadra', en: 'square', duty: 0.5, vol: 0.5, colore: '#ff77a8' },
+    { nome: 'impulso', en: 'pulse', duty: 0.25, vol: 0.55, colore: '#ffec27' },
+    { nome: 'sottile', en: 'thin', duty: 0.125, vol: 0.6, colore: '#ffccaa' },
+    { nome: 'sega', en: 'saw', onda: 'sawtooth', vol: 0.5, colore: '#ffa300' },
+    { nome: 'organo', en: 'organ', armoniche: [0, 1, 0.6, 0.4, 0.3, 0, 0.15, 0, 0.1], vol: 0.7, colore: '#83769c' },
+    { nome: 'rumore', en: 'noise', rumore: true, vol: 0.45, colore: '#c2c3c7' },
+    { nome: 'cassa', en: 'kick', batteria: 'cassa', vol: 1.6, colore: '#ff004d' },
+    { nome: 'rullante', en: 'snare', batteria: 'rullante', vol: 0.8, colore: '#29adff' },
+    { nome: 'charleston', en: 'hi-hat', batteria: 'charleston', vol: 0.5, colore: '#7fd6ff' },
   ];
   const EFFETTI = [
-    { nome: 'nessuno', sigla: '' },
-    { nome: 'scivola', sigla: '~', aiuto: 'parte dalla nota precedente del canale e scivola fino a questa' },
-    { nome: 'vibrato', sigla: 'v' },
-    { nome: 'caduta', sigla: '↓' },
-    { nome: 'sali', sigla: '↑' },
-    { nome: 'dissolvi', sigla: '>' },
-    { nome: 'entra', sigla: '<' },
-    { nome: 'arpeggio magg.', sigla: 'M', aiuto: 'accordo maggiore suonato velocissimo' },
-    { nome: 'arpeggio min.', sigla: 'm', aiuto: 'accordo minore suonato velocissimo' },
-    { nome: 'ottava', sigla: '8', aiuto: 'alterna la nota e la sua ottava' },
+    { nome: 'nessuno', en: 'none', sigla: '' },
+    { nome: 'scivola', en: 'slide', sigla: '~', aiuto: 'parte dalla nota precedente del canale e scivola fino a questa', aiutoEn: "starts from the channel's previous note and slides to this one" },
+    { nome: 'vibrato', en: 'vibrato', sigla: 'v' },
+    { nome: 'caduta', en: 'drop', sigla: '↓' },
+    { nome: 'sali', en: 'rise', sigla: '↑' },
+    { nome: 'dissolvi', en: 'fade out', sigla: '>' },
+    { nome: 'entra', en: 'fade in', sigla: '<' },
+    { nome: 'arpeggio magg.', en: 'major arp.', sigla: 'M', aiuto: 'accordo maggiore suonato velocissimo', aiutoEn: 'major chord played very fast' },
+    { nome: 'arpeggio min.', en: 'minor arp.', sigla: 'm', aiuto: 'accordo minore suonato velocissimo', aiutoEn: 'minor chord played very fast' },
+    { nome: 'ottava', en: 'octave', sigla: '8', aiuto: 'alterna la nota e la sua ottava', aiutoEn: 'alternates the note and its octave' },
   ];
+  if (EN) for (const x of [...STRUMENTI, ...EFFETTI]) { x.nome = x.en; x.aiuto = x.aiutoEn; }
+  // la chiave è anche il nome mostrato in italiano; SCALE_EN: nome in inglese
   const SCALE = {
     'nessuna (cromatica)': null,
     'do maggiore': { radice: 0, gradi: [0, 2, 4, 5, 7, 9, 11] },
@@ -216,6 +297,10 @@
     'fa maggiore': { radice: 5, gradi: [0, 2, 4, 5, 7, 9, 11] },
     're minore': { radice: 2, gradi: [0, 2, 3, 5, 7, 8, 10] },
     'mi minore': { radice: 4, gradi: [0, 2, 3, 5, 7, 8, 10] },
+  };
+  const SCALE_EN = {
+    'nessuna (cromatica)': 'none (chromatic)', 'do maggiore': 'C major', 'la minore': 'A minor', 'do pentatonica': 'C pentatonic',
+    'la pentatonica minore': 'A minor pentatonic', 'sol maggiore': 'G major', 'fa maggiore': 'F major', 're minore': 'D minor', 'mi minore': 'E minor',
   };
   // tastiera del computer → semitoni sopra il do dell'ottava scelta (e.code: indipendente dal layout)
   const PIANO = {
@@ -289,7 +374,7 @@
 
   function leggi(testo) {
     const d = JSON.parse(testo);
-    if (!d || !Array.isArray(d.pattern) || !d.pattern.length) throw new Error('manca "pattern"');
+    if (!d || !Array.isArray(d.pattern) || !d.pattern.length) throw new Error(EN ? 'no "pattern"' : 'manca "pattern"');
     const c = {
       bpm: limita(Math.round(+d.bpm) || 120, 40, 300),
       passi: [16, 32, 64].includes(+d.passi) ? +d.passi : 32,
@@ -508,7 +593,7 @@
   function avvia() {
     const ctx = ctxAudio();
     const modo = document.querySelector('input[name=modo]:checked').value;
-    if (modo === 'canzone' && !canzone.ordine.length) { alert("La canzone è vuota: aggiungi dei pattern all'ordine."); return; }
+    if (modo === 'canzone' && !canzone.ordine.length) { alert(tr('canzoneVuota')); return; }
     const r = risorse(ctx);
     const sessione = ctx.createGain();
     sessione.connect(r.volume);
@@ -520,7 +605,7 @@
     aggiornaMuti();
     timerRip = setInterval(pianifica, 25);
     pianifica();
-    el.play.textContent = '■ Ferma';
+    el.play.textContent = tr('ferma');
     requestAnimationFrame(anima);
   }
 
@@ -531,7 +616,7 @@
     g.gain.setTargetAtTime(0, actx.currentTime, 0.01);
     setTimeout(() => g.disconnect(), 200);
     rip = null;
-    el.play.textContent = '▶ Suona';
+    el.play.textContent = tr('suona');
     disegna(); disegnaOrdine();
   }
 
@@ -578,7 +663,7 @@
 
   // ---------------- Esporta WAV ----------------
   async function esportaWav() {
-    if (!canzone.ordine.length) { alert("La canzone è vuota: aggiungi dei pattern all'ordine."); return; }
+    if (!canzone.ordine.length) { alert(tr('canzoneVuota')); return; }
     const dp = durataPasso(), sr = 44100;
     const durata = canzone.ordine.length * canzone.passi * dp + 0.6;
     const off = new OfflineAudioContext(1, Math.ceil(durata * sr), sr);
@@ -589,10 +674,10 @@
     for (const p of canzone.ordine) {
       for (let s = 0; s < canzone.passi; s++, t += dp) suonaPasso(off, uscite, p, s, t, ultima);
     }
-    el.wav.textContent = 'Preparo…';
+    el.wav.textContent = tr('preparo');
     const buf = await off.startRendering();
-    el.wav.textContent = 'Scarica .wav';
-    scarica(new Blob([wav(buf)], { type: 'audio/wav' }), 'melodia.wav');
+    el.wav.textContent = tr('scaricaWav');
+    scarica(new Blob([wav(buf)], { type: 'audio/wav' }), EN ? 'tune.wav' : 'melodia.wav');
   }
 
   function wav(buf) {
@@ -860,11 +945,11 @@
       const d = document.createElement('div');
       d.className = 'canale';
       d.append(
-        bottone(`${pastiglia(COLORI_CANALE[c])} Canale ${c + 1}`, c === ui.canale, () => {
+        bottone(`${pastiglia(COLORI_CANALE[c])} ${tr('canale')} ${c + 1}`, c === ui.canale, () => {
           ui.canale = c; ui.strumento = ui.strCanale[c]; disegnaPannelli(); disegna();
         }),
-        bottone('M', false, () => { ui.muto[c] = !ui.muto[c]; aggiornaMuti(); disegnaPannelli(); disegna(); }, 'muto'),
-        bottone('S', false, () => { ui.solo = ui.solo === c ? -1 : c; aggiornaMuti(); disegnaPannelli(); disegna(); }, 'solo'),
+        bottone('M', false, () => { ui.muto[c] = !ui.muto[c]; aggiornaMuti(); disegnaPannelli(); disegna(); }, tr('muto')),
+        bottone('S', false, () => { ui.solo = ui.solo === c ? -1 : c; aggiornaMuti(); disegnaPannelli(); disegna(); }, tr('solo')),
       );
       d.children[0].style.display = 'flex'; d.children[0].style.gap = '6px'; d.children[0].style.alignItems = 'center';
       d.children[1].className = 'btn mini' + (ui.muto[c] ? ' acceso' : '');
@@ -898,12 +983,12 @@
       const s = document.createElement('span');
       s.className = 'ordine-chip' + (att && att.pos === k ? ' suona' : '');
       s.append(
-        bottone(lettera(p), false, () => { ui.pat = p; disegnaPattern(); disegna(); }, 'modifica questo pattern'),
-        bottone('×', false, () => { ricorda(); canzone.ordine.splice(k, 1); cambiato(); disegnaOrdine(); }, "togli dall'ordine"),
+        bottone(lettera(p), false, () => { ui.pat = p; disegnaPattern(); disegna(); }, tr('modifica')),
+        bottone('×', false, () => { ricorda(); canzone.ordine.splice(k, 1); cambiato(); disegnaOrdine(); }, tr('togli')),
       );
       return s;
     }));
-    if (!canzone.ordine.length) el.ordine.textContent = 'vuota';
+    if (!canzone.ordine.length) el.ordine.textContent = tr('vuota');
   }
 
   function aggiornaTutto() {
@@ -928,7 +1013,7 @@
   $('ottava').addEventListener('change', (e) => { ui.ottava = +e.target.value; e.target.blur(); });
   $('registra').addEventListener('change', (e) => { ui.registra = e.target.checked; e.target.blur(); disegna(); });
   const selScala = $('scala');
-  Object.keys(SCALE).forEach((k) => selScala.add(new Option(k, k, false, k === ui.scala)));
+  Object.keys(SCALE).forEach((k) => selScala.add(new Option(EN ? SCALE_EN[k] : k, k, false, k === ui.scala)));
   selScala.addEventListener('change', () => { ui.scala = selScala.value; selScala.blur(); disegna(); });
 
   $('pat-nuovo').addEventListener('click', () => {
@@ -943,7 +1028,7 @@
   });
   $('pat-elimina').addEventListener('click', () => {
     if (canzone.pattern.length <= 1) { ricorda(); canzone.pattern[0] = nuovoPattern(); aggiornaTutto(); return; }
-    if (!confirm(`Eliminare il pattern ${lettera(ui.pat)}?`)) return;
+    if (!confirm(tr('elimina', lettera(ui.pat)))) return;
     ricorda();
     const x = ui.pat;
     canzone.pattern.splice(x, 1);
@@ -955,7 +1040,7 @@
 
   document.querySelectorAll('[data-trasponi]').forEach((b) => b.addEventListener('click', () => {
     const d = +b.dataset.trasponi, ch = notaCanale();
-    if (ch.some((n) => n.n + d < NOTA_MIN || n.n + d > NOTA_MAX)) { alert('Alcune note uscirebbero dalla tastiera.'); return; }
+    if (ch.some((n) => n.n + d < NOTA_MIN || n.n + d > NOTA_MAX)) { alert(tr('fuori')); return; }
     ricorda(); ch.forEach((n) => { n.n += d; }); cambiato();
   }));
   $('can-copia').addEventListener('click', () => { ui.appunti = JSON.parse(JSON.stringify(notaCanale())); });
@@ -972,18 +1057,18 @@
     el.testo.value = serializza();
     try { await navigator.clipboard.writeText(el.testo.value); } catch (e) { el.testo.select(); document.execCommand('copy'); }
   });
-  $('exp-json').addEventListener('click', () => scarica(new Blob([serializza()], { type: 'application/json' }), 'melodia.json'));
-  el.wav.addEventListener('click', () => esportaWav().catch((e) => { el.wav.textContent = 'Scarica .wav'; alert('Errore: ' + e.message); }));
+  $('exp-json').addEventListener('click', () => scarica(new Blob([serializza()], { type: 'application/json' }), EN ? 'tune.json' : 'melodia.json'));
+  el.wav.addEventListener('click', () => esportaWav().catch((e) => { el.wav.textContent = tr('scaricaWav'); alert(tr('errore') + e.message); }));
   function carica(testo) {
     try {
       const c = leggi(testo);
       ricorda(); ferma(); canzone = c; ui.pat = 0; aggiornaTutto();
-    } catch (e) { alert('Non riesco a leggere la melodia: ' + e.message); }
+    } catch (e) { alert(tr('illeggibile') + e.message); }
   }
   $('imp-testo').addEventListener('click', () => carica(el.testo.value));
   $('imp-file').addEventListener('click', () => $('file').click());
   $('file').addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) carica(await f.text()); e.target.value = ''; });
-  $('btn-nuova').addEventListener('click', () => { if (confirm('Cominciare una canzone vuota? (Puoi sempre annullare.)')) { ricorda(); ferma(); canzone = vuota(); ui.pat = 0; aggiornaTutto(); } });
+  $('btn-nuova').addEventListener('click', () => { if (confirm(tr('confermaVuota'))) { ricorda(); ferma(); canzone = vuota(); ui.pat = 0; aggiornaTutto(); } });
   $('btn-demo').addEventListener('click', () => { ricorda(); ferma(); canzone = demo(); ui.pat = 0; aggiornaTutto(); });
 
   // ---------------- Avvio ----------------

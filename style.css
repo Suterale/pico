@@ -541,7 +541,8 @@ button.chip:hover { color: var(--crema); }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.etichetta .valore { margin-top: auto; padding-top: 2px; }
+/* largo quanto la foto (non quanto il testo): adattaMisura confronta la misura con questo spazio */
+.etichetta .valore { margin-top: auto; padding-top: 2px; align-self: stretch; min-width: 0; }
 
 /* la misura, sottolineata a mano */
 .timbro-valore {
@@ -555,6 +556,15 @@ button.chip:hover { color: var(--crema); }
   background: linear-gradient(transparent 82%, rgba(255, 143, 177, .55) 82%);
 }
 .timbro-valore.nascosto { color: var(--prugna-3); letter-spacing: .15em; background: none; }
+/* misura troppo lunga per la foto (adattaMisura in game.js): va a capo su righe pari, ognuna sottolineata */
+.timbro-valore.a-capo {
+  display: inline;
+  white-space: normal;
+  line-height: 1.1;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.valore:has(> .a-capo) { text-wrap: balance; }
 .unita { white-space: nowrap; }
 
 /* la foto appena scattata, grande */

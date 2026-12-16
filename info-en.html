@@ -30,6 +30,7 @@
         <li><a href="#punti">Points</a></li>
         <li><a href="#grandezze">Quantities</a></li>
         <li><a href="#dati">The data</a></li>
+        <li><a href="#compositore">Composer</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#feedback">Feedback</a></li>
         <li><a href="#crediti">Credits</a></li>
@@ -80,13 +81,14 @@
       <ul>
         <li><b>100 points</b> for every right card.</li>
         <li><b>Tight-gap bonus</b>: +100 if the two neighbouring cards are less than 10 times apart,
-          +200 if less than 2 times.</li>
+          +200 if less than 2 times. With dates: +100 if less than 50 years apart, +200 if less than 10.</li>
         <li><b>Time bonus</b>: +10 for every second left.</li>
         <li><b>Streak</b>: every 3 right cards in a row the multiplier goes up by 1, up to ×5.
           A mistake resets it.</li>
         <li><b>Line complete</b>: +500 for every life left.</li>
       </ul>
-      <p class="tenue">Two almost equal measures (less than 2% apart) count as right in either spot.</p>
+      <p class="tenue">Two almost equal measures (less than 2% apart) count as right in either spot;
+        with dates, two cards from the same year.</p>
     </section>
 
     <section id="grandezze" class="foglio testo">
@@ -101,6 +103,7 @@
         <li style="--c:#ff7b54"><b>TEMPERATURE</b>from coldest to hottest</li>
         <li style="--c:#9be564"><b>PRICE</b>from cheapest to priciest</li>
         <li style="--c:#f49cbb"><b>POPULATION</b>from fewest to most</li>
+        <li style="--c:#d9c3a5"><b>DATE</b>from oldest to newest</li>
       </ul>
     </section>
 
@@ -113,7 +116,22 @@
       <p>When it isn't obvious what is being measured (a diameter, the life of an adult, speed in flight…)
         the card says so in a note. Prices are indicative and in euros. The game was born in Italy,
         so some cards (regions, cities, prices) are Italian.</p>
+      <p>Many dates start from the queries of <a href="https://github.com/tom-james-watson/wikitrivia" rel="noopener">Wikitrivia</a>,
+        also based on Wikidata. Years before Christ are written "44 BC"; prehistory is counted in years ago.</p>
       <p>Found a wrong measure? Let the person who shared the game with you know.</p>
+    </section>
+
+    <section id="compositore" class="foglio testo">
+      <h2>MUSIC COMPOSER</h2>
+      <p>Pico's music was written with a small 8-bit composer, and now you can use it too:
+        <a href="compositore.html"><b>open the composer</b></a>.</p>
+      <ul>
+        <li>4 channels, each playing one note at a time, like old consoles;</li>
+        <li>10 instruments (square waves, triangle, noise, drums…) and effects like vibrato, slide and arpeggio;</li>
+        <li>your computer keyboard becomes a piano, and <kbd>Space</kbd> plays or stops;</li>
+        <li>you can download the song as a <b>.wav</b> file, or as text or a <b>.json</b> file to reopen or send to someone.</li>
+      </ul>
+      <p>It works best on a computer, with mouse and keyboard. Your songs stay in your browser only.</p>
     </section>
 
     <section id="privacy" class="foglio testo">
@@ -130,7 +148,10 @@
         <li><code>pico-audio</code>: whether sound effects are on or off;</li>
         <li><code>pico-musica</code>: whether music is on or off;</li>
         <li><code>pico-lingua</code>: the language you chose (Italian or English);</li>
-        <li><code>pico-sbloccate</code>: the collection cards you've unlocked.</li>
+        <li><code>pico-sbloccate</code>: the collection cards you've unlocked;</li>
+        <li><code>strumenti-compositore</code>: the song you're working on in the <a href="#compositore">composer</a>,
+          if you've opened it. The button below doesn't delete it (so you don't lose your songs):
+          to empty it use “Empty song” in the composer; to remove it completely, clear the site's data in your browser.</li>
       </ul>
       <p>So you can play offline too, the browser keeps a copy of the game's files
         (not of your data). As with any website, the hosting service may record
