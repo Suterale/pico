@@ -661,6 +661,9 @@
     gameover: () => [392, 370, 349, 330, 262].forEach((f, i) => bip(f, i * 0.16, 0.18, 'triangle', 0.09)),
   };
 
+  // effetti delle serie (combo.js): gli servono i suoni
+  if (window.Combo) window.Combo.collega({ bip });
+
   // ---------------- DOM ----------------
   const $ = (id) => document.getElementById(id);
   const el = {
@@ -1181,6 +1184,7 @@
     el.estremoMeno.textContent = `← ${info.meno}`;
     el.estremoPiu.textContent = `${info.piu} →`;
 
+    if (window.Combo) window.Combo.ferma();
     SUONI.start();
     mostraSchermo('schermo-gioco');
     aggiornaHud();
@@ -1283,6 +1287,7 @@
       el.punti.classList.add('pop');
     } else {
       if (!relax) stato.vite--;
+      if (window.Combo && !relax) window.Combo.rotta(stato.serie);
       stato.serie = 0;
       testoTimbro = indice === null ? t('timbroTempo') : t('timbroSbagliato');
       el.messaggio.className = 'messaggio sbagliato';
@@ -1299,6 +1304,8 @@
       nuova.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: fermo ? 'auto' : 'smooth' });
       if (testoPopup) mostraPopup(nuova, testoPopup);
     }
+    // effetti delle serie (combo.js): particelle, scritte e scosse che crescono con la serie; niente in relax
+    if (giusto && !relax && window.Combo) window.Combo.giusto(stato.serie, nuova);
 
     dopo(giusto ? 650 : 1500, () => el.pescata.classList.add('via'));
     dopo(giusto ? 1000 : 2300, () => {
@@ -1508,6 +1515,7 @@
 
   function fine(vinto) {
     fermaTimer();
+    if (window.Combo) window.Combo.ferma();
     stato.inAttesa = false;
     const relax = stato.modo === 'relax';
     const bonus = vinto && !relax ? 500 * stato.vite : 0;
@@ -1610,6 +1618,7 @@
 
   function esci() {
     stato.partita++;
+    if (window.Combo) window.Combo.ferma();
     fermaTimer();
     stato.inAttesa = false;
     preparaMenu();
