@@ -181,6 +181,25 @@
       timbro.style.fontSize = `${Math.floor(base * k * 0.98)}px`;
     });
   }
+  // come adattaMisura, ma per tante misure insieme (le carte dell'album): prima tutte le scritture,
+  // poi tutte le letture, così il browser rifà l'impaginazione poche volte invece di una per carta
+  function adattaMisure(timbri) {
+    requestAnimationFrame(() => {
+      const voci = timbri.filter((tm) => tm.isConnected && tm.parentElement);
+      for (const tm of voci) { tm.style.fontSize = ''; tm.classList.remove('a-capo'); }
+      const troppo = voci.map((tm) => [tm, tm.parentElement.clientWidth, tm.parentElement.scrollWidth])
+        .filter(([, largo, pieno]) => largo && pieno > largo + 1);
+      if (!troppo.length) return;
+      const base = parseFloat(getComputedStyle(troppo[0][0]).fontSize);
+      const acapo = troppo.filter(([, largo, pieno]) => largo / pieno < MISURA_MIN);
+      for (const [tm] of acapo) tm.classList.add('a-capo');
+      const pieni = acapo.map(([tm]) => tm.parentElement.scrollWidth);
+      acapo.forEach((v, i) => { v[2] = pieni[i]; });
+      for (const [tm, largo, pieno] of troppo) {
+        if (pieno > largo + 1) tm.style.fontSize = `${Math.floor(base * (largo / pieno) * 0.98)}px`;
+      }
+    });
+  }
   // le misure si prendono col font vero: quando arriva (VT323), si rifanno quelle già disegnate
   const riadattaMisure = () => document.querySelectorAll('.timbro-valore:not(.nascosto)').forEach(adattaMisura);
   if (document.fonts) document.fonts.ready.then(riadattaMisure);
@@ -1841,5 +1860,5 @@
   window.__infila = { stato, piazza, nuovaPartita, disegnaFila, fine, esci, fmtMisura };
 
   // strumenti condivisi con gli altri moduli (es. collezione.js)
-  window.InFila = { GRANDEZZE, OGGETTI, fmtMisura, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI, raritaDi, decoraRarita, SIMBOLI_RARITA };
+  window.InFila = { GRANDEZZE, OGGETTI, fmtMisura, htmlMisura, adattaMisura, adattaMisure, disegnaSprite, mostraSchermo, rotazione, SUONI, raritaDi, decoraRarita, SIMBOLI_RARITA };
 })();

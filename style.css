@@ -1674,7 +1674,8 @@ html:has(#schermo-gioco.attivo), html:has(#schermo-gioco.attivo) body { height: 
     repeating-linear-gradient(45deg, rgba(255, 255, 255, .25) 0 4px, transparent 4px 12px),
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, .25) 0 4px, transparent 4px 12px),
     linear-gradient(160deg, #fff1b0, #ffd36e 50%, var(--rarita-4));
-  box-shadow: 0 0 30px 12px rgba(255, 200, 60, .45), 9px 14px 0 rgba(8, 4, 18, .3);
+  /* alone a pixel, senza sfocatura: le ombre sfocate costano molto quando si scorre */
+  box-shadow: 0 0 0 10px rgba(255, 200, 60, .25), 0 0 0 18px rgba(255, 200, 60, .12), 9px 14px 0 rgba(8, 4, 18, .3);
 }
 .etichetta.rarita-4 .timbro-valore, .etichetta.rarita-4 .numero-carta, .etichetta.rarita-4 .piede-set { color: #742f29; }
 /* la molletta resta sopra cornici, angoli e scintille */
@@ -1720,17 +1721,19 @@ html:has(#schermo-gioco.attivo), html:has(#schermo-gioco.attivo) body { height: 
 .rarita-3 .angolo.a2 { top: -10px; right: -10px; transform: scaleX(-1); }
 .rarita-3 .angolo.a3 { bottom: -10px; left: -10px; transform: scaleY(-1); }
 .rarita-3 .angolo.a4 { bottom: -10px; right: -10px; transform: scale(-1); }
-.rarita-4 .angolo {
-  width: 16px; height: 16px;
+.rarita-4 .angolo { /* stella a quattro punte col contorno disegnato a strati (niente filter: costa) */
+  width: 20px; height: 20px;
   background:
-    linear-gradient(#fff, #fff) 6px 6px / 4px 4px no-repeat,
-    linear-gradient(var(--rarita-4-chiaro), var(--rarita-4-chiaro)) 6px 0 / 4px 16px no-repeat,
-    linear-gradient(var(--rarita-4-chiaro), var(--rarita-4-chiaro)) 0 6px / 16px 4px no-repeat,
-    linear-gradient(var(--r), var(--r)) 4px 4px / 8px 8px no-repeat;
-  filter: drop-shadow(2px 0 0 var(--prugna)) drop-shadow(-2px 0 0 var(--prugna)) drop-shadow(0 2px 0 var(--prugna)) drop-shadow(0 -2px 0 var(--prugna));
+    linear-gradient(#fff, #fff) 8px 8px / 4px 4px no-repeat,
+    linear-gradient(var(--rarita-4-chiaro), var(--rarita-4-chiaro)) 8px 2px / 4px 16px no-repeat,
+    linear-gradient(var(--rarita-4-chiaro), var(--rarita-4-chiaro)) 2px 8px / 16px 4px no-repeat,
+    linear-gradient(var(--r), var(--r)) 6px 6px / 8px 8px no-repeat,
+    linear-gradient(var(--prugna), var(--prugna)) 6px 0 / 8px 20px no-repeat,
+    linear-gradient(var(--prugna), var(--prugna)) 0 6px / 20px 8px no-repeat,
+    linear-gradient(var(--prugna), var(--prugna)) 4px 4px / 12px 12px no-repeat;
 }
-.rarita-4 .angolo.a1 { top: -11px; left: -11px; } .rarita-4 .angolo.a2 { top: -11px; right: -11px; }
-.rarita-4 .angolo.a3 { bottom: -11px; left: -11px; } .rarita-4 .angolo.a4 { bottom: -11px; right: -11px; }
+.rarita-4 .angolo.a1 { top: -13px; left: -13px; } .rarita-4 .angolo.a2 { top: -13px; right: -13px; }
+.rarita-4 .angolo.a3 { bottom: -13px; left: -13px; } .rarita-4 .angolo.a4 { bottom: -13px; right: -13px; }
 
 /* --- scintille a pixel attorno alla carta (epica 2, leggendaria 6) --- */
 .deco-rarita.scintilla {
@@ -1770,12 +1773,11 @@ html:has(#schermo-gioco.attivo), html:has(#schermo-gioco.attivo) body { height: 
 .rarita-3 .olo, .rarita-4 .olo {
   display: block; z-index: 3; top: 0; bottom: 0; left: 0; width: 300%;
   background: linear-gradient(105deg,
-    transparent 20%, rgba(255, 0, 170, .45) 28%, rgba(0, 220, 255, .45) 36%,
-    rgba(120, 255, 120, .4) 42%, rgba(255, 240, 0, .45) 48%, transparent 56%);
-  mix-blend-mode: color-dodge;
-  animation: olo-rara 4s linear infinite;
+    transparent 20%, rgba(255, 0, 170, .28) 28%, rgba(0, 220, 255, .28) 36%,
+    rgba(120, 255, 120, .24) 42%, rgba(255, 240, 0, .3) 48%, transparent 56%);
+  animation: olo-rara 4s linear infinite; /* niente mix-blend-mode: costa troppo con tante carte */
 }
-.rarita-4 .olo { mix-blend-mode: overlay; animation-duration: 2.8s; }
+.rarita-4 .olo { animation-duration: 2.8s; }
 @keyframes olo-rara { from { transform: translateX(-66%); } to { transform: translateX(0); } }
 .rarita-2 .riflesso, .rarita-3 .riflesso, .rarita-4 .riflesso {
   display: block; z-index: 4; top: -20%; bottom: -20%; left: 0; width: 30%;
@@ -1805,10 +1807,17 @@ html:has(#schermo-gioco.attivo), html:has(#schermo-gioco.attivo) body { height: 
   box-shadow: 0 0 0 2px var(--prugna);
 }
 /* bloccate: sagoma e ???, ma cornice, numero e gemma restano; niente effetti in movimento */
-.carta-collezione.bloccata { filter: saturate(.4); }
-.carta-collezione.bloccata.rarita-3, .carta-collezione.bloccata.rarita-4 { filter: saturate(.4) brightness(.92); }
+/* niente filter sulla carta intera (rallenta lo scorrimento): la cornice resta, la foto è una sagoma */
 .carta-collezione.bloccata .piede-set canvas { filter: none; }
 .carta-collezione.bloccata .olo, .carta-collezione.bloccata .riflesso, .carta-collezione.bloccata .scintilla { display: none; }
+/* mentre si scorre l'album gli effetti stanno fermi (collezione.js mette .scorre per 150 ms) */
+#schermo-collezione.scorre .olo, #schermo-collezione.scorre .riflesso,
+#schermo-collezione.scorre .scintilla { animation-play-state: paused; }
+/* e niente effetto "hover" sulle carte che passano sotto il puntatore */
+#schermo-collezione.scorre .carta-collezione { pointer-events: none; }
+/* gli effetti in movimento girano solo sulle carte visibili (collezione.js mette .in-vista) */
+.carta-collezione:not(.in-vista) .olo, .carta-collezione:not(.in-vista) .riflesso,
+.carta-collezione:not(.in-vista) .scintilla { display: none; }
 .carta-collezione.bloccata .nome { background: none; box-shadow: none; color: var(--prugna-3); text-shadow: none; }
 .conta-set { font-size: 16px; color: var(--prugna-2); margin-left: 2px; }
 

@@ -20,7 +20,7 @@
 // grandezza, nell'ordine di window.valoriDi), non con il suo numero, che cambia se si aggiungono carte.
 // =====================================================================
 (function () {
-  const { GRANDEZZE, OGGETTI, htmlMisura, adattaMisura, disegnaSprite, mostraSchermo, rotazione, SUONI,
+  const { GRANDEZZE, OGGETTI, htmlMisura, adattaMisure, disegnaSprite, mostraSchermo, rotazione, SUONI,
     raritaDi, decoraRarita, SIMBOLI_RARITA } = window.InFila;
   const { t } = window.Lingua;
   const ordineGrandezze = Object.keys(GRANDEZZE);
@@ -54,19 +54,33 @@
   // ---------------- 1. Stato di sblocco ----------------
   const SBLOCCO_ATTIVO = true;
   const CHIAVE_SBLOCCATE = 'pico-collezione';
-  // con l'arrivo dei set e della rarità la collezione è ripartita da zero: la vecchia chiave
-  // (un id per oggetto) si cancella
+  // prima dei set la collezione salvava un id per oggetto: chi aveva sbloccato un oggetto
+  // si ritrova sbloccate tutte le sue carte (una per misura), poi la vecchia chiave si cancella
   const CHIAVE_VECCHIA = 'pico-sbloccate';
 
   const sbloccate = new Set(leggiSbloccate());
   const ascoltatori = [];
 
   function leggiSbloccate() {
-    try { localStorage.removeItem(CHIAVE_VECCHIA); } catch { /* archiviazione bloccata */ }
+    let carte = [];
     try {
       const v = JSON.parse(localStorage.getItem(CHIAVE_SBLOCCATE) || '[]');
-      return Array.isArray(v) ? v : [];
-    } catch { return []; }
+      if (Array.isArray(v)) carte = v;
+    } catch { /* dati rovinati: si riparte da zero */ }
+    try {
+      const vecchie = JSON.parse(localStorage.getItem(CHIAVE_VECCHIA) || 'null');
+      if (Array.isArray(vecchie)) {
+        // carte unite in un'altra (data/unioni.js): valgono come la carta madre
+        const unite = window.CARTE_UNITE || {};
+        const ids = new Set(vecchie.map((id) => unite[id] || id));
+        const nuove = new Set(carte);
+        for (const id of ids) for (const c of perOggetto.get(id) || []) nuove.add(c.chiave);
+        carte = [...nuove];
+        localStorage.setItem(CHIAVE_SBLOCCATE, JSON.stringify(carte));
+      }
+      localStorage.removeItem(CHIAVE_VECCHIA);
+    } catch { /* archiviazione bloccata o dati rovinati */ }
+    return carte;
   }
   function salvaSbloccate() {
     try { localStorage.setItem(CHIAVE_SBLOCCATE, JSON.stringify([...sbloccate])); } catch { /* archiviazione bloccata */ }
@@ -169,6 +183,12 @@
   }
 
   // --- Carte ---
+  // gli effetti animati (olografia, riflessi, scintille) girano solo sulle carte vicine allo schermo:
+  // con centinaia di carte animate insieme lo scorrimento rallentava
+  const osservaVista = 'IntersectionObserver' in window && new IntersectionObserver((voci) => {
+    for (const v of voci) v.target.classList.toggle('in-vista', v.isIntersecting);
+  }, { rootMargin: '100px' });
+
   // la foto: sprite più gli strati degli effetti (olografia e riflesso, sezione "Rarità" di style.css)
   function fotoCarta(c) {
     const box = document.createElement('div');
@@ -228,14 +248,14 @@
       const timbro = document.createElement('span');
       timbro.className = 'timbro-valore';
       timbro.innerHTML = htmlMisura(c.g, c.v);
-      valore.append(timbro);
-      adattaMisura(timbro);
+      valore.append(timbro); // adattata insieme alle altre in mostraAltre (adattaMisure)
     }
     decoraRarita(b, c.r, false); // la gemma qui sta nel piede
     b.setAttribute('aria-label', aperta
       ? t('ariaCarta', c.o.nome, numeroCarta(c), GRANDEZZE[c.g].nome, nomeRarita(c.r))
       : t('ariaBloccata', numeroCarta(c), GRANDEZZE[c.g].nome, nomeRarita(c.r)));
     b.addEventListener('click', () => apriScheda(indice));
+    if (osservaVista) osservaVista.observe(b);
     return b;
   }
 
@@ -243,7 +263,9 @@
     const fine = Math.min(vista.elenco.length, vista.mostrate + BLOCCO_CARTE);
     const frammento = document.createDocumentFragment();
     for (let i = vista.mostrate; i < fine; i++) frammento.append(elementoCarta(vista.elenco[i], i));
+    const timbri = [...frammento.querySelectorAll('.timbro-valore')];
     el.griglia.append(frammento);
+    adattaMisure(timbri);
     vista.mostrate = fine;
     el.altre.hidden = vista.mostrate >= vista.elenco.length;
   }
@@ -251,6 +273,7 @@
   function aggiorna() {
     calcolaElenco();
     disegnaFiltri();
+    if (osservaVista) osservaVista.disconnect();
     el.griglia.innerHTML = '';
     vista.mostrate = 0;
     const n = vista.elenco.length;
@@ -406,6 +429,17 @@
     else if (e.key === 'ArrowLeft') spostaScheda(-1);
     else if (e.key === 'ArrowRight') spostaScheda(1);
   });
+
+  // mentre si scorre l'album gli effetti delle carte si fermano (classe .scorre, style.css),
+  // e ripartono 150 ms dopo l'ultimo scorrimento: il browser ha meno da ridisegnare
+  const schermo = $('schermo-collezione');
+  let fermaScorrimento = 0;
+  document.addEventListener('scroll', () => {
+    if (!schermo.classList.contains('attivo')) return;
+    schermo.classList.add('scorre');
+    clearTimeout(fermaScorrimento);
+    fermaScorrimento = setTimeout(() => schermo.classList.remove('scorre'), 150);
+  }, { capture: true, passive: true });
 
   alSblocco(aggiornaConteggi);
   aggiornaConteggi();
