@@ -112,7 +112,7 @@
     ['farina', 'Pacco di farina', '🌾', { M: 1, P: 0.8 }],
     ['sale-pacco', 'Pacco di sale', '🧂', { M: 1, P: 0.4 }],
     ['tartufo', 'Tartufo bianco d\'Alba', '🍄', { M: 0.1, P: 400 }, { M: 'un bel tartufo', P: 'per 100 grammi, circa' }],
-    ['zafferano', 'Zafferano', '🌸', { M: 0.001, P: 10 }, { M: 'un grammo', P: 'un grammo, circa' }],
+    ['zafferano', 'Zafferano', '🌸', { M: 1e-4, P: 10 }, { M: 'una bustina', P: 'un grammo, circa' }],
     ['caviale', 'Caviale', '🐟', { M: 0.05, P: 150 }, { M: 'una scatoletta', P: 'una scatoletta da 50 g, circa' }],
     ['ostrica', 'Ostrica', '🦪', { M: 0.08, P: 3 }],
     ['cozza', 'Cozza', '🦪', { M: 0.02 }],
@@ -184,7 +184,7 @@
 
   // ================= Tempo, eventi, gruppi di persone =================
   window.aggiungiOggetti([
-    ['anno-scolastico', 'Anno scolastico', '🎒', { T: 200 * GIORNO }, { T: 'circa 200 giorni di lezione' }],
+    ['anno-scolastico', 'Anno scolastico', '🎒', { T: 200 * GIORNO }, { T: 'solo i giorni di lezione' }],
     ['vacanze-estive', 'Vacanze estive', '🏖️', { T: 3 * MESE }, { T: 'a scuola, circa' }],
     ['cova', 'Cova di un uovo di gallina', '🐣', { T: 21 * GIORNO }],
     ['mondiali', 'Mondiali di calcio', '🏆', { T: 39 * GIORNO, N: 48 }, { T: 'durata del torneo (2026)', N: 'squadre (dal 2026)' }],

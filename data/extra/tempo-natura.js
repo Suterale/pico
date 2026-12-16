@@ -16,11 +16,11 @@
 
   // --- Istanti brevissimi ---
   window.aggiungiOggetti([
-    ['cpu', 'Ciclo di un processore', '🖥️', { T: 3.3e-10 }, { T: 'a 3 GHz' }],
+    ['cpu', 'Ciclo di un processore', '🖥️', { T: 3.3e-10 }, { T: 'un processore di oggi' }],
     ['muone', 'Vita di un muone', '⚛️', { T: 2.2e-6 }],
     ['fulmine', 'Scarica di un fulmine', '🌩️', { T: 3e-5, S: 1e8 }, { T: 'un singolo colpo', S: 'scarica di ritorno' }],
     ['polonio', 'Emivita del Polonio-214', '☢️', { T: 1.6e-4 }],
-    ['scatto-foto', 'Scatto fotografico', '📷', { T: 0.004 }, { T: '1/250 di secondo' }],
+    ['scatto-foto', 'Scatto fotografico', '📷', { T: 0.004 }, { T: 'tempo di scatto tipico' }],
     ['ali-colibri', 'Battito d\'ali di un colibrì', '🐦', { T: 0.0125 }],
     ['ping', 'Ping su internet', '🌐', { T: 0.02 }, { T: 'tipico' }],
     ['fotogramma', 'Fotogramma di un film', '🎞️', { T: 1 / 24 }],
@@ -49,17 +49,17 @@
 
   // --- Storia ---
   window.aggiungiOggetti([
-    ['duomo-milano', 'Costruzione del Duomo di Milano', '⛪', { T: 579 * ANNO }, { T: '1386 – 1965' }],
-    ['sagrada', 'Costruzione della Sagrada Família', '⛪', { T: 144 * ANNO }, { T: 'dal 1882 al 2026' }],
-    ['prima-guerra', 'Prima guerra mondiale', '🪖', { T: 4.3 * ANNO }, { T: '1914 – 1918' }],
-    ['peste', 'Peste nera', '🐀', { T: 7 * ANNO }, { T: '1346 – 1353' }],
-    ['marco-polo', 'Viaggio di Marco Polo', '🐫', { T: 24 * ANNO }, { T: '1271 – 1295' }],
-    ['guerra-fredda', 'Guerra fredda', '☢️', { T: 44 * ANNO }, { T: '1947 – 1991' }],
+    ['duomo-milano', 'Costruzione del Duomo di Milano', '⛪', { T: 579 * ANNO }, { T: 'dalla prima pietra all\'ultima porta' }],
+    ['sagrada', 'Costruzione della Sagrada Família', '⛪', { T: 144 * ANNO }, { T: 'dall\'inizio dei lavori a oggi, non ancora finita' }],
+    ['prima-guerra', 'Prima guerra mondiale', '🪖', { T: 4.3 * ANNO }, { T: 'dall\'attentato di Sarajevo all\'armistizio' }],
+    ['peste', 'Peste nera', '🐀', { T: 7 * ANNO }, { T: 'la grande epidemia in Europa' }],
+    ['marco-polo', 'Viaggio di Marco Polo', '🐫', { T: 24 * ANNO }, { T: 'dalla partenza al ritorno a Venezia' }],
+    ['guerra-fredda', 'Guerra fredda', '☢️', { T: 44 * ANNO }, { T: 'fino alla fine dell\'Unione Sovietica' }],
     ['elisabetta', 'Regno di Elisabetta II', '👑', { T: 70.6 * ANNO }],
     ['pio-ix', 'Pontificato di Pio IX', '⛪', { T: 31.6 * ANNO }, { T: 'il più lungo della storia (verificato)' }],
-    ['regno-italia', 'Regno d\'Italia', '👑', { T: 85 * ANNO }, { T: '1861 – 1946' }],
-    ['bizantino', 'Impero bizantino', '⚔️', { T: 1123 * ANNO }, { T: '330 – 1453' }],
-    ['medioevo', 'Medioevo', '🏰', { T: 1016 * ANNO }, { T: '476 – 1492' }],
+    ['regno-italia', 'Regno d\'Italia', '👑', { T: 85 * ANNO }, { T: 'dall\'Unità alla Repubblica' }],
+    ['bizantino', 'Impero bizantino', '⚔️', { T: 1123 * ANNO }, { T: 'fino alla caduta di Costantinopoli' }],
+    ['medioevo', 'Medioevo', '🏰', { T: 1016 * ANNO }, { T: 'dalla caduta di Roma alla scoperta dell\'America' }],
     ['scrittura', 'Invenzione della scrittura', '📜', { T: 5200 * ANNO }, { T: 'tempo trascorso da allora' }],
     ['agricoltura', 'Nascita dell\'agricoltura', '🌾', { T: 12000 * ANNO }, { T: 'tempo trascorso da allora' }],
     ['lascaux', 'Pitture di Lascaux', '🐂', { T: 17000 * ANNO }, { T: 'età' }],
@@ -77,19 +77,19 @@
     ['plutonio', 'Emivita del Plutonio-239', '☢️', { T: 24110 * ANNO }],
     ['uranio', 'Emivita dell\'Uranio-238', '☢️', { T: 4.47e9 * ANNO }],
     ['stella-massiccia', 'Vita di una stella gigante', '🌟', { T: 1e7 * ANNO }],
-    ['bambu-fiore', 'Fioritura del bambù', '🎋', { T: 120 * ANNO }, { T: 'alcune specie fioriscono una volta ogni 120 anni' }],
+    ['bambu-fiore', 'Fioritura del bambù', '🎋', { T: 120 * ANNO }, { T: 'alcune specie, da una fioritura alla successiva' }],
     ['sequoia-eta', 'Vita di una sequoia gigante', '🌲', { T: 3000 * ANNO }],
     ['matusalemme', 'Pino "Matusalemme"', '🌲', { T: 4858 * ANNO }, { T: 'età nel 2026' }],
   ]);
 
   // --- Natura: velocità ---
   window.aggiungiOggetti([
-    ['stalattite', 'Crescita di una stalattite', '🪨', { S: 0.13e-3 / ANNO }, { S: 'circa 0,13 mm all\'anno' }],
-    ['himalaya', 'Crescita dell\'Himalaya', '🏔️', { S: 0.01 / ANNO }, { S: 'circa 1 cm all\'anno' }],
-    ['crescita-bambino', 'Crescita di un bambino', '🧒', { S: 0.06 / ANNO }, { S: 'circa 6 cm all\'anno' }],
-    ['erba', 'Crescita dell\'erba', '🌱', { S: 0.005 / GIORNO }, { S: 'circa 5 mm al giorno' }],
-    ['kudzu', 'Kudzu (pianta rampicante)', '🌿', { S: 0.3 / GIORNO }, { S: 'fino a 30 cm al giorno' }],
-    ['jakobshavn', 'Ghiacciaio più veloce', '🧊', { S: 40 / GIORNO }, { S: 'Jakobshavn, Groenlandia: 40 m al giorno' }],
+    ['stalattite', 'Crescita di una stalattite', '🪨', { S: 0.13e-3 / ANNO }, { S: 'crescita' }],
+    ['himalaya', 'Crescita dell\'Himalaya', '🏔️', { S: 0.01 / ANNO }, { S: 'le montagne che si alzano' }],
+    ['crescita-bambino', 'Crescita di un bambino', '🧒', { S: 0.06 / ANNO }, { S: 'in altezza' }],
+    ['erba', 'Crescita dell\'erba', '🌱', { S: 0.005 / GIORNO }, { S: 'in un prato d\'estate' }],
+    ['kudzu', 'Kudzu (pianta rampicante)', '🌿', { S: 0.3 / GIORNO }, { S: 'crescita, al massimo' }],
+    ['jakobshavn', 'Ghiacciaio più veloce', '🧊', { S: 40 / GIORNO }, { S: 'Jakobshavn, Groenlandia' }],
     ['stella-marina', 'Stella marina', '⭐', { S: 0.0025 }],
     ['impulso-nervoso', 'Impulso nervoso', '🧠', { S: 120 }, { S: 'nelle fibre più veloci' }],
     ['corrente-golfo', 'Corrente del Golfo', '🌊', { S: 2 }],

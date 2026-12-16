@@ -39,7 +39,7 @@
     ['stella-neutroni', 'Stella di neutroni', '⚫', { L: 20 * KM, M: 2.8e30 }],
     ['pulsar', 'Pulsar del Granchio', '💫', { T: 0.0337 }, { T: 'un giro su se stessa' }],
     ['sgr-a', 'Buco nero della Via Lattea', '🕳️', { L: 2.4e10, M: 8.2e36 }, { L: 'diametro dell\'orizzonte' }],
-    ['m87', 'Buco nero M87*', '🕳️', { M: 1.3e40 }, { M: '6,5 miliardi di Soli' }],
+    ['m87', 'Buco nero M87*', '🕳️', { M: 1.3e40 }, { M: 'il primo buco nero fotografato' }],
     ['andromeda', 'Galassia di Andromeda', '🌌', { L: 2.1e21, S: 110000 }, { S: 'si avvicina a noi' }],
     ['dist-andromeda', 'Distanza da Andromeda', '🔭', { L: 2.4e22 }, { L: 'la galassia grande più vicina' }],
   ], { L: 'diametro' });
@@ -52,7 +52,7 @@
     ['sole-plutone', 'Distanza Sole–Plutone', '⚪', { L: 5.9e12 }, { L: 'in media' }],
     ['dist-sirio', 'Distanza da Sirio', '⭐', { L: 8.1e16 }],
     ['orbita-iss', 'Altezza della ISS', '🛰️', { L: 408 * KM }],
-    ['geostazionario', 'Satellite geostazionario', '📡', { L: 35786 * KM, S: 3075, T: 23.93 * ORA }, { L: 'altezza dal suolo', T: 'un giro: proprio come la Terra' }],
+    ['geostazionario', 'Satellite geostazionario', '📡', { L: 35786 * KM, S: 3075, T: 23.93 * ORA }, { L: 'altezza dal suolo', T: 'un giro intorno alla Terra' }],
     ['gps', 'Satellite GPS', '🛰️', { L: 20200 * KM, T: 12 * ORA }, { L: 'altezza dal suolo', T: 'un giro intorno alla Terra' }],
 
     // --- Tempi ---

@@ -15,7 +15,7 @@
   window.aggiungiMisure([
     // --- spazio ---
     ['giove', { T: 9.93 * ORA }, { T: 'un giro su se stesso' }],
-    ['venere', { T: 243 * GIORNO }, { T: 'un giro su se stessa: più lungo del suo anno' }],
+    ['venere', { T: 243 * GIORNO }, { T: 'un giro su se stessa' }],
     ['marte', { T: 24.62 * ORA }, { T: 'un giro su se stesso' }],
     ['terra', { S: 465 }, { S: 'rotazione, all\'equatore' }],
     ['terra', { S: 11186 }, { S: 'velocità di fuga' }],
@@ -24,7 +24,7 @@
     ['sole', { S: 2000 }, { S: 'rotazione, all\'equatore' }],
     ['sole', { K: 1.57e7 }, { K: 'nel nucleo' }],
     ['luna', { K: C(-173) }, { K: 'superficie, di notte' }],
-    ['luna', { S: 0.038 / ANNO }, { S: 'si allontana dalla Terra: 3,8 cm all\'anno' }],
+    ['luna', { S: 0.038 / ANNO }, { S: 'si allontana dalla Terra' }],
     ['halley', { M: 2.2e14, L: 11 * KM }, { M: 'nucleo', L: 'larghezza del nucleo' }],
     ['universo', { L: 8.8e26, V: 3.6e80, N: 1e80 },
       { L: 'diametro dell\'universo osservabile', V: 'universo osservabile', N: 'atomi nell\'universo osservabile, stima' }],
@@ -39,14 +39,14 @@
     ['golfo-messico', { V: 2.43e6 * KM3 }, { V: 'acqua' }],
     ['adriatico', { V: 35000 * KM3 }, { V: 'acqua' }],
     ['caraibi', { V: 6.86e6 * KM3 }, { V: 'acqua' }],
-    ['pioggia', { V: 3.4e-8 }, { V: 'goccia grande, 4 mm' }],
+    ['pioggia', { V: 3.4e-8 }, { V: 'goccia grande' }],
 
     // --- edifici e storia ---
-    ['empire', { V: 1.04e6, T: 410 * GIORNO }, { T: 'costruzione (1930 – 1931)' }],
-    ['eiffel', { T: 2.2 * ANNO }, { T: 'costruzione (1887 – 1889)' }],
-    ['colosseo', { T: 8 * ANNO }, { T: 'costruzione (72 – 80 d.C.)' }],
+    ['empire', { V: 1.04e6, T: 410 * GIORNO }, { T: 'costruzione' }],
+    ['eiffel', { T: 2.2 * ANNO }, { T: 'costruzione' }],
+    ['colosseo', { T: 8 * ANNO }, { T: 'costruzione' }],
     ['piramide', { T: 20 * ANNO }, { T: 'costruzione, stima' }],
-    ['muro-berlino', { T: 28 * ANNO }, { T: '1961 – 1989' }],
+    ['muro-berlino', { T: 28 * ANNO }, { T: 'quanto è rimasto in piedi' }],
 
     // --- oggetti e cose di casa ---
     ['sabbia', { V: 6.5e-11 }],

@@ -187,7 +187,7 @@
     ['jet-privato', 'Jet privato', '🛩️', { P: 7e7 }],
     ['ronaldo', 'Trasferimento di Ronaldo alla Juventus', '⚽', { P: 1e8 }, { P: '2018' }],
     ['neymar', 'Trasferimento di Neymar al PSG', '⚽', { P: 2.22e8 }, { P: 'il più costoso della storia (2017)' }],
-    ['salvator-mundi', 'Quadro più costoso mai venduto', '🖼️', { P: 3.8e8 }, { P: 'Salvator Mundi, 450 milioni di dollari (2017)' }],
+    ['salvator-mundi', 'Quadro più costoso mai venduto', '🖼️', { P: 3.8e8 }, { P: 'Salvator Mundi, all\'asta (2017)' }],
     ['debito-italia', 'Debito pubblico italiano', '📉', { P: 3e12 }],
     ['pil-mondo', 'PIL del mondo', '🌍', { P: 1e14 }, { P: 'in un anno' }],
   ], { P: 'circa' });
