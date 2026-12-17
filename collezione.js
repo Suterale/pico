@@ -299,90 +299,108 @@
     }, { rootMargin: '400px' }).observe(el.altre);
   }
 
-  // --- Scheda di dettaglio ---
-  function rigaMisura(c, mostraValore) {
-    const info = GRANDEZZE[c.g];
-    const riga = document.createElement('div');
-    riga.style.setProperty('--c', info.colore);
-    const dt = document.createElement('dt');
-    const icona = document.createElement('canvas');
-    icona.className = 'sprite';
-    disegnaSprite(icona, info.icona);
-    dt.append(icona, document.createTextNode(info.nome), gemmaRarita(c));
-    const dd = document.createElement('dd');
-    const timbro = document.createElement('span');
-    timbro.className = 'timbro-valore' + (mostraValore ? '' : ' nascosto');
-    timbro.innerHTML = mostraValore ? htmlMisura(c.g, c.v) : '???';
-    dd.append(timbro);
-    if (c.nota && mostraValore) {
-      const s = document.createElement('small');
-      s.textContent = c.nota;
-      dd.append(s);
+  // --- Scheda di dettaglio: la carta in grande, impaginata come una carta collezionabile ---
+  // Sulla carta c'è solo la sua misura. Sotto, fuori dalla carta, i simboli di tutte le carte
+  // della stessa cosa: cliccandone uno si apre quella carta.
+  const crea = (tag, classe, testo) => {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (testo) e.textContent = testo;
+    return e;
+  };
+  function iconaSet(g) {
+    const cv = crea('canvas', 'sprite');
+    disegnaSprite(cv, GRANDEZZE[g].icona);
+    return cv;
+  }
+
+  function riquadroMisura(c, aperta) {
+    const box = crea('div', 'tcg-misura');
+    const testa = crea('div', 'tcg-misura-testa');
+    testa.append(iconaSet(c.g), crea('span', '', GRANDEZZE[c.g].nome), gemmaRarita(c));
+    const valore = crea('div', 'valore');
+    const timbro = crea('span', 'timbro-valore' + (aperta ? '' : ' nascosto'));
+    timbro.innerHTML = aperta ? htmlMisura(c.g, c.v) : '???';
+    valore.append(timbro);
+    box.append(testa, valore, crea('small', '', aperta ? c.nota : t('cartaBloccata')));
+    if (aperta) adattaMisure([timbro]);
+    return box;
+  }
+
+  function cartaGrande(c) {
+    const aperta = visibile(c.chiave);
+    const carta = crea('article', 'carta-tcg' + (aperta ? '' : ' bloccata'));
+    carta.style.setProperty('--c', GRANDEZZE[c.g].colore);
+    const nome = crea('h2', 'tcg-nome', aperta ? c.o.nome : '???');
+    nome.id = 'scheda-titolo';
+    carta.append(nome, fotoCarta(c), riquadroMisura(c, aperta));
+    const frase = aperta && window.FRASI && window.FRASI[c.o.id];
+    if (frase) carta.append(crea('p', 'tcg-frase', `“${frase}”`));
+    const piede = crea('div', 'tcg-piede');
+    piede.append(crea('span', '', numeroCarta(c)),
+      crea('span', `targa-rarita rarita-${c.r}`, `${SIMBOLI_RARITA[c.r]} ${nomeRarita(c.r).toUpperCase()}`));
+    carta.append(piede);
+    decoraRarita(carta, c.r, false);
+    return carta;
+  }
+
+  // la riga sotto la carta; resta vuota (ma occupa il suo posto, così i comandi non si spostano) se la
+  // cosa ha una carta sola, o se la carta è bloccata: le sorelle sbloccate direbbero che cos'è
+  function rigaSorelle(c, daSorella) {
+    const riga = crea('div', 'tcg-altre');
+    const sorelle = perOggetto.get(c.o.id);
+    if (sorelle.length < 2 || !(daSorella || visibile(c.chiave))) return riga;
+    const simboli = crea('div', 'tcg-simboli');
+    simboli.setAttribute('role', 'group');
+    simboli.setAttribute('aria-label', t('altreCarte'));
+    for (const x of sorelle) {
+      const aperta = visibile(x.chiave);
+      const info = GRANDEZZE[x.g];
+      const b = crea('button', `tcg-simbolo rarita-${x.r}` + (aperta ? '' : ' bloccato'));
+      b.type = 'button';
+      b.style.setProperty('--c', info.colore);
+      b.title = info.nome + (aperta && x.nota ? ` (${x.nota})` : '');
+      b.setAttribute('aria-label', aperta
+        ? t('ariaCarta', x.o.nome, numeroCarta(x), info.nome, nomeRarita(x.r))
+        : t('ariaBloccata', numeroCarta(x), info.nome, nomeRarita(x.r)));
+      if (x === c) b.setAttribute('aria-current', 'true');
+      b.append(iconaSet(x.g));
+      b.addEventListener('click', () => { if (x !== c) apriSorella(x); });
+      simboli.append(b);
     }
-    riga.append(dt, dd);
+    riga.append(crea('p', '', t('altreCarte')), simboli);
     return riga;
+  }
+
+  function mostraCarta(c, daSorella) {
+    // la carta vecchia sparisce: se il focus era su un simbolo, non deve perdersi
+    const focusDentro = el.schedaCorpo.contains(document.activeElement);
+    el.schedaCorpo.replaceChildren(cartaGrande(c), rigaSorelle(c, daSorella));
+    el.schedaPrec.disabled = vista.aperta <= 0;
+    el.schedaSucc.disabled = vista.aperta >= vista.elenco.length - 1;
+    const chiusa = el.scheda.hidden;
+    el.scheda.hidden = false;
+    const simbolo = el.schedaCorpo.querySelector('[aria-current]');
+    if (simbolo) simbolo.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (daSorella) simbolo.focus();
+    else if (chiusa || focusDentro) el.schedaChiudi.focus();
+    SUONI.sposta();
   }
 
   function apriScheda(indice) {
     vista.aperta = indice;
-    const c = vista.elenco[indice];
-    const aperta = visibile(c.chiave);
-    el.schedaCorpo.innerHTML = '';
-    el.schedaCorpo.scrollTop = 0;
+    mostraCarta(vista.elenco[indice], false);
+  }
 
-    const cv = document.createElement('canvas');
-    cv.className = 'sprite scheda-sprite' + (aperta ? '' : ' bloccata');
-    cv.style.setProperty('--c', GRANDEZZE[c.g].colore);
-    disegnaSprite(cv, c.o.emoji);
-    const testa = document.createElement('div');
-    testa.className = 'scheda-testa';
-    const num = document.createElement('span');
-    num.className = 'numero-carta';
-    num.textContent = `${GRANDEZZE[c.g].nome} · ${numeroCarta(c)}`;
-    const h = document.createElement('h2');
-    h.id = 'scheda-titolo';
-    h.textContent = aperta ? c.o.nome : '???';
-    const targa = document.createElement('span');
-    targa.className = `targa-rarita rarita-${c.r}`;
-    targa.textContent = `${SIMBOLI_RARITA[c.r]} ${nomeRarita(c.r).toUpperCase()}`;
-    testa.append(num, h, targa);
-    el.schedaCorpo.append(cv, testa);
-
-    if (!aperta) {
-      const p = document.createElement('p');
-      p.className = 'scheda-bloccata';
-      p.textContent = t('cartaBloccata');
-      el.schedaCorpo.append(p);
-    } else {
-      const frase = window.FRASI && window.FRASI[c.o.id];
-      if (frase) {
-        const p = document.createElement('p');
-        p.className = 'scheda-frase';
-        p.textContent = `“${frase}”`;
-        el.schedaCorpo.append(p);
-      }
-      const lista = document.createElement('dl');
-      lista.className = 'scheda-misure';
-      lista.append(rigaMisura(c, true));
-      // le altre carte della stessa cosa, negli altri set: il valore si vede solo se sbloccate
-      const altre = perOggetto.get(c.o.id).filter((x) => x !== c);
-      if (altre.length) {
-        const titolo = document.createElement('p');
-        titolo.className = 'scheda-altre';
-        titolo.textContent = t('altreCarte');
-        lista.append(titolo);
-        for (const x of altre) lista.append(rigaMisura(x, visibile(x.chiave)));
-      }
-      el.schedaCorpo.append(lista);
+  // apre un'altra carta della stessa cosa. Se i filtri la escludono dall'elenco, ‹ › continuano
+  // dalla carta da cui si era partiti
+  function apriSorella(c) {
+    const i = vista.elenco.indexOf(c);
+    if (i >= 0) {
+      vista.aperta = i;
+      while (vista.mostrate <= i) mostraAltre(); // la carta deve esistere anche nella griglia
     }
-
-    el.schedaPrec.disabled = indice <= 0;
-    el.schedaSucc.disabled = indice >= vista.elenco.length - 1;
-    if (el.scheda.hidden) {
-      el.scheda.hidden = false;
-      el.schedaChiudi.focus();
-    }
-    SUONI.sposta();
+    mostraCarta(c, true);
   }
 
   function chiudiScheda() {
@@ -422,7 +440,7 @@
   el.schedaChiudi.addEventListener('click', chiudiScheda);
   el.schedaPrec.addEventListener('click', () => spostaScheda(-1));
   el.schedaSucc.addEventListener('click', () => spostaScheda(1));
-  el.scheda.addEventListener('click', (e) => { if (e.target === el.scheda) chiudiScheda(); });
+  el.scheda.addEventListener('click', (e) => { if (!e.target.closest('.carta-tcg, .tcg-altre, .scheda-comandi')) chiudiScheda(); });
   document.addEventListener('keydown', (e) => {
     if (el.scheda.hidden) return;
     if (e.key === 'Escape') chiudiScheda();

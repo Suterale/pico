@@ -54,7 +54,8 @@ I font sono nella cartella `fonts/`, quindi funziona anche senza connessione.
 Dal menu, **Collezione** apre l'album, diviso in **set** come un gioco di carte collezionabili:
 un set per grandezza, e ogni misura è una carta (Giove nel set Peso e Giove nel set Tempo sono due carte),
 numerata dentro il set dalla misura più piccola (`001/103`). Si filtra per set, si cerca per nome,
-si ordina per numero, nome o rarità, e cliccando una carta si apre la scheda (← → per sfogliare, Esc per chiudere).
+si ordina per numero, nome o rarità, e cliccando una carta la si vede in grande, con misura e frase;
+sotto, i simboli aprono le carte della stessa cosa negli altri set (← → per sfogliare, Esc per chiudere).
 
 All'inizio le carte sono sagome con nome `???` (numero e rarità si vedono): una carta si sblocca quando
 la piazzi giusta in una partita, tranne in relax, e resta nella collezione, salvata in `localStorage` (`pico-collezione`).

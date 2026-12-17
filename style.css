@@ -1093,102 +1093,31 @@ button.chip:hover { color: var(--crema); }
 
 /* carte non ancora sbloccate: solo la sagoma */
 .carta-collezione.bloccata { background: var(--crema-2); }
-.carta-collezione.bloccata canvas, .scheda-sprite.bloccata { filter: brightness(0) opacity(.35); }
+.carta-collezione.bloccata canvas, .carta-tcg.bloccata > .foto-box > canvas { filter: brightness(0) opacity(.35); }
 .carta-collezione.bloccata .nome { color: var(--prugna-3); letter-spacing: .15em; }
 
 .altre-collezione { display: flex; justify-content: center; margin-top: 34px; }
 .altre-collezione .bottone-carta { padding: 12px 26px; }
 
-/* scheda di dettaglio */
+/* scheda di dettaglio: lo sfondo scuro e i comandi (la carta grande, .carta-tcg, è in fondo al file) */
 .scheda-sfondo {
   position: fixed;
   inset: 0;
   z-index: 50;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(12, 8, 23, .82);
+  padding: 24px;
+  overflow: hidden auto;      /* su schermi bassissimi (telefono di lato) scorre */
+  overscroll-behavior: contain;
+  background: rgba(12, 8, 23, .88);
 }
 .scheda-sfondo[hidden] { display: none; }
 .scheda {
-  /* altezza fissa: passando da una carta all'altra la finestra e i bottoni restano fermi */
-  display: flex;
-  flex-direction: column;
-  width: min(520px, 100%);
-  height: min(640px, calc(100vh - 32px));
-  height: min(640px, calc(100dvh - 32px));
-  margin: 0;
-  padding: 22px 24px 20px;
+  width: min(380px, 100%);
+  margin: auto;
   animation: rimbalza .35s var(--ease-snap) both;
 }
-.scheda-corpo {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;           /* se i dati non ci stanno, scorrono qui dentro */
-  overscroll-behavior: contain;
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 6px 18px;
-  align-items: center;
-  align-content: start;
-  padding-right: 4px;
-}
-.scheda-sprite {
-  width: 120px;
-  height: 120px;
-  padding: 16px;
-  background: var(--lilla);
-  box-shadow: 0 0 0 3px var(--prugna);
-}
-.scheda-testa h2 {
-  margin: 4px 0 0;
-  font-family: var(--f-mano);
-  font-size: 34px;
-  line-height: .95;
-  text-transform: uppercase;
-}
-.scheda-bloccata, .scheda-misure, .scheda-frase, .scheda-frase {
-  margin: 14px 0 0;
-  padding: 10px 14px;
-  font-size: 23px;
-  line-height: 1.15;
-  color: var(--penna);
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--crema-2);
-  transform: rotate(-.6deg);
-}
-.scheda-bloccata { margin: 14px 0 0; font-size: 24px; color: var(--prugna-2); }
-.scheda-misure { margin: 14px 0 0; }
-.scheda-misure div {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 8px 0;
-  border-top: 2px dashed var(--crema-2);
-}
-.scheda-misure dt {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 0 0 150px;
-  font-size: 22px;
-  color: var(--prugna-2);
-}
-.scheda-misure dt canvas { width: 34px; height: 34px; background: var(--c); box-shadow: 0 0 0 2px var(--prugna); }
-.scheda-misure dd { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.scheda-misure dd small { font-size: 18px; line-height: 1; color: var(--prugna-2); }
-.scheda-misure dd > * + .timbro-valore { margin-top: 8px; } /* più valori della stessa grandezza */
-.scheda-comandi {
-  flex: none;
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 0;
-  padding-top: 16px;
-  border-top: 4px dotted var(--lilla);
-}
-.scheda-comandi .bottone-carta { padding: 10px 20px; font-size: 14px; }
+.scheda-comandi { display: flex; justify-content: center; gap: 18px; margin-top: 14px; }
+.scheda-comandi .bottone-carta { padding: 10px 20px 14px; font-size: 14px; }
 .scheda-comandi .bottone-carta:disabled { opacity: .4; cursor: default; transform: none; }
 
 /* ================= Mobile ================= */
@@ -1198,9 +1127,6 @@ button.chip:hover { color: var(--crema); }
 @media (max-width: 760px) {
   .griglia-collezione { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 38px 8px; }
   .carta-collezione canvas { height: 80px; }
-  .scheda-corpo { grid-template-columns: 90px 1fr; }
-  .scheda-sprite { width: 90px; height: 90px; padding: 10px; }
-  .scheda-misure dt { flex-basis: 120px; font-size: 20px; }
   body { font-size: 21px; }
   #app { padding: 14px 10px 40px; }
   .passi { grid-template-columns: 1fr; }
@@ -1821,17 +1747,110 @@ html:has(#schermo-gioco.attivo), html:has(#schermo-gioco.attivo) body { height: 
 .carta-collezione.bloccata .nome { background: none; box-shadow: none; color: var(--prugna-3); text-shadow: none; }
 .conta-set { font-size: 16px; color: var(--prugna-2); margin-left: 2px; }
 
-/* scheda di dettaglio: rarità e le altre carte della stessa cosa */
-.scheda-sprite { background: var(--c, var(--lilla)); }
+/* --- carta grande della scheda, impaginata come una carta collezionabile (cartaGrande in collezione.js) ---
+   cornice del colore del set, bordo della rarità; l'altezza è fissa e l'illustrazione prende lo
+   spazio che avanza, così passando da una carta all'altra i comandi restano fermi */
+.carta-tcg {
+  --cornice: var(--c);
+  --sotto-carta: 202px;       /* margini, riga dei simboli e comandi */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: min(580px, calc(100vh - var(--sotto-carta)));
+  height: min(580px, calc(100dvh - var(--sotto-carta)));
+  min-height: fit-content;
+  padding: 14px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .45), transparent 45%), var(--cornice);
+  box-shadow: 0 0 0 4px var(--r), 0 0 0 8px var(--prugna);
+}
+.carta-tcg.rarita-3 { --cornice: color-mix(in srgb, var(--r) 55%, #fff); }
+.carta-tcg.rarita-4 {
+  --cornice: linear-gradient(160deg, #fff1b0, #ffd36e 50%, var(--rarita-4));
+  background: var(--cornice);
+  box-shadow: 0 0 0 4px var(--rarita-4-chiaro), 0 0 0 8px var(--prugna), 0 0 0 18px rgba(255, 200, 60, .22);
+}
+.carta-tcg > :not(.foto-box, .deco-rarita) { flex: none; }
+.tcg-nome {
+  margin: 0;
+  padding: 6px 10px 4px;
+  font-family: var(--f-mano);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: .95;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  background: var(--crema);
+  box-shadow: 0 0 0 3px var(--prugna);
+}
+.carta-tcg > .foto-box { flex: 1 1 90px; min-height: 90px; box-shadow: 0 0 0 3px var(--prugna); }
+.carta-tcg > .foto-box > canvas { position: absolute; inset: 0; width: 100%; height: 100%; padding: 14px; }
+/* specificità bassa: dalla non comune in su vince il motivo della rarità */
+:where(.carta-tcg > .foto-box) > canvas {
+  background: radial-gradient(ellipse at 50% 120%, rgba(255, 255, 255, .6), transparent 65%), var(--c);
+}
+.tcg-misura {
+  height: 122px;              /* fissa: uguale su tutte le carte */
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  text-align: center;
+  background: var(--crema);
+  box-shadow: 0 0 0 3px var(--prugna);
+}
+.tcg-misura-testa { display: flex; align-items: center; gap: 8px; font-size: 20px; line-height: 1; color: var(--prugna-2); }
+.tcg-misura-testa .gemma-piede { margin-left: auto; }
+.tcg-misura-testa canvas { width: 34px; height: 34px; margin: -6px 0 0 -10px; background: var(--c); box-shadow: 0 0 0 3px var(--prugna); }
+.tcg-misura .valore { margin: auto 0; min-width: 0; }
+.tcg-misura .timbro-valore { font-size: 34px; }
+.tcg-misura small { font-size: 18px; line-height: 1; color: var(--prugna-2); }
+.tcg-frase { margin: 0; padding: 0 4px; font-size: 20px; line-height: 1.05; text-align: center; text-wrap: balance; }
+/* sotto la carta: i simboli di tutte le carte della stessa cosa (altezza fissa anche se è vuota) */
+.tcg-altre { height: 70px; margin-top: 18px; color: var(--crema); }
+.tcg-altre p { margin: 0; font-size: 18px; line-height: 20px; text-align: center; }
+.tcg-simboli {
+  display: flex;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 8px;
+  /* più larga della carta: ci stanno i 12 simboli della Terra; sul telefono la riga scorre */
+  margin-inline: calc((100% - min(520px, 100vw - 16px)) / 2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tcg-simbolo {
+  flex: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: var(--c);
+  box-shadow: 0 0 0 3px var(--r);
+}
+.tcg-simbolo > canvas { width: 34px; height: 34px; background: none; box-shadow: none; } /* niente motivo della rarità: basta il bordo */
+.tcg-simbolo.bloccato { background: var(--crema-2); }
+.tcg-simbolo.bloccato canvas { filter: brightness(0) opacity(.35); }
+.tcg-simbolo:not([aria-current]) { opacity: .75; }
+.tcg-simbolo:hover, .tcg-simbolo:focus-visible { opacity: 1; }
+.tcg-simbolo[aria-current] { cursor: default; box-shadow: 0 0 0 3px var(--r), 0 0 0 6px #fff; }
+.tcg-simbolo:focus-visible { outline: 2px dashed var(--burro); outline-offset: 5px; }
+@media (max-height: 700px) {  /* schermi bassi: via la scritta, restano i simboli */
+  .carta-tcg { --sotto-carta: 182px; }
+  .tcg-altre { height: 50px; }
+  .tcg-altre p { display: none; }
+}
+.tcg-piede { display: flex; align-items: center; justify-content: space-between; font-size: 20px; line-height: 1; }
+/* il colore passa alla cornice della foto: il filtro della sagoma scurirebbe anche lo sfondo */
+.carta-tcg.bloccata > .foto-box { background: var(--c); }
+.carta-tcg.bloccata > .foto-box > canvas { background: none; box-shadow: none; }
+.carta-tcg.bloccata .olo, .carta-tcg.bloccata .riflesso, .carta-tcg.bloccata .scintilla { display: none; }
 .targa-rarita {
-  display: inline-block; margin-top: 8px; padding: 5px 8px 4px;
+  padding: 5px 8px 4px;
   font-family: var(--f-label); font-size: 10px; line-height: 1;
   color: var(--prugna); background: var(--r); box-shadow: 0 0 0 2px var(--prugna);
 }
 .targa-rarita.rarita-3 { color: #fff; }
 .targa-rarita.rarita-4 { background: linear-gradient(90deg, var(--rarita-4-chiaro), var(--r)); }
-.scheda-misure dt .gemma-piede { margin-left: auto; }
-.scheda-altre { margin: 10px 0 0; font-size: 18px; color: var(--prugna-2); }
 
 /* --- Rarità svelata ---
    In partita la rarità è nascosta finché la carta non viene piazzata giusta: allora svelaRarita()
